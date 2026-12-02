@@ -63,27 +63,16 @@ class CustomizationScene extends Phaser.Scene {
             if (window.audioManager) window.audioManager.playSFX('button_click');
         });
 
-        // 1. Cyberpunk background
         const bg = this.add.graphics();
-        bg.fillGradientStyle(0x020010, 0x020010, 0x07021c, 0x0c0326, 1);
+        bg.fillGradientStyle(0x102023, 0x111d2b, 0x142b2a, 0x0d1621, 1);
         bg.fillRect(0, 0, this.width, this.height);
-        
-        const grid = this.add.graphics().setAlpha(0.04);
-        grid.lineStyle(1, 0xd946ef);
-        for (let x = 0; x < this.width; x += 60) grid.lineBetween(x, 0, x, this.height);
-        for (let y = 0; y < this.height; y += 60) grid.lineBetween(0, y, this.width, y);
-        
-        const stadiumBg = this.add.image(this.width / 2, this.height / 2, 'bg_stadium');
-        if (stadiumBg.texture.key !== '__MISSING') {
-            stadiumBg.setAlpha(0.15).setTint(0xd946ef);
-            const scale = Math.max(this.width / stadiumBg.width, this.height / stadiumBg.height);
-            stadiumBg.setScale(scale);
-        }
+        const standWidth = Math.min(550, this.width - 580);
+        UIUtils.drawPitch(this, (this.width - standWidth) / 2, 83, standWidth, 284);
 
         // 2. Sections
         this.createHeader();
         this.createPlayerProfile();
-        this.createInstructionPanel();
+        this.createEquipmentPanel();
         this.createMascotPreview();
         this.createBottomSection();
 
@@ -94,8 +83,8 @@ class CustomizationScene extends Phaser.Scene {
         // Back Button
         const backX = 60, backY = 40;
         const backBg = this.add.graphics();
-        backBg.fillStyle(0x0a0518, 0.8);
-        backBg.lineStyle(1.5, 0xd946ef, 0.15);
+        backBg.fillStyle(0x14262a, 0.8);
+        backBg.lineStyle(1.5, 0x80ba9d, 0.15);
         backBg.fillRoundedRect(backX - 35, backY - 18, 70, 36, 6);
         backBg.strokeRoundedRect(backX - 35, backY - 18, 70, 36, 6);
         
@@ -107,16 +96,15 @@ class CustomizationScene extends Phaser.Scene {
 
         // Header Title
         const titleX = this.width / 2;
-        const titleText = this.add.text(titleX, 30, "KARAKTER ÖZELLEŞTİRME", { font: '700 33px sans-serif', fill: '#ffffff', letterSpacing: 2 }).setOrigin(0.5);
-        if (titleText.postFX) titleText.postFX.addGlow(0xd946ef, 4, 0, false, 0.1, 10);
-        this.add.text(titleX, 60, "→ Tarzını Belirle, Sahada İz Bırak! ←", { font: '800 12px sans-serif', fill: '#ffffff' }).setOrigin(0.5);
+        const titleText = this.add.text(titleX, 30, "SOYUNMA ODASI", { font: '700 33px sans-serif', fill: '#ffffff', letterSpacing: 2 }).setOrigin(0.5);
+        this.add.text(titleX, 60, "Saha görünümü ve gol kutlamaları", { font: '800 12px sans-serif', fill: '#ffffff' }).setOrigin(0.5);
 
         // EZ Money Badge
         const badgeX = this.width - 150, badgeY = 40;
         this.ezBadgeContainer = this.add.container(badgeX, badgeY);
         
         const ezBg = this.add.graphics();
-        ezBg.fillStyle(0x0a0518, 0.85);
+        ezBg.fillStyle(0x14262a, 0.85);
         ezBg.lineStyle(1.5, 0xfacc15, 0.15);
         ezBg.fillRoundedRect(-60, -18, 120, 36, 6);
         ezBg.strokeRoundedRect(-60, -18, 120, 36, 6);
@@ -126,13 +114,7 @@ class CustomizationScene extends Phaser.Scene {
         const coinTxt = this.add.text(-40, 0, "EZ", { font: '700 10px sans-serif', fill: '#000000' }).setOrigin(0.5);
         this.ezTextObj = this.add.text(10, 0, `${this.coins} EZ`, { font: '700 15px sans-serif', fill: '#facc15' }).setOrigin(0.5);
         
-        const plusBg = this.add.graphics();
-        plusBg.fillStyle(0x0a0518, 0.85);
-        plusBg.lineStyle(1.5, 0xd946ef, 0.15);
-        plusBg.fillRoundedRect(75, -18, 36, 36, 6);
-        plusBg.strokeRoundedRect(75, -18, 36, 36, 6);
-        const plusTxt = this.add.text(93, 0, "+", { font: '700 19px sans-serif', fill: '#ffffff' }).setOrigin(0.5);
-        this.ezBadgeContainer.add([coin, coinTxt, this.ezTextObj, plusBg, plusTxt]);
+        this.ezBadgeContainer.add([coin, coinTxt, this.ezTextObj]);
     }
 
     createPlayerProfile() {
@@ -141,8 +123,8 @@ class CustomizationScene extends Phaser.Scene {
         
         const w = 260, h = 260;
         const bg = this.add.graphics();
-        bg.fillStyle(0x0a041f, 0.85);
-        bg.lineStyle(2, 0xd946ef, 0.15);
+        bg.fillStyle(0x14262a, 0.85);
+        bg.lineStyle(2, 0x80ba9d, 0.15);
         bg.fillRoundedRect(0, 0, w, h, 12);
         bg.strokeRoundedRect(0, 0, w, h, 12);
         this.profileContainer.add(bg);
@@ -161,26 +143,21 @@ class CustomizationScene extends Phaser.Scene {
         headBg.strokePath();
         this.profileContainer.add(headBg);
 
-        const pLevel = window.gameState.player.level || 11;
-        const pName = window.gameState.player.name || "ADOK";
-        this.profileContainer.add(this.add.text(85, 25, pName, { font: '700 21px sans-serif', fill: '#ffffff' }));
+        const player = window.gameState.player;
+        const pLevel = player.level || 1;
+        const pName = player.name || player.username || "Oyuncu";
+        this.profileContainer.add(this.add.text(85, 25, pName, { font: '700 18px sans-serif', fill: '#ffffff' }));
         this.profileContainer.add(this.add.text(85, 50, `SEVİYE ${pLevel}`, { font: '800 12px sans-serif', fill: '#cbd5e1' }));
 
-        const editBtn = this.add.graphics();
-        editBtn.fillStyle(0xd946ef, 0.2);
-        editBtn.fillRoundedRect(215, 25, 25, 25, 4);
-        editBtn.lineStyle(1, 0xd946ef, 1);
-        editBtn.strokeRoundedRect(215, 25, 25, 25, 4);
-        this.profileContainer.add(editBtn);
-        this.profileContainer.add(this.add.text(227, 37, "✎", { font: '14px sans-serif', fill: '#d946ef' }).setOrigin(0.5));
+        const xp = player.xp || 0;
+        const next = pLevel * 1000;
+        const trackWidth = 220;
+        this.profileContainer.add(this.add.text(20, 85, `${xp} / ${next} XP`, { font: '600 11px sans-serif', fill: '#c2d7d3' }));
+        const xpBar = this.add.graphics();
+        xpBar.fillStyle(0x304745).fillRoundedRect(20, 104, trackWidth, 6, 3);
+        xpBar.fillStyle(0xa8ebc2).fillRoundedRect(20, 104, trackWidth * Phaser.Math.Clamp(xp / next, 0, 1), 6, 3);
+        this.profileContainer.add(xpBar);
 
-        // XP Bar
-        const xpBarW = 220;
-        this.profileContainer.add(this.add.text(20, 85, "2300 / 3500 XP", { font: '8px sans-serif', fill: '#94a3b8' }));
-        const xpBg = this.add.graphics().fillStyle(0x1e293b, 1).fillRoundedRect(20, 100, xpBarW, 6, 3);
-        const xpFill = this.add.graphics().fillStyle(0x00ffff, 1).fillRoundedRect(20, 100, xpBarW * 0.65, 6, 3);
-        this.profileContainer.add([xpBg, xpFill]);
-        
         // Equipped List
         this.profileContainer.add(this.add.text(w/2, 130, "SEÇİLİ TARZ", { font: '800 12px sans-serif', fill: '#94a3b8' }).setOrigin(0.5));
         
@@ -214,31 +191,33 @@ class CustomizationScene extends Phaser.Scene {
         });
     }
 
-    createInstructionPanel() {
+    createEquipmentPanel() {
         const w = 240, h = 260;
         const px = this.width - w - 40;
         const py = 90;
         const c = this.add.container(px, py);
         
         const bg = this.add.graphics();
-        bg.fillStyle(0x0a041f, 0.85);
-        bg.lineStyle(2, 0xd946ef, 0.15);
+        bg.fillStyle(0x14262a, 0.85);
+        bg.lineStyle(2, 0x80ba9d, 0.15);
         bg.fillRoundedRect(0, 0, w, h, 12);
         bg.strokeRoundedRect(0, 0, w, h, 12);
         c.add(bg);
 
-        c.add(this.add.text(20, 20, "NASIL ÇALIŞIR?", { font: '700 15px sans-serif', fill: '#ffffff' }));
+        c.add(this.add.text(20, 20, "EKİPMAN VE EFEKTLER", { font: '800 15px sans-serif', fill: '#a8ebc2' }));
 
         const instructions = [
-            { icon: "📄", text: "Alt kısımdan bir kategori seç." },
-            { icon: "🛒", text: "Efektleri incele ve beğendiğini\nsatın al." },
-            { icon: "✓", text: "Satın aldığın veya sahip olduğun\nefekti uygula." },
-            { icon: "⭐", text: "Sahada tarzını göster!" }
+            ['Kategori', 'Koşu, şut veya kutlama efekti seç.'],
+            ['Sahada önizle', 'Bir kart seçince önizleme güncellenir.'],
+            ['Uygula', 'Sahip olduğun öğeyi kuşan.']
         ];
 
-        instructions.forEach((ins, i) => {
-            c.add(this.add.text(20, 60 + i*45, ins.icon, { font: '16px sans-serif' }));
-            c.add(this.add.text(50, 60 + i*45 + 8, ins.text, { font: '11px sans-serif', fill: '#cbd5e1', lineSpacing: 4 }).setOrigin(0, 0.5));
+        instructions.forEach(([title, detail], i) => {
+            const y = 57 + i * 55;
+            c.add(this.add.text(20, y, title, { font: '700 13px sans-serif', fill: '#f2faf7' }));
+            c.add(this.add.text(20, y + 20, detail, {
+                font: '12px sans-serif', fill: '#c2d7d3', wordWrap: { width: w - 40 }
+            }));
         });
     }
 
@@ -247,11 +226,11 @@ class CustomizationScene extends Phaser.Scene {
         const cy = 200; // Big center mascot
 
         const plat = this.add.graphics();
-        plat.lineStyle(4, 0xd946ef, 1);
+        plat.lineStyle(4, 0x80ba9d, 1);
         plat.strokeEllipse(cx, cy + 120, 240, 50);
         plat.lineStyle(2, 0x00ffff, 1);
         plat.strokeEllipse(cx, cy + 120, 200, 40);
-        plat.fillStyle(0x0a0522, 0.95);
+        plat.fillStyle(0x10261f, 0.95);
         plat.fillEllipse(cx, cy + 120, 180, 36);
 
         this.mascotContainer = this.add.container(cx, cy);
@@ -263,8 +242,8 @@ class CustomizationScene extends Phaser.Scene {
         this.legRight = legR;
 
         // Shoes
-        const shoeL = this.add.circle(-35, 105, 12, 0xd946ef).setStrokeStyle(2.5, 0xffffff);
-        const shoeR = this.add.circle(35, 105, 12, 0xd946ef).setStrokeStyle(2.5, 0xffffff);
+        const shoeL = this.add.circle(-35, 105, 12, 0x80ba9d).setStrokeStyle(2.5, 0xffffff);
+        const shoeR = this.add.circle(35, 105, 12, 0x80ba9d).setStrokeStyle(2.5, 0xffffff);
 
         // Body
         this.mascotBody = this.add.circle(0, 15, 80, 0xfacc15).setStrokeStyle(4, 0xffffff);
@@ -312,11 +291,11 @@ class CustomizationScene extends Phaser.Scene {
 
         // Preview button
         const pBtn = this.add.graphics();
-        pBtn.fillStyle(0xd946ef, 0.2);
+        pBtn.fillStyle(0x80ba9d, 0.2);
         pBtn.fillRoundedRect(cx - 50, cy + 140, 100, 26, 13);
-        pBtn.lineStyle(1.5, 0xd946ef, 1);
+        pBtn.lineStyle(1.5, 0x80ba9d, 1);
         pBtn.strokeRoundedRect(cx - 50, cy + 140, 100, 26, 13);
-        this.add.text(cx, cy + 153, "👁 ÖNİZLEME", { font: '700 12px sans-serif', fill: '#ffffff' }).setOrigin(0.5);
+        this.add.text(cx, cy + 153, "SAHA ÖNİZLEMESİ", { font: '700 12px sans-serif', fill: '#ffffff' }).setOrigin(0.5);
     }
 
     createBottomSection() {
@@ -337,8 +316,8 @@ class CustomizationScene extends Phaser.Scene {
         this.categories.forEach(cat => {
             const isActive = this.activeCategory === cat.id;
             const bg = this.add.graphics();
-            bg.fillStyle(isActive ? 0x0a041f : 0x060212, 1);
-            bg.lineStyle(2, isActive ? 0xd946ef : 0x1e293b, 1);
+            bg.fillStyle(isActive ? 0x14262a : 0x060212, 1);
+            bg.lineStyle(2, isActive ? 0x80ba9d : 0x1e293b, 1);
             bg.fillRoundedRect(currentX, 10, tabW, 40, 8);
             bg.strokeRoundedRect(currentX, 10, tabW, 40, 8);
             
@@ -380,7 +359,7 @@ class CustomizationScene extends Phaser.Scene {
             const bg = this.add.graphics();
             if (isPreviewed) {
                 bg.fillStyle(0x3b0764, 0.95);
-                bg.lineStyle(3, 0xd946ef, 1);
+                bg.lineStyle(3, 0x80ba9d, 1);
             } else if (isOwned) {
                 bg.fillStyle(0x1e293b, 0.9);
                 bg.lineStyle(2, 0x64748b, 0.9);
@@ -433,20 +412,18 @@ class CustomizationScene extends Phaser.Scene {
         const isSelectedEquipped = window.gameState.customization.equipped[this.activeCategory] === selectedItem.id;
 
         const dbg = this.add.graphics();
-        dbg.fillStyle(0x0a041f, 1);
-        dbg.lineStyle(2, 0xd946ef, 0.15);
+        dbg.fillStyle(0x14262a, 1);
+        dbg.lineStyle(2, 0x80ba9d, 0.15);
         dbg.fillRoundedRect(dX, dY, dW, dH, 12);
         dbg.strokeRoundedRect(dX, dY, dW, dH, 12);
         container.add(dbg);
 
         container.add(this.add.text(dX + 20, dY + 25, selectedItem.name.toUpperCase(), { font: '700 21px sans-serif', fill: '#ffffff' }));
         
-        const rarityBg = this.add.graphics().fillStyle(0xd946ef, 0.2).fillRoundedRect(dX + dW - 80, dY + 22, 60, 20, 4);
-        container.add(rarityBg);
-        container.add(this.add.text(dX + dW - 50, dY + 32, "DESTANSI", { font: '800 9px sans-serif', fill: '#d946ef' }).setOrigin(0.5));
-
-        const desc = `Bu özel efekt ile sahada fark yarat. ${selectedItem.name} animasyonu tarzınızı herkese gösterir.`;
-        container.add(this.add.text(dX + 20, dY + 60, desc, { font: '13px sans-serif', fill: '#94a3b8', wordWrap: { width: dW - 40 } }));
+        const status = isSelectedEquipped ? 'KUŞANILDI' : isSelectedOwned ? 'KOLEKSİYONDA' : 'KİLİTLİ';
+        container.add(this.add.text(dX + 20, dY + 61, status, {
+            font: '700 12px sans-serif', fill: isSelectedOwned ? '#a8ebc2' : '#c2d7d3'
+        }));
 
         if (!isSelectedOwned) {
             container.add(this.add.text(dX + 20, dY + dH - 70, `Fiyat`, { font: '13px sans-serif', fill: '#cbd5e1' }));
@@ -542,7 +519,7 @@ class CustomizationScene extends Phaser.Scene {
             onComplete: () => { this.mascotContainer.x = startX; this.legLeft.y = 0; this.legRight.y = 0; this.previewActive = false; }
         });
         if (type !== 'run_default') {
-            const tint = type === 'run_neon' ? 0xd946ef : 0x00ffff;
+            const tint = type === 'run_neon' ? 0x80ba9d : 0x00ffff;
             const p = this.add.particles(this.mascotContainer.x, this.mascotContainer.y + 40, 'ball_basic', {
                 speedX: { min: -150, max: -80 }, speedY: { min: -10, max: 10 }, scale: { start: 0.1, end: 0 },
                 alpha: { start: 0.8, end: 0 }, lifespan: 400, quantity: 1, duration: 500, particleTint: tint
@@ -565,7 +542,7 @@ class CustomizationScene extends Phaser.Scene {
         const bx = this.ballContainer.x;
         const by = this.ballContainer.y;
         let config = {};
-        if (type === 'shot_purple') config = { speed: { min: 40, max: 120 }, angle: { min: -110, max: -70 }, scale: { start: 0.3, end: 0 }, alpha: { start: 0.8, end: 0 }, lifespan: 600, quantity: 40, duration: 500, particleTint: 0xd946ef, blendMode: 'ADD', gravityY: -200 };
+        if (type === 'shot_purple') config = { speed: { min: 40, max: 120 }, angle: { min: -110, max: -70 }, scale: { start: 0.3, end: 0 }, alpha: { start: 0.8, end: 0 }, lifespan: 600, quantity: 40, duration: 500, particleTint: 0x80ba9d, blendMode: 'ADD', gravityY: -200 };
         else if (type === 'shot_electric') config = { speed: { min: 100, max: 300 }, angle: { min: 0, max: 360 }, scaleX: { start: 0.5, end: 0 }, scaleY: { start: 0.05, end: 0 }, alpha: { start: 1, end: 0 }, lifespan: 200, frequency: 20, duration: 400, particleTint: 0xfde047, blendMode: 'ADD' };
         else if (type === 'shot_ice') config = { speed: { min: 150, max: 400 }, angle: { min: 0, max: 360 }, scale: { start: 0.2, end: 0 }, alpha: { start: 1, end: 0 }, lifespan: { min: 300, max: 700 }, quantity: 25, duration: 100, particleTint: 0xa5f3fc, blendMode: 'NORMAL', gravityY: 300 };
         else if (type === 'shot_cyan') config = { speed: 0, scale: { start: 0.1, end: 0.8 }, alpha: { start: 0.6, end: 0 }, lifespan: 500, frequency: 150, duration: 600, particleTint: 0x00ffff, blendMode: 'ADD' };
@@ -601,7 +578,7 @@ class CustomizationScene extends Phaser.Scene {
             this.particleSystems.push(p);
             this.time.delayedCall(1200, () => { this.previewActive = false; });
         } else if (type === 'anim_neon') {
-            const ring1 = this.add.circle(cx, cy, 20).setStrokeStyle(4, 0xd946ef);
+            const ring1 = this.add.circle(cx, cy, 20).setStrokeStyle(4, 0x80ba9d);
             const ring2 = this.add.circle(cx, cy, 20).setStrokeStyle(2, 0x00ffff);
             this.tweens.add({ targets: ring1, radius: 200, alpha: 0, duration: 800, ease: 'Quad.easeOut' });
             this.tweens.add({ targets: ring2, radius: 250, alpha: 0, duration: 1000, ease: 'Quad.easeOut', onComplete: () => { ring1.destroy(); ring2.destroy(); this.previewActive = false; }});
@@ -620,7 +597,7 @@ class CustomizationScene extends Phaser.Scene {
         const startX = this.ballContainer.x;
         let p = null;
         if (type !== 'trail_default') {
-            const tint = type === 'trail_purple' ? 0xd946ef : 0x00ffff;
+            const tint = type === 'trail_purple' ? 0x80ba9d : 0x00ffff;
             p = this.add.particles(this.ballContainer.x, this.ballContainer.y, 'ball_basic', { scale: { start: 0.22, end: 0 }, alpha: { start: 0.8, end: 0 }, lifespan: 300, frequency: 15, particleTint: tint, blendMode: 'ADD' });
             this.particleSystems.push(p);
         }
@@ -639,7 +616,7 @@ class CustomizationScene extends Phaser.Scene {
         this.confirmPopup.add(overlay);
 
         const w = 400, h = 210, px = (this.width - w) / 2, py = (this.height - h) / 2;
-        const panel = this.add.graphics().fillStyle(0x0a0522, 0.95).lineStyle(2, 0xd946ef, 1).fillRoundedRect(px, py, w, h, 12).strokeRoundedRect(px, py, w, h, 12);
+        const panel = this.add.graphics().fillStyle(0x10261f, 0.95).lineStyle(2, 0x80ba9d, 1).fillRoundedRect(px, py, w, h, 12).strokeRoundedRect(px, py, w, h, 12);
         this.confirmPopup.add(panel);
 
         this.confirmPopup.add(this.add.text(this.width / 2, py + 30, "ÖĞE SATIN ALMA", { font: '700 17px sans-serif', fill: '#ffffff', letterSpacing: 1 }).setOrigin(0.5));
@@ -703,7 +680,7 @@ class CustomizationScene extends Phaser.Scene {
 
     showToast(message) {
         const toast = this.add.container(this.width / 2, 90).setDepth(300);
-        const bg = this.add.graphics().fillStyle(0x02000a, 0.95).lineStyle(1.5, 0xd946ef, 1).fillRoundedRect(-150, -18, 300, 36, 6).strokeRoundedRect(-150, -18, 300, 36, 6);
+        const bg = this.add.graphics().fillStyle(0x02000a, 0.95).lineStyle(1.5, 0x80ba9d, 1).fillRoundedRect(-150, -18, 300, 36, 6).strokeRoundedRect(-150, -18, 300, 36, 6);
         toast.add(bg);
         toast.add(this.add.text(0, 0, message, { font: '700 13px sans-serif', fill: '#ffffff' }).setOrigin(0.5));
         this.tweens.add({ targets: toast, y: 75, alpha: 0, duration: 1500, delay: 800, onComplete: () => toast.destroy() });

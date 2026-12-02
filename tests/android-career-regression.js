@@ -138,3 +138,41 @@ window.gameState = newState();
 assert.equal(save.load(), true);
 assert.equal(window.gameState.career.lastMatchStory.headline, 'equalizer');
 console.log('Match story regressions passed: tactics, wing coverage, late goal and save reload.');
+
+const Player = loadSource('entities/Player.js', 'Player', { Phaser: { GameObjects: { Container: class {} } } });
+const athlete = hasPossession => Object.assign(Object.create(Player.prototype), {
+    isHuman: true,
+    hasPossession,
+    baseSpeed: 200,
+    sprintMultiplier: 1.28,
+    speed: 200,
+    stamina: 100,
+    maxStamina: 100,
+    stats: { stamina: 1 },
+    body: { velocity: { lengthSq: () => 0 } },
+    scene: { userPlayerStats: {} }
+});
+const runner = athlete(false);
+const dribbler = athlete(true);
+runner.updateSprint(true, 0, 100);
+assert.equal(runner.stamina, 100);
+assert.equal(runner.isSprinting, false);
+for (let frame = 0; frame < 60; frame++) {
+    runner.updateSprint(true, 1, 1000 / 60);
+    dribbler.updateSprint(true, 1, 1000 / 60);
+}
+assert.ok(runner.speed > dribbler.speed && dribbler.speed > dribbler.baseSpeed);
+assert.ok(runner.stamina > dribbler.stamina);
+const usedStamina = runner.stamina;
+runner.updateSprint(false, 1, 200);
+assert.equal(runner.stamina, usedStamina);
+runner.updateSprint(false, 0, 300);
+assert.ok(runner.stamina > usedStamina);
+runner.stamina = 0;
+runner.isFatigued = true;
+runner.updateSprint(true, 1, 3000);
+assert.equal(runner.isSprinting, false);
+assert.equal(runner.isFatigued, true);
+runner.updateSprint(false, 0, 1000);
+assert.equal(runner.isFatigued, false);
+console.log('Sprint regressions passed: standing input, ball penalty, recovery and exhaustion.');

@@ -33,7 +33,6 @@
             position: fixed;
             top: 0;
             left: 0;
-            touch-action: none;
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
@@ -72,6 +71,8 @@
             padding: 10px;
             display: none;
         }
+        canvas { touch-action: none; }
+
         .career-entry {
             position: fixed;
             inset: 0;
@@ -141,7 +142,7 @@
 
 
     <!-- Systems -->
-    <script src="src/utils/UIUtils.js?v=120"></script>
+    <script src="src/utils/UIUtils.js?v=124"></script>
     <script src="src/systems/GameStateManager.js?v=120"></script>
     <script src="src/systems/AudioManager.js?v=120"></script>
     <script src="src/systems/Localization.js?v=120"></script>
@@ -161,17 +162,17 @@
     <script src="src/systems/TransferManager.js?v=120"></script>
     
     <!-- Scenes -->
-    <script src="src/entities/Player.js?v=121"></script>
+    <script src="src/entities/Player.js?v=124"></script>
     <script src="src/scenes/BootScene.js?v=123"></script>
     <script src="src/scenes/PreloadScene.js?v=123"></script>
     <script src="src/scenes/OnboardingScene.js?v=123"></script>
     <script src="src/scenes/MenuScene.js?v=123"></script>
-    <script src="src/scenes/CustomizationScene.js?v=120"></script>
-    <script src="src/scenes/BallShopScene.js?v=120"></script>
-    <script src="src/scenes/CareerWorldScene.js?v=123"></script>
+    <script src="src/scenes/CustomizationScene.js?v=124"></script>
+    <script src="src/scenes/BallShopScene.js?v=124"></script>
+    <script src="src/scenes/CareerWorldScene.js?v=124"></script>
     <script src="src/scenes/KitSelectionScene.js?v=120"></script>
     <script src="src/scenes/GameScene.js?v=123"></script>
-    <script src="src/scenes/SocialMediaScene.js?v=120"></script>
+    <script src="src/scenes/SocialMediaScene.js?v=124"></script>
     <script src="src/scenes/PostMatchScene.js?v=123"></script>
     <script src="src/scenes/SplashScene.js?v=120"></script>
     <script src="src/scenes/EndOfSeasonScene.js?v=120"></script>

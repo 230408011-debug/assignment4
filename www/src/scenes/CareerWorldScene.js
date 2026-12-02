@@ -1870,19 +1870,19 @@ from: 0, to: 100, duration: 2000, repeat: -1,
         const x = this.PAD;
 
         const bg = this.add.graphics();
-        this.drawPanel(bg, x, y0, w, this.H - y0 - this.PAD, { stroke: 0x8b5cf6, strokeAlpha: 0.6, fill: 0x080410 });
-        bg.fillStyle(0x8b5cf6, 0.02);
+        this.drawPanel(bg, x, y0, w, this.H - y0 - this.PAD, { stroke: 0x629a83, strokeAlpha: 0.6, fill: 0x0c191a });
+        bg.fillStyle(0x629a83, 0.02);
         bg.fillRoundedRect(x, y0, w, this.H - y0 - this.PAD, 8);
         c.add(bg);
 
         // Header Title
         const headerBg = this.add.graphics();
-        headerBg.fillStyle(0x1a0f2e, 0.9);
+        headerBg.fillStyle(0x1b3731, 0.9);
         headerBg.fillRoundedRect(x + 2, y0 + 2, w - 4, 38, { tl: 8, tr: 8, bl: 0, br: 0 });
         c.add(headerBg);
         
-        c.add(this.add.text(x + w / 2, y0 + 21, '✈️ TRANSFER MERKEZİ', {
-            font: '700 17px sans-serif', fill: '#c084fc', letterSpacing: 1.5
+        c.add(this.add.text(x + w / 2, y0 + 21, 'TRANSFER PİYASASI', {
+            font: '700 17px sans-serif', fill: '#a8ebc2', letterSpacing: 1.5
         }).setOrigin(0.5));
 
         const scrollC = this.add.container(0, 0);
@@ -1897,7 +1897,7 @@ from: 0, to: 100, duration: 2000, repeat: -1,
         // Contract background
         contractG.fillStyle(0x0f172a, 0.8);
         contractG.fillRoundedRect(x + 16, cy, w - 32, 100, 8);
-        contractG.lineStyle(1, 0x3b82f6, 0.6);
+        contractG.lineStyle(1, 0x659d83, 0.6);
         contractG.strokeRoundedRect(x + 16, cy, w - 32, 100, 8);
         // Left stripe
         contractG.fillStyle(this.club.primaryColor, 0.5);
@@ -1914,7 +1914,7 @@ from: 0, to: 100, duration: 2000, repeat: -1,
         scrollC.add(this.add.text(x + 55, cy + 50, '📝', { font: '26px Arial' }).setOrigin(0.5));
 
         scrollC.add(this.add.text(x + 105, cy + 15, 'MEVCUT SÖZLEŞME', {
-            font: '800 11px sans-serif', fill: '#3b82f6', letterSpacing: 1
+            font: '800 11px sans-serif', fill: '#9ae8bb', letterSpacing: 1
         }));
         scrollC.add(this.add.text(x + 105, cy + 32, (this.club.name || '').toUpperCase(), {
             font: '700 21px sans-serif', fill: '#ffffff', letterSpacing: 1
@@ -1950,8 +1950,8 @@ from: 0, to: 100, duration: 2000, repeat: -1,
             ? window.CareerManager.isTransferWindowOpen(this.cw.currentWeek)
             : ((this.cw.currentWeek >= 1 && this.cw.currentWeek <= 3) || (this.cw.currentWeek >= 9 && this.cw.currentWeek <= 11));
 
-        const headerTitle = isWinOpen ? 'GELEN TEKLİFLER (DÖNEM AÇIK)' : 'GELEN TEKLİFLER (TRANSFER PENCERESİ KAPALI)';
-        const headerColor = isWinOpen ? '#c084fc' : '#ef4444';
+        const headerTitle = isWinOpen ? 'MASADAKİ TEKLİFLER' : 'TRANSFER PENCERESİ KAPALI';
+        const headerColor = isWinOpen ? '#a8ebc2' : '#ef4444';
 
         scrollC.add(this.add.text(x + 16, cy + 10, headerTitle, {
             font: '700 15px sans-serif', fill: headerColor, letterSpacing: 1
@@ -1968,9 +1968,9 @@ from: 0, to: 100, duration: 2000, repeat: -1,
         if (!isWinOpen || pending.length === 0) {
             // Premium Empty State
             const emptyG = this.add.graphics();
-            emptyG.fillStyle(0x05020a, 0.8);
+            emptyG.fillStyle(0x101e21, 0.8);
             emptyG.fillRoundedRect(x + 16, cy, w - 32, 120, 8);
-            emptyG.lineStyle(1, isWinOpen ? 0x1e293b : 0x7928ca, 0.5);
+            emptyG.lineStyle(1, isWinOpen ? 0x1e293b : 0x42665b, 0.5);
             emptyG.strokeRoundedRect(x + 16, cy, w - 32, 120, 8);
             scrollC.add(emptyG);
 
@@ -1985,7 +1985,7 @@ from: 0, to: 100, duration: 2000, repeat: -1,
                 font: '700 17px sans-serif', fill: isWinOpen ? '#94a3b8' : '#ef4444', letterSpacing: 1
             }).setOrigin(0.5));
             scrollC.add(this.add.text(x + w / 2, cy + 95, msgSub, {
-                font: '600 11px sans-serif', fill: '#475569'
+                font: '600 11px sans-serif', fill: '#a4bfb9'
             }).setOrigin(0.5));
             return;
         }
@@ -1997,19 +1997,31 @@ from: 0, to: 100, duration: 2000, repeat: -1,
 
         // Scroll Logic
         const totalH = cy + pending.length * 150 + 20;
-        const visibleH = this.H - y0 - this.PAD;
-        
-        if (totalH > visibleH) {
-            this.input.on('wheel', (pointer, go, dx, dy) => {
-                scrollC.y = Phaser.Math.Clamp(scrollC.y - dy * 0.8, -(totalH - visibleH), 0);
-            });
-            let dragY = 0;
-            this.input.on('pointerdown', p => { dragY = p.y; });
-            this.input.on('pointermove', p => {
-                if (p.isDown) {
-                    scrollC.y = Phaser.Math.Clamp(scrollC.y + (p.y - dragY), -(totalH - visibleH), 0);
-                    dragY = p.y;
-                }
+        const maxScroll = Math.max(0, totalH - (this.H - this.PAD));
+
+        if (maxScroll > 0) {
+            const maskY = y0 + 44;
+            const maskShape = this.make.graphics({ add: false });
+            maskShape.fillStyle(0xffffff).fillRect(x, maskY, w, this.H - this.PAD - maskY);
+            const mask = maskShape.createGeometryMask();
+            scrollC.setMask(mask);
+
+            const inMarket = pointer => pointer.y >= maskY && pointer.y <= this.H - this.PAD;
+            let dragY = null;
+            const onWheel = (pointer, hits, dx, dy) => {
+                if (inMarket(pointer)) scrollC.y = Phaser.Math.Clamp(scrollC.y - dy, -maxScroll, 0);
+            };
+            const onDown = pointer => { dragY = inMarket(pointer) ? pointer.y : null; };
+            const onMove = pointer => {
+                if (!pointer.isDown || dragY === null) return;
+                scrollC.y = Phaser.Math.Clamp(scrollC.y + pointer.y - dragY, -maxScroll, 0);
+                dragY = pointer.y;
+            };
+            this.input.on('wheel', onWheel).on('pointerdown', onDown).on('pointermove', onMove);
+            scrollC.once('destroy', () => {
+                this.input.off('wheel', onWheel).off('pointerdown', onDown).off('pointermove', onMove);
+                mask.destroy();
+                maskShape.destroy();
             });
         }
     }
@@ -2020,7 +2032,7 @@ from: 0, to: 100, duration: 2000, repeat: -1,
         const tierTextCol = offer.tier === 'ELITE' ? '#fbbf24' : (offer.tier === 'MID' ? '#38bdf8' : '#94a3b8');
 
         const bg = this.add.graphics();
-        bg.fillStyle(0x0a0514, 0.95);
+        bg.fillStyle(0x14262a, 0.95);
         bg.fillRoundedRect(x, y, cardW, 140, 8);
         bg.lineStyle(1, clubInfo.primaryColor, 0.6);
         bg.strokeRoundedRect(x, y, cardW, 140, 8);
@@ -2046,7 +2058,7 @@ from: 0, to: 100, duration: 2000, repeat: -1,
         
         // Terms Box
         const termBg = this.add.graphics();
-        termBg.fillStyle(0x020008, 0.6);
+        termBg.fillStyle(0x101e24, 0.8);
         termBg.fillRoundedRect(ix, y + 60, cardW - 225, 64, 6);
         container.add(termBg);
         
@@ -2062,7 +2074,7 @@ from: 0, to: 100, duration: 2000, repeat: -1,
         container.add(this.add.text(tx, y + 102, `👕 ROL: ${roleText.toUpperCase()}`, {
             font: '800 11px sans-serif', fill: '#38bdf8'
         }).setOrigin(0, 0.5));
-        container.add(this.add.text(tx + 160, y + 102, `🎯 HEDEF: ${offer.objective.toUpperCase()}`, {
+        container.add(this.add.text(tx + 160, y + 102, `🎯 HEDEF: ${(offer.objective || '—').toUpperCase()}`, {
             font: '800 11px sans-serif', fill: '#fbbf24'
         }).setOrigin(0, 0.5));
 
@@ -2096,8 +2108,10 @@ from: 0, to: 100, duration: 2000, repeat: -1,
         rejectHit.on('pointerover', () => { rejectBg.clear(); rejectBg.fillStyle(0xef4444, 0.2); rejectBg.fillRoundedRect(abx, rby, btnW, 45, 6); rejectBg.lineStyle(1, 0xef4444, 1); rejectBg.strokeRoundedRect(abx, rby, btnW, 45, 6); });
         rejectHit.on('pointerout', () => { rejectBg.clear(); rejectBg.fillStyle(0x020010, 0.8); rejectBg.fillRoundedRect(abx, rby, btnW, 45, 6); rejectBg.lineStyle(1, 0xef4444, 0.8); rejectBg.strokeRoundedRect(abx, rby, btnW, 45, 6); });
 
-        acceptHit.on('pointerdown', () => {
-            offer.status = 'accepted';
+        const isOfferTap = pointer => pointer.getDistance() <= 10
+            && pointer.y >= this.TOP_Y + 44 && pointer.y <= this.H - this.PAD;
+        acceptHit.on('pointerup', pointer => {
+            if (!isOfferTap(pointer)) return;
             const ok = window.CareerManager.acceptTransfer(offer.id);
             if (ok) {
                 if (window.SaveManager) window.SaveManager.save();
@@ -2115,7 +2129,8 @@ from: 0, to: 100, duration: 2000, repeat: -1,
                 this.transitionToCareerCenter();
             }
         });
-        rejectHit.on('pointerdown', () => {
+        rejectHit.on('pointerup', pointer => {
+            if (!isOfferTap(pointer)) return;
             offer.status = 'rejected';
             if(window.SaveManager) window.SaveManager.save();
             this.renderTab('transfers');
@@ -3548,620 +3563,85 @@ showContractConfirmation(offer) {
     }
 
     renderGelisimTab() {
-        if (this.contentContainer) {
-            this.contentContainer.removeAll(true);
-        }
-        const c = this.contentContainer;
-        // Shift content up since tab bar is hidden
-        const y0 = this.HEADER_H;
-        const totalW = this.W - this.PAD * 2;
-        const colGap = 16;
+        const content = this.contentContainer;
+        content.removeAll(true);
 
-        // Player Stats check/load
-        const ps = window.gameState.player.attributes;
-        const genVal = window.gameState.player.overall || 50;
-
-        // Initialize default selected upgrade if none is active
-        if (!this.selectedUpgrade) {
-            this.selectedUpgrade = {
-                statKey: 'speed',
-                targetValue: Math.min(100, (ps.speed || 50) + 10),
-                label: 'HIZ'
-            };
-        }
-
-        // Layout variables
-        const w_left = 220;
-        const x_left = this.PAD;
-        const x_main = x_left + w_left + colGap;
-        const w_main = totalW - w_left - colGap;
-        const availableH = this.H - y0 - this.PAD;
-
-        // =====================================================================
-        // COLUMN 1: LEFT USER INFO PANEL
-        // =====================================================================
-        const leftPanel = this.add.graphics();
-        leftPanel.fillStyle(0x05010a, 0.95);
-        leftPanel.fillRoundedRect(x_left, y0, w_left, availableH, 12);
-        leftPanel.lineStyle(1, 0xd946ef, 0.15);
-        leftPanel.strokeRoundedRect(x_left, y0, w_left, availableH, 12);
-        // Inner top accent line
-        leftPanel.lineStyle(2, 0xd946ef, 0.15);
-        leftPanel.lineBetween(x_left + 12, y0 + 1, x_left + w_left - 12, y0 + 1);
-        c.add(leftPanel);
-
-        // Profile Avatar Group
-        const avX = x_left + 38, avY = y0 + 38;
-        const avBg = this.add.graphics();
-        avBg.fillStyle(0x0f0b22, 1);
-        avBg.fillCircle(avX, avY, 24);
-        avBg.lineStyle(2.5, 0xd946ef, 1);
-        avBg.strokeCircle(avX, avY, 24);
-        // Subtle outer ring
-        avBg.lineStyle(1, 0xd946ef, 0.15);
-        avBg.strokeCircle(avX, avY, 28);
-        c.add(avBg);
-        c.add(this.add.text(avX, avY, '👦', { font: '22px Arial' }).setOrigin(0.5));
-
-        const playerName = window.gameState.player.name || window.gameState.player.username || 'OYUNCU';
-        c.add(this.add.text(x_left + 72, y0 + 25, playerName.toUpperCase(), { font: '700 16px sans-serif', fill: '#ffffff', letterSpacing: 1 }));
-        c.add(this.add.text(x_left + 72, y0 + 44, `FORVET • SEVİYE ${window.gameState.player.level || 1}`, { font: '700 9px sans-serif', fill: '#94a3b8', letterSpacing: 0.5 }));
-
-        // Separator
-        const sep1 = this.add.graphics();
-        sep1.lineStyle(1, 0x1e293b, 0.5);
-        sep1.lineBetween(x_left + 16, y0 + 68, x_left + w_left - 16, y0 + 68);
-        c.add(sep1);
-
-        // GEN badge — premium hexagonal feel
-        const genX = x_left + w_left / 2;
-        const genY = y0 + 102;
-        const genBg = this.add.graphics();
-        // Outer glow
-        genBg.fillStyle(0xd946ef, 0.08);
-        genBg.fillRoundedRect(genX - 40, genY - 30, 80, 60, 14);
-        // Main badge
-        genBg.fillStyle(0x0d0520, 1);
-        genBg.fillRoundedRect(genX - 36, genY - 26, 72, 52, 12);
-        genBg.lineStyle(2, 0xd946ef, 0.15);
-        genBg.strokeRoundedRect(genX - 36, genY - 26, 72, 52, 12);
-        c.add(genBg);
-        
-        c.add(this.add.text(genX, genY - 16, 'GEN', { font: '800 9px sans-serif', fill: '#d946ef', letterSpacing: 2 }).setOrigin(0.5));
-        const genText = this.add.text(genX, genY + 10, `${genVal}`, { font: '700 31px sans-serif', fill: '#ffffff' }).setOrigin(0.5);
-        genText.setShadow(0, 0, '#d946ef', 6, true, true);
-        c.add(genText);
-
-        // MEVCUT ÖZELLİKLER title
-        const listStartY = y0 + 152;
-        const attrTitle = this.add.text(x_left + 16, listStartY, 'ÖZELLİKLER', { font: '800 10px sans-serif', fill: '#a78bfa', letterSpacing: 2 });
-        c.add(attrTitle);
-        // Title underline
-        const titleLine = this.add.graphics();
-        titleLine.lineStyle(1, 0xa78bfa, 0.3);
-        titleLine.lineBetween(x_left + 16, listStartY + 16, x_left + w_left - 16, listStartY + 16);
-        c.add(titleLine);
-
-        // Attributes vertical list
-        const attributesList = [
-            { key: 'speed', label: 'HIZ', color: 0x3b82f6, icon: '🏃' },
-            { key: 'dribbling', label: 'DRİBLİNG', color: 0x22c55e, icon: '⚽' },
-            { key: 'shooting', label: 'ŞUT', color: 0xef4444, icon: '🎯' },
-            { key: 'passing', label: 'PAS', color: 0x06b6d4, icon: '💫' },
-            { key: 'physical', label: 'FİZİK', color: 0xa855f7, icon: '💪' },
-            { key: 'stamina', label: 'DAYANIKLILIK', color: 0xf59e0b, icon: '⚡' }
+        const player = window.gameState.player;
+        const attributes = player.attributes;
+        const balance = window.GameStateManager.getEZ();
+        const stats = [
+            ['speed', 'Hız', 'İlk adım ve koşu hızı'],
+            ['dribbling', 'Top sürme', 'Top kontrolü ve dönüşler'],
+            ['shooting', 'Şut', 'Vuruş gücü ve isabet'],
+            ['passing', 'Pas', 'Pas hızı ve isabet'],
+            ['physical', 'Fizik', 'Temas ve top kazanma'],
+            ['stamina', 'Dayanıklılık', 'Sprint süresi ve toparlanma']
         ];
 
-        attributesList.forEach((attr, idx) => {
-            const ay = listStartY + 28 + idx * 34;
-            const val = ps[attr.key] || 50;
-            const barW = w_left - 70;
+        const x = this.PAD;
+        const y = this.HEADER_H + 14;
+        const side = 230;
+        const space = 14;
+        const available = this.W - x * 2;
+        const height = this.H - y - x;
+        const pitchH = Math.min(154, height * 0.3);
+        const profile = this.add.graphics();
+        this.drawPanel(profile, x, y, side, height, { fill: 0x102019, stroke: 0x5a9278, strokeAlpha: 0.9 });
+        content.add(profile);
+        content.add(UIUtils.drawPitch(this, x + 12, y + 12, side - 24, pitchH));
+        content.add(this.add.text(x + side / 2, y + 12 + pitchH / 2, String(player.overall ?? 50), {
+            font: '800 48px sans-serif', color: '#f6fff7', stroke: '#132e26', strokeThickness: 5
+        }).setOrigin(0.5));
+        const labelY = y + pitchH + 28;
+        content.add(this.add.text(x + 16, labelY, player.name || player.username || 'Oyuncu', {
+            font: '800 20px sans-serif', color: '#f6fff7', wordWrap: { width: side - 32 }
+        }));
+        content.add(this.add.text(x + 16, labelY + 55, `Seviye ${player.level || 1}  ·  Genel güç`, {
+            font: '600 14px sans-serif', color: '#bcdbcd'
+        }));
+        content.add(this.add.text(x + 16, y + height - 57, `${balance.toLocaleString('tr-TR')} EZ`, {
+            font: '800 27px sans-serif', color: '#f4ce80'
+        }));
 
-            // Icon
-            c.add(this.add.text(x_left + 16, ay + 2, attr.icon, { font: '12px Arial' }).setOrigin(0, 0.5));
-            // Label
-            c.add(this.add.text(x_left + 34, ay + 2, attr.label, { font: '700 10px sans-serif', fill: '#94a3b8' }).setOrigin(0, 0.5));
-            // Value — bold, right-aligned, prominent
-            const valText = this.add.text(x_left + w_left - 16, ay + 2, `${val}`, { font: '700 17px sans-serif', fill: '#ffffff' }).setOrigin(1, 0.5);
-            c.add(valText);
+        const gridX = x + side + space;
+        const cardW = (available - side - space * 2) / 2;
+        const cardH = (height - space * 2) / 3;
+        stats.forEach(([key, label, effect], i) => {
+            const cx = gridX + (i % 2) * (cardW + space);
+            const cy = y + Math.floor(i / 2) * (cardH + space);
+            const value = attributes[key] ?? 50;
+            const target = Math.min(100, (Math.floor(value / 10) + 1) * 10);
+            const cost = this.getUpgradeCost(value);
+            const availableUpgrade = target > value && cost > 0;
+            const affordable = availableUpgrade && balance >= cost;
 
-            // Progress bar — track
-            const bar = this.add.graphics();
-            bar.fillStyle(0x1e293b, 0.6);
-            bar.fillRoundedRect(x_left + 16, ay + 13, barW, 5, 2.5);
-            // Progress bar — fill with subtle glow
-            const fillW = barW * (val / 100);
-            if (fillW > 0) {
-                bar.fillStyle(attr.color, 0.3);
-                bar.fillRoundedRect(x_left + 16, ay + 11, fillW, 9, 4);
-                bar.fillStyle(attr.color, 1);
-                bar.fillRoundedRect(x_left + 16, ay + 13, fillW, 5, 2.5);
-            }
-            c.add(bar);
-        });
+            const tile = this.add.graphics();
+            this.drawPanel(tile, cx, cy, cardW, cardH, { fill: 0x111d22, stroke: 0x42665b, strokeAlpha: 0.8 });
+            content.add(tile);
+            content.add(this.add.text(cx + 16, cy + 12, label, {
+                font: '800 21px sans-serif', color: '#f2faf7'
+            }));
+            content.add(this.add.text(cx + cardW - 16, cy + 12, String(value), {
+                font: '800 22px sans-serif', color: '#9ae8bb'
+            }).setOrigin(1, 0));
+            content.add(this.add.text(cx + 16, cy + 43, effect, {
+                font: '600 13px sans-serif', color: '#bacfd0'
+            }));
+            content.add(this.add.rectangle(cx + 16, cy + 70, cardW - 32, 5, 0x354a49).setOrigin(0));
+            content.add(this.add.rectangle(cx + 16, cy + 70, (cardW - 32) * value / 100, 5, 0x72d8a1).setOrigin(0));
 
-        // KULLANILABİLİR EZ at the bottom
-        const ezBoxH = 54;
-        const ezBoxY = y0 + availableH - ezBoxH - 12;
-        const ezBg = this.add.graphics();
-        ezBg.fillStyle(0x0a0902, 0.9);
-        ezBg.fillRoundedRect(x_left + 12, ezBoxY, w_left - 24, ezBoxH, 10);
-        ezBg.lineStyle(1.5, 0xfbbf24, 0.7);
-        ezBg.strokeRoundedRect(x_left + 12, ezBoxY, w_left - 24, ezBoxH, 10);
-        // Top accent
-        ezBg.lineStyle(2, 0xfbbf24, 0.5);
-        ezBg.lineBetween(x_left + 24, ezBoxY + 1, x_left + w_left - 24, ezBoxY + 1);
-        c.add(ezBg);
-
-        c.add(this.add.text(x_left + w_left / 2, ezBoxY + 16, 'KULLANILABİLİR EZ', { font: '700 8px sans-serif', fill: '#94a3b8', letterSpacing: 1.5 }).setOrigin(0.5));
-        const formattedEz = (window.gameState.career.ez || 0).toLocaleString('tr-TR');
-        const ezValText = this.add.text(x_left + w_left / 2, ezBoxY + 36, `${formattedEz} EZ`, { font: '700 21px sans-serif', fill: '#fbbf24' }).setOrigin(0.5);
-        ezValText.setShadow(0, 0, '#fbbf24', 6, true, true);
-        c.add(ezValText);
-
-        // =====================================================================
-        // COLUMN 2: CENTER AREA (MASCOT & NEON GROWTH TREE)
-        // =====================================================================
-        const mainPanel = this.add.graphics();
-        mainPanel.fillStyle(0x020106, 0.9);
-        mainPanel.fillRoundedRect(x_main, y0, w_main, availableH, 12);
-        c.add(mainPanel);
-
-        const centerX = x_main + w_main / 2;
-        const treeCenterY = y0 + 190;
-
-        // Mascot Circular Platform & Ball
-        this.drawMascot(c, centerX, treeCenterY);
-
-        // Branch Configurations
-        const statKeys = {
-            speed: { label: 'HIZ', icon: '🏃', color: 0x3b82f6, desc: 'Oyuncunun maksimum koşu hızı ve hızlanma yeteneğini artırır.' },
-            dribbling: { label: 'DRİBLİNG', icon: '⚽', color: 0x22c55e, desc: 'Top sürme, dönüş hızı ve dar alanda top kontrolünü iyileştirir.' },
-            shooting: { label: 'ŞUT', icon: '🎯', color: 0xef4444, desc: 'Şut gücünü ve kaleyi bulan şutların isabet oranını artırır.' },
-            passing: { label: 'PAS', icon: '💫', color: 0x06b6d4, desc: 'Pas hızını ve pas atarken hata yapma olasılığını azaltır.' },
-            physical: { label: 'FİZİK', icon: '💪', color: 0xa855f7, desc: 'İkili mücadele gücünü ve top çalma başarısını artırır.' },
-            stamina: { label: 'DAYANIKLILIK', icon: '⚡', color: 0xf59e0b, desc: 'Stamina kapasitesini artırır ve maç içinde daha geç yorulmayı sağlar.' }
-        };
-
-        const branches = [
-            { key: 'speed', side: 'left', row: 0 },
-            { key: 'dribbling', side: 'right', row: 0 },
-            { key: 'shooting', side: 'left', row: 1 },
-            { key: 'passing', side: 'right', row: 1 },
-            { key: 'physical', side: 'left', row: 2 },
-            { key: 'stamina', side: 'right', row: 2 }
-        ];
-
-        const rowYs = [treeCenterY - 110, treeCenterY, treeCenterY + 110];
-        const stepSpacing = 44;
-        const steps = [50, 60, 70, 80, 90, 100];
-        const nodePrices = { 60: 300, 70: 600, 80: 800, 90: 1200, 100: 1800 }; // Match visual prices for 70
-
-        // Draw connections and nodes
-        branches.forEach(b => {
-            const keyInfo = statKeys[b.key];
-            const ry = rowYs[b.row];
-            const currentStatVal = ps[b.key] || 50;
-
-            // Draw Branch Title Capsule
-            const titleX = b.side === 'left' ? centerX - 190 : centerX + 190;
-            const capG = this.add.graphics();
-            capG.fillStyle(0x0a051d, 1);
-            capG.fillRoundedRect(titleX - 60, ry - 38, 120, 24, 12);
-            capG.lineStyle(1.5, keyInfo.color, 1);
-            capG.strokeRoundedRect(titleX - 60, ry - 38, 120, 24, 12);
-            c.add(capG);
-            
-            c.add(this.add.text(titleX, ry - 26, `${keyInfo.icon}  ${keyInfo.label}`, {
-                font: '800 11px sans-serif', fill: '#ffffff'
-            }).setOrigin(0.5));
-
-            // Connection line drawing
-            const connG = this.add.graphics();
-            c.add(connG);
-
-            // Connect closest node to hexagon
-            const hexEdgeX = b.side === 'left' ? centerX - 65 : centerX + 65;
-            const closestNodeX = b.side === 'left' ? centerX - 90 : centerX + 90;
-            connG.lineStyle(2, keyInfo.color, currentStatVal >= 50 ? 1.0 : 0.2);
-            
-            connG.beginPath();
-            connG.moveTo(hexEdgeX, treeCenterY);
-            if (b.row === 1) { 
-                connG.lineTo(closestNodeX, ry);
-            } else { 
-                connG.lineTo(hexEdgeX + (b.side === 'left' ? -20 : 20), ry);
-                connG.lineTo(closestNodeX, ry);
-            }
-            connG.strokePath();
-
-            steps.forEach((stepVal, idx) => {
-                const nodeOffset = 90 + idx * stepSpacing;
-                // Reverse left side nodes coordinates
-                const nx = b.side === 'left' ? centerX - (90 + (5 - idx) * stepSpacing) : centerX + nodeOffset;
-
-                // Draw line segment to next node if exists
-                if (idx < steps.length - 1) {
-                    const nextOffset = 90 + (idx + 1) * stepSpacing;
-                    const nnx = b.side === 'left' ? centerX - (90 + (5 - (idx + 1)) * stepSpacing) : centerX + nextOffset;
-                    
-                    const isSegmentUnlocked = currentStatVal >= steps[idx + 1];
-                    const segmentAlpha = isSegmentUnlocked ? 1.0 : 0.2;
-                    
-                    connG.lineStyle(2, keyInfo.color, segmentAlpha);
-                    connG.lineBetween(nx, ry, nnx, ry);
-                }
-
-                // Node state mapping
-                const isUnlocked = currentStatVal >= stepVal;
-                const isNextUpgrade = !isUnlocked && currentStatVal === stepVal - 10;
-                const isLocked = !isUnlocked && !isNextUpgrade;
-                const isSelected = this.selectedUpgrade && this.selectedUpgrade.statKey === b.key && this.selectedUpgrade.targetValue === stepVal;
-
-                // Draw node circle visual representation
-                const nodeG = this.add.graphics();
-                c.add(nodeG);
-
-                let fillCol = 0x05060b;
-                let strokeCol = 0x1e293b;
-                let strokeThickness = 1.5;
-
-                if (isUnlocked) {
-                    fillCol = 0x090518;
-                    strokeCol = keyInfo.color;
-                    strokeThickness = 2.5;
-                    // Glow
-                    const glowG = this.add.graphics();
-                    glowG.fillStyle(keyInfo.color, 0.25);
-                    glowG.fillCircle(nx, ry, 19);
-                    c.add(glowG);
-                } else if (isNextUpgrade) {
-                    fillCol = 0x0a0515;
-                    strokeCol = keyInfo.color;
-                    strokeThickness = 2.5;
-                } else if (isLocked) {
-                    fillCol = 0x0f0b1c;
-                    strokeCol = 0x334155;
-                    strokeThickness = 1.5;
-                }
-
-                if (isSelected) {
-                    strokeCol = 0xffffff;
-                    strokeThickness = 3;
-                }
-
-                nodeG.fillStyle(fillCol, 1);
-                nodeG.fillCircle(nx, ry, 15);
-                nodeG.lineStyle(strokeThickness, strokeCol, 1);
-                nodeG.strokeCircle(nx, ry, 15);
-
-                if (isNextUpgrade) {
-                    this.tweens.add({
-                        targets: nodeG,
-                        alpha: 0.6,
-                        duration: 800,
-                        yoyo: true,
-                        repeat: -1
-                    });
-                }
-
-                // Draw value / lock
-                let txtY = ry;
-                if (isLocked && stepVal > 50) {
-                    txtY = ry + 4;
-                    c.add(this.add.text(nx, ry - 6, '🔒', { font: '9px Arial' }).setOrigin(0.5).setAlpha(0.6));
-                }
-
-                const txtCol = isUnlocked ? '#ffffff' : (isNextUpgrade ? '#ffffff' : '#64748b');
-                c.add(this.add.text(nx, txtY, `${stepVal}`, {
-                    font: `900 ${isLocked ? '9px' : '10.5px'} sans-serif`, fill: txtCol
-                }).setOrigin(0.5));
-
-                // Add crown icon for node 100
-                if (stepVal === 100) {
-                    c.add(this.add.text(nx, ry - 20, '👑', { font: '11px Arial' }).setOrigin(0.5));
-                }
-
-                // Price Capsule underneath nodes (60 to 100)
-                if (stepVal > 50) {
-                    const price = nodePrices[stepVal];
-                    const pBg = this.add.graphics();
-                    pBg.fillStyle(0x0f0a02, 1);
-                    pBg.fillRoundedRect(nx - 22, ry + 19, 44, 14, 7);
-                    pBg.lineStyle(1, 0xfbbf24, 0.8);
-                    pBg.strokeRoundedRect(nx - 22, ry + 19, 44, 14, 7);
-                    c.add(pBg);
-                    c.add(this.add.text(nx, ry + 26, `${price} EZ`, {
-                        font: '800 8px sans-serif', fill: '#fbbf24'
-                    }).setOrigin(0.5));
-                }
-
-                // Hit area
-                const hit = this.add.circle(nx, ry, 18, 0x000000, 0).setInteractive({ useHandCursor: true });
-                if (window.UIUtils) window.UIUtils.addClickFeedback(this, hit);
-                c.add(hit);
-
-                hit.on('pointerdown', () => {
-                    if (window.audioManager) window.audioManager.playSFX('button_click');
-                    this.selectedUpgrade = {
-                        statKey: b.key,
-                        targetValue: stepVal,
-                        label: keyInfo.label
-                    };
-                    this.renderGelisimTab();
+            const buttonY = cy + cardH - 23;
+            const button = this.add.rectangle(cx + cardW / 2, buttonY, cardW - 32, 34, affordable ? 0xa1e8b9 : 0x263b3d);
+            const action = availableUpgrade ? `${target} seviyesine yükselt  ·  ${cost} EZ` : 'En yüksek seviye';
+            content.add([button, this.add.text(cx + cardW / 2, buttonY, action, {
+                font: '700 13px sans-serif', color: affordable ? '#10291e' : '#b1cac6'
+            }).setOrigin(0.5)]);
+            if (affordable) {
+                button.setInteractive({ useHandCursor: true }).once('pointerdown', () => {
+                    this.executeSkillUpgrade(key, cost, target);
                 });
-            });
+            }
         });
-
-        // =====================================================================
-        // BOTTOM INFO & PURCHASE PANEL
-        // =====================================================================
-        const panelW = w_main - 32;
-        const panelH = 94;
-        const panelX = x_main + 16;
-        const panelY = availableH + y0 - panelH - 16;
-
-        const infoPanel = this.add.graphics();
-        infoPanel.fillStyle(0x060212, 0.95);
-        infoPanel.fillRoundedRect(panelX, panelY, panelW, panelH, 12);
-        infoPanel.lineStyle(1, 0x334155, 0.6);
-        infoPanel.strokeRoundedRect(panelX, panelY, panelW, panelH, 12);
-        // Top accent
-        infoPanel.lineStyle(2, selInfo.color, 0.6);
-        infoPanel.lineBetween(panelX + 12, panelY + 1, panelX + panelW - 12, panelY + 1);
-        c.add(infoPanel);
-
-        const selKey = this.selectedUpgrade.statKey;
-        const selVal = this.selectedUpgrade.targetValue;
-        const selInfo = statKeys[selKey];
-
-        const userCurrentVal = ps[selKey] || 50;
-        const upgradeCost = this.getUpgradeCost(userCurrentVal);
-
-        const isAlreadyUnlocked = userCurrentVal >= selVal;
-        const isEligibleToUpgrade = !isAlreadyUnlocked && userCurrentVal === selVal - 10;
-        const isLockedFarther = !isAlreadyUnlocked && !isEligibleToUpgrade;
-
-        // LEFT SIDE: Stat Icon & Title
-        const circleBg = this.add.graphics();
-        circleBg.fillStyle(0x0a1428, 1);
-        circleBg.fillCircle(panelX + 44, panelY + panelH / 2, 24);
-        circleBg.lineStyle(2, selInfo.color, 0.9);
-        circleBg.strokeCircle(panelX + 44, panelY + panelH / 2, 24);
-        c.add(circleBg);
-        c.add(this.add.text(panelX + 44, panelY + panelH / 2, selInfo.icon, { font: '22px Arial' }).setOrigin(0.5));
-        
-        c.add(this.add.text(panelX + 80, panelY + panelH / 2, selInfo.label, { font: '700 21px sans-serif', fill: '#ffffff', letterSpacing: 1 }).setOrigin(0, 0.5));
-
-        // MIDDLE: Progression 
-        const metricX = panelX + panelW * 0.40;
-        c.add(this.add.text(metricX, panelY + 20, 'MEVCUT', { font: '700 9px sans-serif', fill: '#94a3b8', letterSpacing: 1 }));
-        const curValText = this.add.text(metricX, panelY + 52, `${userCurrentVal}`, { font: '700 37px sans-serif', fill: '#ffffff' }).setOrigin(0, 0.5);
-        curValText.setShadow(0, 0, '#ffffff', 3, true, true);
-        c.add(curValText);
-
-        c.add(this.add.text(metricX + 60, panelY + 52, '→', { font: '700 21px sans-serif', fill: '#d946ef' }).setOrigin(0, 0.5));
-
-        c.add(this.add.text(metricX + 90, panelY + 20, 'SONRAKİ', { font: '700 9px sans-serif', fill: '#00ffff', letterSpacing: 1 }));
-        const nextValString = userCurrentVal < 100 ? `${userCurrentVal + 10}` : 'MAX';
-        const nextValColor = userCurrentVal < 100 ? '#00ffff' : '#fbbf24';
-        const nextText = this.add.text(metricX + 90, panelY + 52, nextValString, { font: '700 37px sans-serif', fill: nextValColor }).setOrigin(0, 0.5);
-        if (userCurrentVal < 100) nextText.setShadow(0, 0, '#00ffff', 3, true, true);
-        c.add(nextText);
-
-        // RIGHT SIDE: MALİYET Box & Action buttons
-        const btnW = 160;
-        const actionBtnX = panelX + panelW - btnW - 20;
-        
-        const costX = actionBtnX - 130; // Pushed right slightly
-        
-        c.add(this.add.text(costX, panelY + 28, 'MALİYET', { font: '800 11px sans-serif', fill: '#94a3b8' }));
-        
-        const costBg = this.add.graphics();
-        costBg.fillStyle(0x0f0a02, 1);
-        costBg.fillRoundedRect(costX, panelY + 44, 110, 32, 8);
-        costBg.lineStyle(1.5, isEligibleToUpgrade ? 0xfbbf24 : 0x334155, 1);
-        costBg.strokeRoundedRect(costX, panelY + 44, 110, 32, 8);
-        c.add(costBg);
-        
-        // Custom EZ Badge inside cost
-        const ezBadge = this.add.graphics();
-        ezBadge.fillStyle(0xfbbf24, 1);
-        ezBadge.fillCircle(costX + 18, panelY + 60, 10);
-        c.add(ezBadge);
-        c.add(this.add.text(costX + 18, panelY + 60, 'EZ', { font: '700 11px sans-serif', fill: '#000000' }).setOrigin(0.5));
-
-        let costLabel = `${upgradeCost} EZ`;
-        let costColor = '#fbbf24';
-        if (isAlreadyUnlocked) {
-            costLabel = 'AÇIK';
-            costColor = '#22c55e';
-        } else if (isLockedFarther) {
-            costLabel = 'KİLİTLİ';
-            costColor = '#64748b';
-        } else if (userCurrentVal >= 100) {
-            costLabel = 'MAKSİMUM';
-            costColor = '#ef4444';
-        }
-        c.add(this.add.text(costX + 38, panelY + 60, costLabel, { font: '700 17px sans-serif', fill: costColor }).setOrigin(0, 0.5));
-
-        // Primary Action Upgrade button
-        const actionBtnY = panelY + 18;
-        const btnH = 38;
-
-        const actionBg = this.add.graphics();
-        let actionColor = 0xa855f7;
-        let actionText = '↑ YÜKSELT';
-        let actionActive = false;
-
-        if (isAlreadyUnlocked) {
-            actionColor = 0x1e293b;
-            actionText = 'AÇILDI ✓';
-            actionActive = false;
-        } else if (isEligibleToUpgrade) {
-            const canAfford = window.gameState.career.ez >= upgradeCost;
-            actionColor = canAfford ? 0xa855f7 : 0x475569;
-            actionText = canAfford ? '↑ YÜKSELT' : 'YETERSİZ EZ';
-            actionActive = canAfford;
-        } else if (isLockedFarther) {
-            actionColor = 0x1e293b;
-            actionText = '🔒 KİLİTLİ';
-            actionActive = false;
-        } else if (userCurrentVal >= 100) {
-            actionColor = 0x1e293b;
-            actionText = 'MAKSİMUM';
-            actionActive = false;
-        }
-
-        actionBg.fillStyle(actionColor, 1);
-        actionBg.fillRoundedRect(actionBtnX, actionBtnY, btnW, btnH, 8);
-        c.add(actionBg);
-
-        const btnTxt = this.add.text(actionBtnX + btnW / 2, actionBtnY + btnH / 2, actionText, {
-            font: '700 15px sans-serif', fill: '#ffffff'
-        }).setOrigin(0.5);
-        c.add(btnTxt);
-
-        if (actionActive) {
-            const actHit = this.add.rectangle(actionBtnX + btnW / 2, actionBtnY + btnH / 2, btnW, btnH, 0, 0).setInteractive({ useHandCursor: true });
-            if (window.UIUtils) window.UIUtils.addClickFeedback(this, actHit);
-            c.add(actHit);
-
-            actHit.on('pointerover', () => {
-                actionBg.clear();
-                actionBg.fillStyle(0xd946ef, 1);
-                actionBg.fillRoundedRect(actionBtnX, actionBtnY, btnW, btnH, 8);
-            });
-            actHit.on('pointerout', () => {
-                actionBg.clear();
-                actionBg.fillStyle(actionColor, 1);
-                actionBg.fillRoundedRect(actionBtnX, actionBtnY, btnW, btnH, 8);
-            });
-            actHit.on('pointerdown', () => {
-                this.executeSkillUpgrade(selKey, upgradeCost, selVal);
-            });
-        }
-
-        // Secondary VAZGEÇ cancel button
-        const cancelY = actionBtnY + btnH + 6;
-        const cancelBg = this.add.graphics();
-        cancelBg.fillStyle(0x0a101f, 1);
-        cancelBg.fillRoundedRect(actionBtnX, cancelY, btnW, 22, 6);
-        cancelBg.lineStyle(1, 0x1e293b, 1);
-        cancelBg.strokeRoundedRect(actionBtnX, cancelY, btnW, 22, 6);
-        c.add(cancelBg);
-
-        const cancelTxt = this.add.text(actionBtnX + btnW / 2, cancelY + 11, '✕ Vazgeç', { font: '700 10px sans-serif', fill: '#94a3b8' }).setOrigin(0.5);
-        c.add(cancelTxt);
-
-        const cancelHit = this.add.rectangle(actionBtnX + btnW / 2, cancelY + 11, btnW, 22, 0, 0).setInteractive({ useHandCursor: true });
-        if (window.UIUtils) window.UIUtils.addClickFeedback(this, cancelHit);
-        c.add(cancelHit);
-
-        cancelHit.on('pointerover', () => {
-            cancelTxt.setFill('#ef4444');
-        });
-        cancelHit.on('pointerout', () => {
-            cancelTxt.setFill('#94a3b8');
-        });
-        cancelHit.on('pointerdown', () => {
-            if (window.audioManager) window.audioManager.playSFX('button_click');
-            this.activeTab = 'season';
-            this.createTabBar();
-            this.renderTab('season');
-        });
-    }
-
-    drawMascot(c, x, y) {
-        // Hexagon background container glow
-        const hex = this.add.graphics();
-        hex.lineStyle(3, 0xd946ef, 1); 
-        hex.beginPath();
-        const R = 64;
-        for (let i = 0; i <= 6; i++) {
-            const angle = i * Math.PI / 3 - Math.PI / 2;
-            const vx = x + R * Math.cos(angle);
-            const vy = y - 10 + R * Math.sin(angle);
-            if (i === 0) hex.moveTo(vx, vy);
-            else hex.lineTo(vx, vy);
-        }
-        hex.closePath();
-        hex.strokePath();
-
-        // Outer cyan hexagon glow
-        const hex2 = this.add.graphics();
-        hex2.lineStyle(1.5, 0x00ffff, 0.15);
-        hex2.beginPath();
-        const R2 = 72;
-        for (let i = 0; i <= 6; i++) {
-            const angle = i * Math.PI / 3 - Math.PI / 2;
-            const vx = x + R2 * Math.cos(angle);
-            const vy = y - 10 + R2 * Math.sin(angle);
-            if (i === 0) hex2.moveTo(vx, vy);
-            else hex2.lineTo(vx, vy);
-        }
-        hex2.closePath();
-        hex2.strokePath();
-        c.add(hex);
-        c.add(hex2);
-
-        // FURIO Badge
-        const badgeBg = this.add.graphics();
-        badgeBg.fillStyle(0x0f0b22, 1);
-        badgeBg.lineStyle(1.5, 0x00ffff, 1);
-        badgeBg.fillRoundedRect(x - 30, y + 54, 60, 18, 4);
-        badgeBg.strokeRoundedRect(x - 30, y + 54, 60, 18, 4);
-        c.add(badgeBg);
-        c.add(this.add.text(x, y + 63, 'FURIO', { font: '700 10px sans-serif', fill: '#00ffff' }).setOrigin(0.5));
-
-        // Platform
-        const plat = this.add.graphics();
-        plat.fillStyle(0x05011a, 0.8);
-        plat.fillEllipse(x, y + 90, 120, 24);
-        plat.lineStyle(2, 0xd946ef, 0.15);
-        plat.strokeEllipse(x, y + 90, 120, 24);
-        plat.lineStyle(1.5, 0x00ffff, 0.15);
-        plat.strokeEllipse(x, y + 90, 135, 30);
-        c.add(plat);
-
-        // Mascot Body shadow
-        c.add(this.add.ellipse(x, y + 45, 36, 12, 0x000000, 0.4));
-
-        // Mascot
-        const av = this.add.container(x, y - 10);
-        
-        av.add(this.add.circle(0, 0, 36, 0xfacc15, 0.15)); // Glow
-        
-        const face = this.add.graphics();
-        face.fillStyle(0xfacc15, 1);
-        face.fillCircle(0, 0, 32);
-        face.lineStyle(2, 0xd97706, 1);
-        face.strokeCircle(0, 0, 32);
-        
-        av.add(face);
-        av.add(this.add.circle(-10, -6, 5, 0xffffff));
-        av.add(this.add.circle(-9, -6, 2.5, 0x000000));
-        av.add(this.add.circle(10, -6, 5, 0xffffff));
-        av.add(this.add.circle(9, -6, 2.5, 0x000000));
-
-        const mouth = this.add.graphics();
-        mouth.lineStyle(2.5, 0xd97706, 1);
-        mouth.beginPath();
-        mouth.arc(0, 4, 12, 0, Math.PI, false);
-        mouth.strokePath();
-        av.add(mouth);
-
-        c.add(av);
-
-        // Football ball
-        const ballG = this.add.graphics();
-        ballG.fillStyle(0xffffff, 1);
-        ballG.fillCircle(x + 55, y + 74, 14);
-        ballG.lineStyle(1.5, 0x000000, 1);
-        ballG.strokeCircle(x + 55, y + 74, 14);
-        ballG.fillStyle(0x000000, 1);
-        ballG.fillCircle(x + 55, y + 74, 3.5);
-        c.add(ballG);
     }
 
     getUpgradeCost(currentVal) {
@@ -4191,7 +3671,6 @@ showContractConfirmation(offer) {
             window.gameState.career.ez = Math.max(0, currentEz - cost);
         }
         window.gameState.player.attributes[statKey] = targetValue;
-        if (window.SaveManager) window.SaveManager.save();
 
         // Telemetry Event
         if (window.AnalyticsService) {
@@ -4208,11 +3687,6 @@ showContractConfirmation(offer) {
             window.GameStateManager.calculateOverall();
         }
 
-        // Update active selection target to next level if below 100
-        if (targetValue < 100) {
-            this.selectedUpgrade.targetValue = targetValue + 10;
-        }
-
         // Save progress instantly
         if (window.SaveManager) {
             window.SaveManager.save();
@@ -4225,12 +3699,10 @@ showContractConfirmation(offer) {
 
         // Update header UI right away
         this.updateHeaderBadges();
-        this.renderGelisimTab(); // Re-render to reflect new EZ balance
+        this.renderGelisimTab();
 
         this.showToast(`✅ Geliştirme Başarılı! Nitelik ${targetValue} seviyesine yükseltildi.`);
 
-        // Rebuild UI immediately
-        this.renderGelisimTab();
     }
 
     renderSquadTab() {
@@ -4252,13 +3724,10 @@ showContractConfirmation(offer) {
         const boxH = Math.floor((h - 12) / 2);
 
         // ---- 1. BAŞLANGIÇ KADROSU (3 OYUNCU) BOX ----
-        const topG = this.add.graphics();
-        topG.fillStyle(0x060212, 0.9).fillRoundedRect(x, y, leftW, boxH, 10);
-        topG.lineStyle(1.5, 0x22c55e, 0.35).strokeRoundedRect(x, y, leftW, boxH, 10);
-        c.add(topG);
+        c.add(UIUtils.drawPitch(this, x, y, leftW, boxH));
 
-        c.add(this.add.text(x + 16, y + 10, '⚽ BAŞLANGIÇ KADROSU (3 OYUNCU)', {
-            font: '700 12.5px sans-serif', fill: '#22c55e', letterSpacing: 1.5
+        c.add(this.add.text(x + 16, y + 10, 'İLK ÜÇ  ·  SAHA DİZİLİŞİ', {
+            font: '700 12.5px sans-serif', fill: '#effff5', letterSpacing: 1.3
         }));
 
         const cardW = Math.floor((leftW - 32) / 3);
@@ -4267,18 +3736,18 @@ showContractConfirmation(offer) {
 
         starting.forEach((player, idx) => {
             const cx = x + 10 + idx * (cardW + 6);
-            this.renderSquadCardNew(c, player, cx, cardY, cardW, cardH, true, 'BAŞLANGIÇ');
+            this.renderSquadCardNew(c, player, cx, cardY, cardW, cardH, true, 'İLK ÜÇ');
         });
 
         // ---- 2. YEDEKLER (3 OYUNCU) BOX ----
         const bY = y + boxH + 12;
         const botG = this.add.graphics();
-        botG.fillStyle(0x060212, 0.9).fillRoundedRect(x, bY, leftW, boxH, 10);
-        botG.lineStyle(1.5, 0xa855f7, 0.35).strokeRoundedRect(x, bY, leftW, boxH, 10);
+        botG.fillStyle(0x102025, 0.9).fillRoundedRect(x, bY, leftW, boxH, 10);
+        botG.lineStyle(1.5, 0x77a6b2, 0.42).strokeRoundedRect(x, bY, leftW, boxH, 10);
         c.add(botG);
 
-        c.add(this.add.text(x + 16, bY + 10, '🪑 YEDEKLER (3 OYUNCU)', {
-            font: '700 12.5px sans-serif', fill: '#a855f7', letterSpacing: 1.5
+        c.add(this.add.text(x + 16, bY + 10, 'YEDEKLER  ·  DEĞİŞİKLİK İÇİN OYUNCU SEÇ', {
+            font: '700 12.5px sans-serif', fill: '#a3d7e4', letterSpacing: 1.1
         }));
 
         bench.forEach((player, idx) => {
@@ -4297,8 +3766,8 @@ showContractConfirmation(offer) {
 
         // ---- 3. TAKIM GENİ SIDE PANEL ----
         const sideG = this.add.graphics();
-        sideG.fillStyle(0x070318, 0.95).fillRoundedRect(rightX, y, rightW, h, 10);
-        sideG.lineStyle(1.5, 0x00ffff, 0.4).strokeRoundedRect(rightX, y, rightW, h, 10);
+        sideG.fillStyle(0x14262a, 0.95).fillRoundedRect(rightX, y, rightW, h, 10);
+        sideG.lineStyle(1.5, 0x8cbf9f, 0.4).strokeRoundedRect(rightX, y, rightW, h, 10);
         c.add(sideG);
 
         const cxRight = rightX + rightW / 2;
@@ -4360,18 +3829,18 @@ showContractConfirmation(offer) {
 
     renderSquadCardNew(container, player, cx, cy, cw, ch, isStarting, statusLabel) {
         const g = this.add.graphics();
-        const mainColor = isStarting ? 0x22c55e : 0xa855f7;
+        const mainColor = isStarting ? 0x22c55e : 0x78a9bd;
         const isUser = player.isUserPlayer || player.id === 'user_player' || player.isUser;
 
         // Card background
-        g.fillStyle(0x0b061a, 0.95).fillRoundedRect(cx, cy, cw, ch, 8);
+        g.fillStyle(0x13252b, 0.95).fillRoundedRect(cx, cy, cw, ch, 8);
         g.lineStyle(1.5, mainColor, isStarting ? 0.7 : 0.4).strokeRoundedRect(cx, cy, cw, ch, 8);
         container.add(g);
 
         // Top-left Position Badge
         const posStr = (player.position || 'ST').toUpperCase();
         const posBg = this.add.graphics();
-        posBg.fillStyle(0x1e1535, 0.9);
+        posBg.fillStyle(0x284149, 0.9);
         posBg.fillRoundedRect(cx + 6, cy + 6, 28, 16, 4);
         posBg.lineStyle(1, mainColor, 0.6);
         posBg.strokeRoundedRect(cx + 6, cy + 6, 28, 16, 4);
@@ -4388,14 +3857,14 @@ showContractConfirmation(offer) {
         statBg.strokeRoundedRect(cx + cw - 48, cy + 6, 42, 16, 4);
         container.add(statBg);
         container.add(this.add.text(cx + cw - 27, cy + 14, statusLabel, {
-            font: '800 8.5px sans-serif', fill: isStarting ? '#4ade80' : '#d8b4fe'
+            font: '800 8.5px sans-serif', fill: isStarting ? '#4ade80' : '#cae0e8'
         }).setOrigin(0.5));
 
         // Center Avatar
         const avX = cx + 32, avY = cy + 46;
         container.add(this.add.circle(avX, avY, 17, mainColor, 0.2));
         const avBg = this.add.graphics();
-        avBg.fillStyle(0x120c2b, 1);
+        avBg.fillStyle(0x162d36, 1);
         avBg.fillCircle(avX, avY, 14);
         avBg.lineStyle(1.5, mainColor, 0.8);
         avBg.strokeCircle(avX, avY, 14);
@@ -4413,7 +3882,7 @@ showContractConfirmation(offer) {
             font: '700 11.5px sans-serif', fill: isUser ? '#fbbf24' : '#ffffff'
         }));
 
-        const flag = player.nationalityFlag || '🇹🇷';
+        const flag = player.nationalityFlag || '';
         container.add(this.add.text(cx + 54, cy + 49, `${flag} ${posStr}`, {
             font: '800 9px sans-serif', fill: '#94a3b8'
         }));

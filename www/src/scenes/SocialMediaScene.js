@@ -200,18 +200,10 @@ class SocialMediaScene extends Phaser.Scene {
 
     createBackground() {
         const bg = this.add.graphics();
-        bg.fillGradientStyle(0x0a011a, 0x050011, 0x090117, 0x03000b, 1);
+        bg.fillGradientStyle(0x101e26, 0x13232d, 0x17302f, 0x101c24, 1);
         bg.fillRect(0, 0, this.width, this.height);
 
-        // Neon Grid
-        const grid = this.add.graphics().setAlpha(0.08);
-        grid.lineStyle(1, 0xd946ef, 0.15);
-        for (let y = 0; y < this.height; y += 40) {
-            grid.beginPath(); grid.moveTo(0, y); grid.lineTo(this.width, y); grid.strokePath();
-        }
-        for (let x = 0; x < this.width; x += 40) {
-            grid.beginPath(); grid.moveTo(x, 0); grid.lineTo(x, this.height); grid.strokePath();
-        }
+
     }
 
     createHeader() {
@@ -227,12 +219,14 @@ class SocialMediaScene extends Phaser.Scene {
         this.add.text(70, 42, "FURIO\nFC", { font: '700 13px sans-serif', fill: '#00ffff', align: 'center', lineSpacing: -4 }).setOrigin(0.5);
 
         // Titles
-        this.add.text(140, 25, "MAÇ SONU SOSYAL MEDYA", { font: '700 27px sans-serif', fill: '#ffffff', letterSpacing: 2 }).setShadow(0, 0, '#d946ef', 10, true, true);
-        this.add.text(140, 55, "TARAFTARLAR NE DİYOR?", { font: '800 12px sans-serif', fill: '#00ffff', letterSpacing: 1.5 });
+        this.add.text(140, 25, "MAÇ GÜNDEMİ", { font: '700 27px sans-serif', fill: '#ffffff', letterSpacing: 2 }).setShadow(0, 0, '#a8ebc2', 10, true, true);
+        const headline = this.matchStats.story?.headline
+            ? MatchStory.headline(this.matchStats.story, window.gameState.settings.language === 'tr') : "Taraftar ve basın tepkileri";
+        this.add.text(140, 55, headline, { font: '800 12px sans-serif', fill: '#00ffff', letterSpacing: 1.5 });
 
         // Close Button
-        const closeBtn = this.add.circle(this.width - 40, 40, 18, 0x1d1330).setStrokeStyle(2, 0xd946ef).setInteractive({ useHandCursor: true });
-        this.add.text(this.width - 40, 40, "X", { font: '700 15px sans-serif', fill: '#d946ef' }).setOrigin(0.5);
+        const closeBtn = this.add.circle(this.width - 40, 40, 18, 0x273f47).setStrokeStyle(2, 0x79bb98).setInteractive({ useHandCursor: true });
+        this.add.text(this.width - 40, 40, "X", { font: '700 15px sans-serif', fill: '#a8ebc2' }).setOrigin(0.5);
         
         closeBtn.on('pointerdown', () => {
             this.cameras.main.fadeOut(300);
@@ -246,13 +240,12 @@ class SocialMediaScene extends Phaser.Scene {
         
         // Profile Card
         const pCard = this.add.graphics();
-        pCard.fillStyle(0x0a011a, 0.8).fillRoundedRect(this.leftColX, y, this.leftColWidth, 60, 12);
-        pCard.lineStyle(2, 0xd946ef, 0.15).strokeRoundedRect(this.leftColX, y, this.leftColWidth, 60, 12);
+        pCard.fillStyle(0x101e26, 0.8).fillRoundedRect(this.leftColX, y, this.leftColWidth, 60, 12);
+        pCard.lineStyle(2, 0x79bb98, 0.15).strokeRoundedRect(this.leftColX, y, this.leftColWidth, 60, 12);
         
-        const avatarBg = this.add.circle(this.leftColX + 35, y + 30, 20, 0x1d1330).setStrokeStyle(2, 0x00ffff);
+        const avatarBg = this.add.circle(this.leftColX + 35, y + 30, 20, 0x273f47).setStrokeStyle(2, 0x00ffff);
         const avatarIcon = this.add.text(this.leftColX + 35, y + 30, "😎", { fontSize: '21px' }).setOrigin(0.5);
         const nameTextObj = this.add.text(this.leftColX + 70, y + 15, this.username.toUpperCase(), { font: '700 15px sans-serif', fill: '#ffffff' });
-        this.add.text(this.leftColX + 70, y + 15, this.username.toUpperCase(), { font: '700 15px sans-serif', fill: '#ffffff' });
         const level = window.gameState.player.level || 1;
         const ez = window.gameState.career.ez || 0;
         const ezText = this.add.text(this.leftColX + 70, y + 35, `Lvl ${level}  |  ${ez} EZ`, { font: '800 11px sans-serif', fill: '#facc15' });
@@ -308,7 +301,7 @@ class SocialMediaScene extends Phaser.Scene {
 
         // Community Stats
         const csG = this.add.graphics();
-        csG.lineStyle(2, 0xd946ef, 0.15).strokeRoundedRect(this.leftColX, y, this.leftColWidth, 240, 12);
+        csG.lineStyle(2, 0x79bb98, 0.15).strokeRoundedRect(this.leftColX, y, this.leftColWidth, 240, 12);
         const csTitle = this.add.text(this.leftColX + 15, y - 10, " TOPLULUK İSTATİSTİKLERİ ", { font: '800 11px sans-serif', fill: '#00ffff', backgroundColor: '#0a011a' });
         this.sidebarElements.push(csG, csTitle);
 
@@ -359,7 +352,7 @@ class SocialMediaScene extends Phaser.Scene {
         else if (diff < 0) { resColor = 0xef4444; resText = "MAĞLUBİYET"; }
 
         const rG = this.add.graphics();
-        rG.fillStyle(0x0a021a, 0.9).fillRoundedRect(this.mainX, y, rw, rh, 12);
+        rG.fillStyle(0x182e33, 0.9).fillRoundedRect(this.mainX, y, rw, rh, 12);
         rG.lineStyle(2, resColor, 1).strokeRoundedRect(this.mainX, y, rw, rh, 12);
         
         // Result Badge
@@ -367,7 +360,7 @@ class SocialMediaScene extends Phaser.Scene {
         this.add.text(this.mainX + 70, y + 20, resText, { font: '700 13px sans-serif', fill: '#000000', letterSpacing: 1 }).setOrigin(0.5);
 
         // Scores
-        this.add.circle(this.mainX + 50, y + 70, 22, 0x1d1330).setStrokeStyle(2, this.currentClubColor);
+        this.add.circle(this.mainX + 50, y + 70, 22, 0x273f47).setStrokeStyle(2, this.currentClubColor);
         this.add.text(this.mainX + 50, y + 70, "😎", { fontSize: '21px' }).setOrigin(0.5);
         this.add.text(this.mainX + 85, y + 55, this.currentClubShort.toUpperCase(), { font: '700 17px sans-serif', fill: '#' + this.currentClubColor.toString(16).padStart(6, '0') });
         this.add.text(this.mainX + 85, y + 75, this.currentClubName, { font: '700 12px sans-serif', fill: '#cbd5e1' });
@@ -389,12 +382,12 @@ class SocialMediaScene extends Phaser.Scene {
         const starColor = this.starPlayer.color;
 
         const mG = this.add.graphics();
-        mG.fillStyle(0x0a021a, 0.9).fillRoundedRect(mx, y, mw, rh, 12);
+        mG.fillStyle(0x182e33, 0.9).fillRoundedRect(mx, y, mw, rh, 12);
         mG.lineStyle(2, starColor, 1).strokeRoundedRect(mx, y, mw, rh, 12);
 
         this.add.text(mx + mw/2, y + 20, "🌟 MAÇIN YILDIZI", { font: '700 15px sans-serif', fill: '#facc15', letterSpacing: 1 }).setOrigin(0.5);
 
-        this.add.circle(mx + 40, y + 65, 20, 0x1d1330).setStrokeStyle(2, starColor);
+        this.add.circle(mx + 40, y + 65, 20, 0x273f47).setStrokeStyle(2, starColor);
         this.add.text(mx + 40, y + 65, this.starPlayer.name === this.username ? "😎" : "🤖", { fontSize: '21px' }).setOrigin(0.5);
 
         this.add.text(mx + 75, y + 50, this.starPlayer.name, { font: '700 17px sans-serif', fill: '#ffffff' });
@@ -430,7 +423,7 @@ class SocialMediaScene extends Phaser.Scene {
         const space = 16;
 
         // Tab header
-        const header = this.add.text(fX, fY - 5, "🎵 FUTİOTİC - VİDEO YORUMLARI", { font: '700 15px sans-serif', fill: '#d946ef', letterSpacing: 1 });
+        const header = this.add.text(fX, fY - 5, "🎵 FUTİOTİC - VİDEO YORUMLARI", { font: '700 15px sans-serif', fill: '#a8ebc2', letterSpacing: 1 });
         this.feedContainer.add(header);
         fY += 20;
 
@@ -442,16 +435,16 @@ class SocialMediaScene extends Phaser.Scene {
 
             const cg = this.add.graphics();
             cg.fillStyle(0x130526, 0.8).fillRoundedRect(cx, cy, cw, ch, 10);
-            cg.lineStyle(1.5, 0xd946ef, 0.25).strokeRoundedRect(cx, cy, cw, ch, 10);
+            cg.lineStyle(1.5, 0x79bb98, 0.25).strokeRoundedRect(cx, cy, cw, ch, 10);
 
             // Video thumbnail area (dark with play button)
             const thumbG = this.add.graphics();
             thumbG.fillStyle(0x0a0118, 0.9).fillRoundedRect(cx + 8, cy + 8, cw - 16, 70, 6);
-            const playBtn = this.add.text(cx + cw/2, cy + 43, "▶", { font: '700 29px sans-serif', fill: '#d946ef' }).setOrigin(0.5).setAlpha(0.85);
+            const playBtn = this.add.text(cx + cw/2, cy + 43, "▶", { font: '700 29px sans-serif', fill: '#a8ebc2' }).setOrigin(0.5).setAlpha(0.85);
             const dur = this.add.text(cx + cw - 18, cy + 70, post.duration, { font: '700 9px sans-serif', fill: '#ffffff', backgroundColor: '#000000cc', padding: { x: 3, y: 1 } }).setOrigin(1, 1);
 
             // Avatar & Name
-            const avBg = this.add.circle(cx + 25, cy + 100, 12, 0x1d1330).setStrokeStyle(1, 0x00ffff);
+            const avBg = this.add.circle(cx + 25, cy + 100, 12, 0x273f47).setStrokeStyle(1, 0x00ffff);
             const avIcon = this.add.text(cx + 25, cy + 100, "👤", { fontSize: '13px' }).setOrigin(0.5);
             const usr = this.add.text(cx + 42, cy + 93, post.username, { font: '800 10px sans-serif', fill: '#ffffff' });
             const time = this.add.text(cx + 42, cy + 107, post.time, { font: '700 9px sans-serif', fill: '#94a3b8' });
@@ -479,7 +472,7 @@ class SocialMediaScene extends Phaser.Scene {
                 curViews++;
                 views.setText(`👁️ ${fmt(curViews)}`);
                 this.tweens.add({ targets: playBtn, scale: 1.3, duration: 120, yoyo: true });
-                this.showToast(`▶ Video oynatılıyor: "${post.title.substring(0, 20)}..."`, 0xd946ef);
+                this.showToast(`▶ Video oynatılıyor: "${post.title.substring(0, 20)}..."`, 0x79bb98);
             });
 
             // Interactive Like Click
@@ -562,7 +555,7 @@ class SocialMediaScene extends Phaser.Scene {
             const lbl = this.add.text(cx + 38, cy + 55, picType.label, { font: '700 8px sans-serif', fill: '#e0e0e0' }).setOrigin(0.5);
 
             // Avatar & Name
-            const avBg = this.add.circle(cx + 85, cy + 20, 10, 0x1d1330).setStrokeStyle(1, 0xe040fb);
+            const avBg = this.add.circle(cx + 85, cy + 20, 10, 0x273f47).setStrokeStyle(1, 0xe040fb);
             const avIcon = this.add.text(cx + 85, cy + 20, "👤", { fontSize: '11px' }).setOrigin(0.5);
             const usr = this.add.text(cx + 100, cy + 13, post.username, { font: '800 10px sans-serif', fill: '#ffffff' });
             const subTag = this.add.text(cx + 100, cy + 26, picType.tagInfo, { font: '700 8.5px sans-serif', fill: '#a855f7' });
@@ -620,7 +613,7 @@ class SocialMediaScene extends Phaser.Scene {
             cg.lineStyle(1.5, 0x38bdf8, 0.35).strokeRoundedRect(cx, cy, cw, ch, 10);
 
             // Avatar & Name
-            const avBg = this.add.circle(cx + 25, cy + 25, 14, 0x1d1330).setStrokeStyle(1, 0x38bdf8);
+            const avBg = this.add.circle(cx + 25, cy + 25, 14, 0x273f47).setStrokeStyle(1, 0x38bdf8);
             const avIcon = this.add.text(cx + 25, cy + 25, "👤", { fontSize: '15px' }).setOrigin(0.5);
             const usr = this.add.text(cx + 45, cy + 18, post.username, { font: '800 11px sans-serif', fill: '#ffffff' });
             const time = this.add.text(cx + 45, cy + 32, (Math.floor(Math.random() * 50) + 1) + "dk önce", { font: '700 9px sans-serif', fill: '#94a3b8' });
@@ -680,7 +673,7 @@ class SocialMediaScene extends Phaser.Scene {
         // 1. MATCH REWARDS & INCOME PANEL
         const rPanelH = 160;
         const rG = this.add.graphics();
-        rG.fillStyle(0x0a011a, 0.9).fillRoundedRect(this.rightX, y, w, rPanelH, 12);
+        rG.fillStyle(0x101e26, 0.9).fillRoundedRect(this.rightX, y, w, rPanelH, 12);
         rG.lineStyle(2, 0xfacc15, 0.5).strokeRoundedRect(this.rightX, y, w, rPanelH, 12);
         
         this.add.text(this.rightX + 16, y + 14, "🎁 MAÇ ÖDÜLLERİ", { font: '700 13px sans-serif', fill: '#facc15', letterSpacing: 1 });
@@ -713,14 +706,14 @@ class SocialMediaScene extends Phaser.Scene {
         // 2. POPULAR TAGS
         const tPanelH = 150;
         const tG = this.add.graphics();
-        tG.fillStyle(0x0a011a, 0.8).fillRoundedRect(this.rightX, y, w, tPanelH, 12);
+        tG.fillStyle(0x101e26, 0.8).fillRoundedRect(this.rightX, y, w, tPanelH, 12);
         tG.lineStyle(2, 0x00ffff, 0.15).strokeRoundedRect(this.rightX, y, w, tPanelH, 12);
         
         this.add.text(this.rightX + 16, y + 14, "POPÜLER ETİKETLER", { font: '700 13px sans-serif', fill: '#00ffff', letterSpacing: 1 });
 
         let ty = y + 40;
         this.hashtags.slice(0, 4).forEach(h => {
-            this.add.circle(this.rightX + 22, ty + 7, 3, 0xd946ef);
+            this.add.circle(this.rightX + 22, ty + 7, 3, 0x79bb98);
             this.add.text(this.rightX + 34, ty, h.tag, { font: '800 11px sans-serif', fill: '#ffffff' });
             this.add.text(this.rightX + w - 16, ty, h.usage + " kullanım", { font: '700 9.5px sans-serif', fill: '#94a3b8' }).setOrigin(1, 0);
             ty += 24;
@@ -731,14 +724,14 @@ class SocialMediaScene extends Phaser.Scene {
         // 3. RISING CREATORS
         const cPanelH = 160;
         const cG = this.add.graphics();
-        cG.fillStyle(0x0a011a, 0.8).fillRoundedRect(this.rightX, y, w, cPanelH, 12);
-        cG.lineStyle(2, 0xd946ef, 0.15).strokeRoundedRect(this.rightX, y, w, cPanelH, 12);
+        cG.fillStyle(0x101e26, 0.8).fillRoundedRect(this.rightX, y, w, cPanelH, 12);
+        cG.lineStyle(2, 0x79bb98, 0.15).strokeRoundedRect(this.rightX, y, w, cPanelH, 12);
 
-        this.add.text(this.rightX + 16, y + 14, "YÜKSELEN İÇERİK ÜRETİCİLER", { font: '700 12.5px sans-serif', fill: '#d946ef', letterSpacing: 1 });
+        this.add.text(this.rightX + 16, y + 14, "YÜKSELEN İÇERİK ÜRETİCİLER", { font: '700 12.5px sans-serif', fill: '#a8ebc2', letterSpacing: 1 });
 
         let cy = y + 42;
         this.creators.forEach(c => {
-            this.add.circle(this.rightX + 28, cy + 9, 13, 0x1d1330).setStrokeStyle(1, 0x00ffff);
+            this.add.circle(this.rightX + 28, cy + 9, 13, 0x273f47).setStrokeStyle(1, 0x00ffff);
             this.add.text(this.rightX + 28, cy + 9, "⚡", { fontSize: '12px' }).setOrigin(0.5);
             
             this.add.text(this.rightX + 50, cy, c.handle, { font: '800 11px sans-serif', fill: '#ffffff' });
@@ -756,8 +749,8 @@ class SocialMediaScene extends Phaser.Scene {
         const barH = 65;
         const y = this.height - barH;
         const bg = this.add.graphics();
-        bg.fillStyle(0x0a011a, 0.95).fillRect(0, y, this.width, barH);
-        bg.lineStyle(2, 0xd946ef, 0.15).moveTo(0, y).lineTo(this.width, y).strokePath();
+        bg.fillStyle(0x101e26, 0.95).fillRect(0, y, this.width, barH);
+        bg.lineStyle(2, 0x79bb98, 0.15).moveTo(0, y).lineTo(this.width, y).strokePath();
 
         // Next Match Logic
         if (this.nextFixture) {
@@ -778,9 +771,8 @@ class SocialMediaScene extends Phaser.Scene {
             this.add.circle(630, y + barH/2, 14).setStrokeStyle(2, aClub ? aClub.primaryColor : 0xef4444);
             this.add.text(585, y + barH/2, aShort.toUpperCase(), { font: '700 17px sans-serif', fill: '#ffffff' }).setOrigin(1, 0.5);
 
-            const daysLeft = Math.floor(Math.random() * 4) + 2;
-            const hoursLeft = Math.floor(Math.random() * 23);
-            this.add.text(700, y + barH/2, `⏱️ ${daysLeft} GÜN ${hoursLeft} SAAT`, { font: '700 15px sans-serif', fill: '#facc15' }).setOrigin(0, 0.5);
+            const week = this.nextFixture.week || this.nextFixture.round || window.gameState.career.currentWeek;
+            this.add.text(700, y + barH/2, `${week}. HAFTA`, { font: '700 15px sans-serif', fill: '#facc15' }).setOrigin(0, 0.5);
         } else {
             this.add.text(this.width/2 - 100, y + barH/2, "SEZON TAMAMLANDI", { font: '700 15px sans-serif', fill: '#ffffff' }).setOrigin(0.5);
         }
@@ -790,7 +782,7 @@ class SocialMediaScene extends Phaser.Scene {
         const btnX = this.width - btnW - 30;
         const btnY = y + 10;
         const bG = this.add.graphics();
-        bG.fillGradientStyle(0xd946ef, 0xc026d3, 0xa21caf, 0x86198f, 1).fillRoundedRect(btnX, btnY, btnW, barH - 20, 8);
+        bG.fillGradientStyle(0x79bb98, 0x619f83, 0x528c76, 0x47749b, 1).fillRoundedRect(btnX, btnY, btnW, barH - 20, 8);
         
         const hitArea = this.add.rectangle(btnX + btnW/2, btnY + (barH - 20)/2, btnW, barH - 20, 0, 0).setInteractive({ useHandCursor: true });
         this.add.text(btnX + btnW/2, btnY + (barH - 20)/2, "DEVAM ET   ▶", { font: '700 17px sans-serif', fill: '#ffffff', letterSpacing: 2 }).setOrigin(0.5);

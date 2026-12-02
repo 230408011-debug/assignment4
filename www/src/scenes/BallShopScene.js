@@ -3,9 +3,9 @@ class BallShopScene extends Phaser.Scene {
         super('BallShopScene');
         this.balls = [
             { id: 'ball_basic', name: 'KLASİK TOP', level: 1, xp: 0, bounce: 0.6, description: 'Standart sokak futbolu topu.', rarity: 'COMMON', badge: 'BAŞLANGIÇ', class: 'common' },
-            { id: 'ball_street', name: 'SOKAK TOPU', level: 2, xp: 100, bounce: 0.65, description: 'Daha iyi sekme ve kontrol.', rarity: 'NADİR', badge: 'SOKAK', class: 'rare' },
+            { id: 'ball_street', name: 'SOKAK TOPU', level: 2, xp: 100, bounce: 0.65, description: 'Sokak sahalarına özgü desen.', rarity: 'NADİR', badge: 'SOKAK', class: 'rare' },
             { id: 'ball_neon', name: 'NEON TOP', level: 3, xp: 250, bounce: 0.65, description: 'Gece maçları için özel neon kaplama.', rarity: 'EPİK', badge: 'NEON', class: 'epic' },
-            { id: 'ball_fire', name: 'ATEŞ TOPU', level: 4, xp: 500, bounce: 0.7, description: 'Yüksek hız ve vuruş gücü!', rarity: 'EPİK', badge: 'ATEŞ', class: 'special' },
+            { id: 'ball_fire', name: 'ATEŞ TOPU', level: 4, xp: 500, bounce: 0.7, description: 'Sıcak renkli maç topu.', rarity: 'EPİK', badge: 'ATEŞ', class: 'special' },
             { id: 'ball_legendary', name: 'EFSANEVİ TOP', level: 5, xp: 1000, bounce: 0.75, description: 'Sahanın gerçek efsaneleri için.', rarity: 'EFSANEVİ', badge: 'EFSANE', class: 'legendary' }
         ];
         this.currentTab = 'TÜMÜ'; // TÜMÜ, SAHİP OLUNAN, KİLİTLİ
@@ -30,6 +30,7 @@ class BallShopScene extends Phaser.Scene {
         const overlay = document.createElement('div');
         overlay.id = 'cyber-shop-overlay';
         overlay.className = 'ball-shop-overlay';
+        this.events.once('shutdown', () => overlay.remove());
 
         // Background Image Underlay
         const bgUnderlay = document.createElement('div');
@@ -38,13 +39,22 @@ class BallShopScene extends Phaser.Scene {
 
         // Render Function
         const render = () => {
-            const xp = window.gameState.player.xp || 0;
+            const player = window.gameState.player;
+            const level = player.level || 1;
+            const xp = (player.xp || 0) + 500 * (level - 1) * level;
             const currentLevel = this.calculateLevel(xp);
             const nextLevelXP = this.balls[currentLevel + 1] ? this.balls[currentLevel + 1].xp : 1000;
             const prevLevelXP = currentLevel > 0 ? this.balls[currentLevel].xp : 0;
-            const progressPercent = Phaser.Math.Clamp(((xp - prevLevelXP) / (nextLevelXP - prevLevelXP)) * 100, 0, 100);
+            const progressPercent = nextLevelXP <= prevLevelXP ? 100
+                : Phaser.Math.Clamp(((xp - prevLevelXP) / (nextLevelXP - prevLevelXP)) * 100, 0, 100);
 
-            const unlockedCount = window.gameState.customization.unlockedBalls.length;
+            const unlocked = window.gameState.customization.unlockedBalls;
+            const earned = this.balls.filter(ball => ball.xp <= xp && !unlocked.includes(ball.id));
+            if (earned.length) {
+                unlocked.push(...earned.map(ball => ball.id));
+                window.SaveManager?.save();
+            }
+            const unlockedCount = unlocked.length;
             const totalCount = this.balls.length;
 
             // Filtered Balls
@@ -67,7 +77,7 @@ class BallShopScene extends Phaser.Scene {
             container.innerHTML = `
                 <!-- TOP HEADER -->
                 <div class="shop-header">
-                    <div class="shop-back-btn" id="cyber-shop-back-btn">←</div>
+                    <button class="shop-back-btn" id="cyber-shop-back-btn" aria-label="Geri dön">←</button>
                     
                     <div class="progress-widget">
                         <span class="progress-widget-icon">⚽</span>
@@ -87,9 +97,8 @@ class BallShopScene extends Phaser.Scene {
                     </div>
 
                     <div class="filter-widget">
-                        <button class="filter-btn">
-                            <span>⚙</span> Nadirliğe Göre
-                        </button>
+                        <span class="progress-widget-title">MAÇ TOPU</span>
+                        <span class="progress-widget-sub">${this.balls.find(ball => ball.id === window.gameState.customization.equipped.ball)?.name || 'KLASİK TOP'}</span>
                     </div>
                 </div>
 
@@ -102,6 +111,7 @@ class BallShopScene extends Phaser.Scene {
 
                 <!-- CARDS GRID -->
                 <div class="cards-container">
+                    ${filteredBalls.length ? '' : '<p class="collection-empty">Bu grupta top yok.</p>'}
                     ${filteredBalls.map(ball => {
                         const isUnlocked = window.gameState.customization.unlockedBalls.includes(ball.id);
                         const isSelected = window.gameState.customization.equipped.ball === ball.id;
@@ -112,15 +122,13 @@ class BallShopScene extends Phaser.Scene {
                         } else if (isUnlocked) {
                             actionHtml = `<button class="card-action-btn btn-equip" data-equip-id="${ball.id}">SEÇ</button>`;
                         } else {
-                            actionHtml = `<button class="card-action-btn btn-locked">${ball.xp} XP GEREKLİ</button>`;
+                            actionHtml = `<button class="card-action-btn btn-locked" disabled>${ball.xp} XP GEREKLİ</button>`;
                         }
 
-                        const visualHtml = isUnlocked 
-                            ? this.drawBallSVG(ball.id) 
-                            : `<div class="locked-hud-ring"><span class="lock-icon">🔒</span></div>`;
+                        const visualHtml = this.drawBallSVG(ball.id);
 
                         return `
-                            <div class="ball-card ${ball.class} ${isSelected ? 'selected' : ''}">
+                            <div class="ball-card ${ball.class} ${isUnlocked ? '' : 'locked'} ${isSelected ? 'selected' : ''}">
                                 <div class="card-badge ${ball.class}">${ball.badge}</div>
                                 <div class="ball-visual-container">
                                     ${visualHtml}
@@ -139,18 +147,11 @@ class BallShopScene extends Phaser.Scene {
                     <div class="footer-info">
                         <span class="footer-info-icon">ℹ</span>
                         <span class="footer-info-text">
-                            Daha fazla top aç, daha fazla stil kazan!<br>
-                            Her top, sahadaki tarzını yansıtır.
+                            Maçlardan XP kazanarak koleksiyonu aç. Seçtiğin top sonraki maçta kullanılır.
                         </span>
                     </div>
 
-                    <div class="brand-panel">
-                        <span class="brand-icon">⚽</span>
-                        <div class="brand-details">
-                            <span class="brand-title">FURIO FC</span>
-                            <span class="brand-sub">Sokakta Efsane Ol</span>
-                        </div>
-                    </div>
+
                 </div>
             `;
 
@@ -170,7 +171,7 @@ class BallShopScene extends Phaser.Scene {
                     });
                 };
                 backBtn.onclick = closeShop;
-                backBtn.ontouchend = (e) => { e.preventDefault(); closeShop(); };
+
             }
 
             // Tab Buttons
@@ -269,7 +270,7 @@ class BallShopScene extends Phaser.Scene {
         style.innerHTML = `
             .ball-shop-overlay {
                 position: fixed;
-                top: 0; left: 0; width: 100%; height: 100dvh;
+                inset: 0; width: 100%; height: 100%;
                 background: radial-gradient(circle at center, rgba(15, 23, 42, 0.85) 0%, rgba(3, 7, 18, 0.98) 100%);
                 z-index: 10000;
                 font-family: 'sans-serif', sans-serif;
@@ -296,7 +297,7 @@ class BallShopScene extends Phaser.Scene {
                 justify-content: space-between;
                 align-items: center;
                 position: relative;
-                height: 44px;
+                height: 54px;
                 flex-shrink: 0;
             }
 
@@ -305,20 +306,20 @@ class BallShopScene extends Phaser.Scene {
                 height: 40px;
                 border-radius: 50%;
                 background: rgba(15, 23, 42, 0.6);
-                border: 2px solid #db2777;
+                border: 2px solid #5b9a7a;
                 color: #fff;
                 font-size: 20px;
                 display: flex;
                 justify-content: center;
                 align-items: center;
                 cursor: pointer;
-                box-shadow: 0 0 15px rgba(219, 39, 119, 0.4);
+                box-shadow: 0 0 15px rgba(128, 186, 157, 0.36);
                 transition: all 0.2s ease;
             }
             .shop-back-btn:hover {
                 transform: scale(1.1);
-                box-shadow: 0 0 25px #db2777;
-                background: #db2777;
+                box-shadow: 0 0 25px #5b9a7a;
+                background: #5b9a7a;
             }
 
             .progress-widget {
@@ -379,7 +380,7 @@ class BallShopScene extends Phaser.Scene {
                 width: 240px;
                 height: 18px;
                 background: rgba(15, 23, 42, 0.8);
-                border: 1.5px solid #db2777;
+                border: 1.5px solid #5b9a7a;
                 border-radius: 9px;
                 position: relative;
                 margin-top: 2px;
@@ -388,10 +389,10 @@ class BallShopScene extends Phaser.Scene {
             }
             .xp-bar-fill {
                 height: 100%;
-                background: linear-gradient(90deg, #7c3aed 0%, #db2777 100%);
+                background: linear-gradient(90deg, #7c3aed 0%, #5b9a7a 100%);
                 width: 0%;
                 transition: width 0.5s ease;
-                box-shadow: 0 0 10px #db2777;
+                box-shadow: 0 0 10px #5b9a7a;
             }
             .xp-bar-text {
                 position: absolute;
@@ -407,27 +408,6 @@ class BallShopScene extends Phaser.Scene {
             .filter-widget {
                 position: relative;
             }
-            .filter-btn {
-                background: rgba(20, 25, 45, 0.6);
-                border: 1px solid rgba(124, 58, 237, 0.4);
-                border-radius: 12px;
-                padding: 10px 16px;
-                color: #cbd5e1;
-                font-size: 13px;
-                font-weight: 700;
-                cursor: pointer;
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                transition: all 0.2s ease;
-                text-transform: uppercase;
-            }
-            .filter-btn:hover {
-                border-color: #06b6d4;
-                color: #fff;
-                box-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
-            }
-
             .tabs-bar {
                 display: flex;
                 justify-content: center;
@@ -449,38 +429,44 @@ class BallShopScene extends Phaser.Scene {
                 letter-spacing: 1px;
             }
             .tab-item:hover {
-                border-color: #db2777;
+                border-color: #5b9a7a;
                 color: #fff;
             }
             .tab-item.active {
                 background: rgba(219, 39, 119, 0.15);
-                border-color: #db2777;
+                border-color: #5b9a7a;
                 color: #fff;
-                box-shadow: 0 0 12px rgba(219, 39, 119, 0.4);
+                box-shadow: 0 0 12px rgba(128, 186, 157, 0.36);
                 text-shadow: 0 0 5px #fff;
             }
 
             .cards-container {
-                display: flex;
-                justify-content: flex-start;
+                display: grid;
+                grid-auto-flow: column;
+                grid-auto-columns: minmax(156px, 1fr);
                 align-items: center;
                 gap: 12px;
                 flex-grow: 1;
                 min-height: 0;
-                margin-top: 6px;
-                margin-bottom: 6px;
-                overflow-x: auto;
-                overflow-y: hidden;
-                padding: 4px 4px;
+                overflow: auto;
+                padding: 10px 4px;
+                touch-action: pan-x;
                 -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x proximity;
             }
 
+            .collection-empty { color: #d5e8e0; margin: 20px; }
+            .ball-card.locked .ball-visual-container { opacity: 0.58; }
+            .filter-widget { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+
             .ball-card {
-                width: 140px;
+                width: 100%;
+                scroll-snap-align: start;
                 height: 100%;
-                max-height: 190px;
+                min-height: 182px;
+                max-height: 260px;
                 flex-shrink: 0;
-                background: rgba(15, 20, 35, 0.85);
+                background: rgba(21, 40, 44, 0.95);
                 border-radius: 12px;
                 position: relative;
                 padding: 8px;
@@ -502,7 +488,7 @@ class BallShopScene extends Phaser.Scene {
             .ball-card:hover {
                 transform: translateY(-4px);
             }
-            .ball-card.common:hover { box-shadow: 0 0 15px rgba(219, 39, 119, 0.3); border-color: #db2777; }
+            .ball-card.common:hover { box-shadow: 0 0 15px rgba(219, 39, 119, 0.3); border-color: #5b9a7a; }
             .ball-card.rare:hover { box-shadow: 0 0 15px rgba(6, 182, 212, 0.3); border-color: #06b6d4; }
             .ball-card.epic:hover { box-shadow: 0 0 15px rgba(168, 85, 247, 0.3); border-color: #a855f7; }
             .ball-card.special:hover { box-shadow: 0 0 15px rgba(249, 115, 22, 0.3); border-color: #f97316; }
@@ -511,7 +497,7 @@ class BallShopScene extends Phaser.Scene {
             .ball-card.selected {
                 transform: translateY(-4px);
             }
-            .ball-card.common.selected { box-shadow: 0 0 20px rgba(219, 39, 119, 0.6); border: 2px solid #db2777; }
+            .ball-card.common.selected { box-shadow: 0 0 20px rgba(219, 39, 119, 0.6); border: 2px solid #5b9a7a; }
             .ball-card.rare.selected { box-shadow: 0 0 20px rgba(6, 182, 212, 0.6); border: 2px solid #06b6d4; }
             .ball-card.epic.selected { box-shadow: 0 0 20px rgba(168, 85, 247, 0.6); border: 2px solid #a855f7; }
             .ball-card.special.selected { box-shadow: 0 0 20px rgba(249, 115, 22, 0.6); border: 2px solid #f97316; }
@@ -527,7 +513,7 @@ class BallShopScene extends Phaser.Scene {
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
             }
-            .card-badge.common { background: rgba(219, 39, 119, 0.15); border: 1px solid #db2777; color: #db2777; }
+            .card-badge.common { background: rgba(219, 39, 119, 0.15); border: 1px solid #5b9a7a; color: #5b9a7a; }
             .card-badge.rare { background: rgba(6, 182, 212, 0.15); border: 1px solid #06b6d4; color: #06b6d4; }
             .card-badge.epic { background: rgba(168, 85, 247, 0.15); border: 1px solid #a855f7; color: #a855f7; }
             .card-badge.special { background: rgba(249, 115, 22, 0.15); border: 1px solid #f97316; color: #f97316; }
@@ -657,7 +643,7 @@ class BallShopScene extends Phaser.Scene {
 
             .brand-panel {
                 background: linear-gradient(90deg, rgba(124, 58, 237, 0.2) 0%, rgba(219, 39, 119, 0.2) 100%);
-                border: 1px solid #db2777;
+                border: 1px solid #5b9a7a;
                 border-radius: 6px;
                 padding: 4px 10px;
                 display: flex;

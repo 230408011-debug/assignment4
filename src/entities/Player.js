@@ -257,11 +257,7 @@ class Player extends Phaser.GameObjects.Container {
         if (this.diveCooldown > 0) this.diveCooldown -= delta;
         if (this.possessionTimer > 0) this.possessionTimer -= delta;
         if (this.catchCooldown > 0) this.catchCooldown -= delta;
-        if (this.dashBoost > 0) {
-            this.dashBoost -= delta;
-            const boostRatio = this.dashBoost / 800;
-            this.body.setAcceleration(Math.cos(this.dashAngle) * this.dashSpeed * 15 * boostRatio, Math.sin(this.dashAngle) * this.dashSpeed * 15 * boostRatio);
-        }
+        this.dashBoost = Math.max(0, (this.dashBoost || 0) - delta);
 
         // Goalkeeper Catch held state
         if (this.isHoldingBall) {
@@ -290,55 +286,14 @@ class Player extends Phaser.GameObjects.Container {
             return;
         }
 
-        // Stamina system state logic
-        const sprintKeyPressed = this.isHuman && (keys.SHIFT.isDown || keys.C.isDown || mobileKeys.sprint);
-        
-        const isSprintingInput = sprintKeyPressed;
-        
-        this.isSprinting = isSprintingInput && this.stamina > 0 && !this.isFatigued;
-        
-        if (this.isSprinting) {
-            // Smoothly accelerate up to sprint speed (baseSpeed * sprintMultiplier)
-            const targetSprintSpeed = this.baseSpeed * this.sprintMultiplier;
-            this.speed += (targetSprintSpeed - this.speed) * 0.35 * dt;
-            // Stamina drain is inversely proportional to stamina attribute
-            const drainRate = 18 * (1.15 - (this.stats.stamina - 0.85) * 0.5);
-            const cost = drainRate * (delta / 1000);
-            this.stamina = Math.max(0, this.stamina - cost);
-            if (this.isHuman && this.scene.userPlayerStats) {
-                this.scene.userPlayerStats.staminaUsed = (this.scene.userPlayerStats.staminaUsed || 0) + cost;
-            }
-            if (this.stamina <= 0) {
-                this.isFatigued = true;
-            }
-        } else {
-            const isMoving = this.body && (this.body.velocity.lengthSq() > 100);
-            if (isMoving) {
-                // Gradual return to base speed
-                this.speed += (this.baseSpeed - this.speed) * 0.20 * dt;
-                // Walking stamina recovery: 15 * staminaMod / sec
-                const recoveryRate = 15 * (this.stats.stamina || 1.0);
-                this.stamina = Math.min(this.maxStamina, this.stamina + recoveryRate * (delta / 1000));
-            } else {
-                this.speed = this.baseSpeed;
-                // Stationary stamina recovery: 45 * staminaMod / sec
-                const recoveryRate = 45 * (this.stats.stamina || 1.0);
-                this.stamina = Math.min(this.maxStamina, this.stamina + recoveryRate * (delta / 1000));
-            }
-            
-            // Recover from fatigued state when stamina reaches 30%
-            if (this.isFatigued && this.stamina >= (this.maxStamina * 0.30)) {
-                this.isFatigued = false;
-            }
-        }
-        
+        const movement = this.isHuman ? this.readMovementInput(keys, mobileKeys) : null;
+        const sprintHeld = this.isHuman && (keys.SHIFT.isDown || keys.C.isDown || mobileKeys.sprint);
+        this.updateSprint(sprintHeld, movement?.force ?? 0, delta);
+
         // Hide floating names to reduce overlap, only show for ball carrier
         if (this.nameTagText) {
             // this.nameTagText.setVisible(this.hasPossession); // HIDDEN BY USER REQUEST
             if (this.isHuman) this.nameTagText.setFill('#00ffff');
-        }
-        if (this.isFatigued) {
-            this.speed = this.baseSpeed * 0.70;
         }
         
         const isMoving = (this.body && this.body.velocity) ? (this.body.velocity.lengthSq() > 100) : false;
@@ -370,7 +325,7 @@ class Player extends Phaser.GameObjects.Container {
         // Sticky dribbling tethering removed. Real physics collision is now used.
 
         if (this.isHuman) {
-            this.handleHumanInput(keys, mobileKeys, ball, delta, dt);
+            this.handleHumanInput(keys, mobileKeys, ball, delta, movement);
         } else {
             this.handleBotAI(ball, delta, time, dt);
         }
@@ -472,15 +427,54 @@ class Player extends Phaser.GameObjects.Container {
         return this._isGoalkeeper;
     }
     // handleDribbling removed - using purely physical collisions now
-    handleHumanInput(keys, mobileKeys, ball, delta, dt) {
-        let vx = 0; let vy = 0;
-        
-        if ((keys.left && keys.left.isDown) || (keys.A && keys.A.isDown)) vx -= 1;
-        if ((keys.right && keys.right.isDown) || (keys.D && keys.D.isDown)) vx += 1;
-        if ((keys.up && keys.up.isDown) || (keys.W && keys.W.isDown)) vy -= 1;
-        if ((keys.down && keys.down.isDown) || (keys.S && keys.S.isDown)) vy += 1;
+    readMovementInput(keys, mobileKeys) {
+        const right = keys.right?.isDown || keys.D?.isDown;
+        const left = keys.left?.isDown || keys.A?.isDown;
+        const down = keys.down?.isDown || keys.S?.isDown;
+        const up = keys.up?.isDown || keys.W?.isDown;
+        const x = Number(Boolean(right)) - Number(Boolean(left));
+        const y = Number(Boolean(down)) - Number(Boolean(up));
+        const keyboard = x !== 0 || y !== 0;
+        return {
+            x, y,
+            angle: keyboard ? Math.atan2(y, x) : mobileKeys.joyAngle,
+            force: keyboard ? 1 : mobileKeys.joyForce || 0
+        };
+    }
 
-        if (vx !== 0 || vy !== 0 || mobileKeys.joyForce > 0) {
+    updateSprint(held, directionStrength, delta) {
+        const moving = directionStrength > 0.18 || this.body.velocity.lengthSq() > 100;
+        const staminaModifier = this.stats.stamina || 1;
+        this.sprintRecoveryDelay = Math.max(0, (this.sprintRecoveryDelay || 0) - delta);
+        if (this.isFatigued && !held && this.stamina >= this.maxStamina * 0.3) this.isFatigued = false;
+
+        this.isSprinting = this.isHuman && held && directionStrength > 0.18 &&
+            this.stamina > 0 && !this.isFatigued && !(this.dashBoost > 0);
+        if (this.isSprinting) {
+            const drain = (this.hasPossession ? 23 : 18) * (1.15 - (staminaModifier - 0.85) * 0.5);
+            const cost = Math.min(this.stamina, drain * delta / 1000);
+            this.stamina -= cost;
+            this.sprintRecoveryDelay = 450;
+            if (this.scene.userPlayerStats) {
+                this.scene.userPlayerStats.staminaUsed = (this.scene.userPlayerStats.staminaUsed || 0) + cost;
+            }
+            if (this.stamina <= 0) {
+                this.isFatigued = true;
+                this.isSprinting = false;
+            }
+        } else if (this.sprintRecoveryDelay === 0) {
+            this.stamina = Math.min(this.maxStamina, this.stamina + (moving ? 13 : 32) * staminaModifier * delta / 1000);
+        }
+
+        const boost = this.hasPossession ? 1.16 : this.sprintMultiplier;
+        const target = this.baseSpeed * (this.isSprinting ? boost : this.isFatigued ? 0.82 : 1);
+        const response = this.isSprinting ? 115 : 135;
+        this.speed += (target - this.speed) * (1 - Math.exp(-delta / response));
+    }
+
+    handleHumanInput(keys, mobileKeys, ball, delta, movement) {
+        const { x: vx, y: vy, angle, force: forceMult } = movement;
+        if (forceMult > 0 && !(this.dashBoost > 0)) {
             // Track first gameplay action
             if (this.isHuman && this.scene && !this.scene.firstActionRecorded && window.AnalyticsService) {
                 this.scene.firstActionRecorded = true;
@@ -497,8 +491,6 @@ class Player extends Phaser.GameObjects.Container {
                 }, 'first_gameplay_action_global');
             }
 
-            let angle = (vx !== 0 || vy !== 0) ? Math.atan2(vy, vx) : mobileKeys.joyAngle;
-            let forceMult = (vx !== 0 || vy !== 0) ? 1.0 : mobileKeys.joyForce;
             
             // Ball carrying speed penalty (-10% down to -4% with high dribbling)
             let effectiveSpeed = this.speed;
@@ -507,39 +499,28 @@ class Player extends Phaser.GameObjects.Container {
                 effectiveSpeed *= (1.0 - dribblePenalty);
             }
             
-            // Hard physical velocity clamp to 310 px/s (never exceed 36 km/h)
-            const targetMaxVel = Math.min(310, effectiveSpeed * Math.max(0.3, forceMult));
-            this.body.setMaxVelocity(targetMaxVel);
+            // Cap the magnitude of diagonal motion as well as straight runs.
+            this.body.setMaxVelocity(310);
+            this.body.setMaxSpeed(Math.min(310, effectiveSpeed * forceMult));
+            this.lastInputAngle = angle;
 
-            this.lastInputAngle = angle; // Store for passing/shooting
-            // High acceleration for snappiness but scaled
-            const accelForce = effectiveSpeed * 55 * this.stats.accel * forceMult; 
-            
-            const currentVelAngle = Math.atan2(this.body.velocity.y, this.body.velocity.x);
-            let angleDiff = Math.abs(angle - currentVelAngle);
-            if (angleDiff > Math.PI) angleDiff = (Math.PI * 2) - angleDiff;
-            
-            // If turning sharply, instantly damp existing velocity to prevent "ice skating"
-            if (angleDiff > Math.PI / 2) {
-                this.body.velocity.x *= 0.15; // Extremely heavy damping on sharp turns
-                this.body.velocity.y *= 0.15;
-            } else if (angleDiff > Math.PI / 4) {
-                this.body.velocity.x *= 0.75; // Moderate damping
-                this.body.velocity.y *= 0.75;
+            const velocity = this.body.velocity;
+            const turn = Math.abs(Phaser.Math.Angle.Wrap(angle - Math.atan2(velocity.y, velocity.x)));
+            if (turn > Math.PI / 4) {
+                const brake = this.isSprinting ? 9 : 13;
+                const damping = Math.exp(-brake * delta / 1000 * turn / Math.PI);
+                velocity.scale(damping);
             }
-            
-            // Limit turn speed while sprinting
-            if (this.isSprinting || this.dashBoost > 0) {
-                this.body.velocity.x *= 0.95;
-                this.body.velocity.y *= 0.95;
-            }
-            
-            this.body.setAcceleration(Math.cos(angle) * accelForce, Math.sin(angle) * accelForce);
+            const acceleration = effectiveSpeed * (this.isSprinting ? 8 : 10) * this.stats.accel * forceMult;
+            this.body.setAcceleration(Math.cos(angle) * acceleration, Math.sin(angle) * acceleration);
+        } else if (this.dashBoost > 0) {
+            const burst = Math.min(310, this.dashSpeed);
+            this.body.setMaxVelocity(310);
+            this.body.setMaxSpeed(burst);
+            this.body.setAcceleration(Math.cos(this.dashAngle) * burst * 10, Math.sin(this.dashAngle) * burst * 10);
         } else {
-            // Natural deceleration (friction)
             this.body.setAcceleration(0, 0);
-            this.body.velocity.x *= 0.85; // Much smoother stop
-            this.body.velocity.y *= 0.85;
+            this.body.velocity.scale(Math.exp(-10 * delta / 1000));
             if (this.body.velocity.lengthSq() < 100) this.body.setVelocity(0, 0);
         }
 
@@ -618,8 +599,8 @@ class Player extends Phaser.GameObjects.Container {
         let angle = this.rotation;
         if (vx !== 0 || vy !== 0) angle = Math.atan2(vy, vx);
         
-        // Gradual dash boost instead of instant teleport
-        this.dashBoost = 800;
+        this.dashBoost = 260;
+        this.sprintRecoveryDelay = 450;
         this.dashAngle = angle;
         
         const flash = this.scene.add.circle(this.x, this.y, 35, 0x00ffff, 0.4).setBlendMode('ADD');
@@ -1499,8 +1480,6 @@ AC:${this.lastDecision || 'NONE'}`);
         this.aiTarget = {x: this.x, y: this.y};
         this.lastDecisionTime = 0;
         this.dashBoost = 0;
-        this.stamina = this.maxStamina;
-        this.isFatigued = false;
         this.isSprinting = false;
 
     }

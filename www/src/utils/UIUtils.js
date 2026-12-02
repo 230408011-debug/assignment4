@@ -1,4 +1,27 @@
 class UIUtils {
+    static drawPitch(scene, x, y, width, height) {
+        const pitch = scene.add.graphics();
+        pitch.fillStyle(0x153a35, 1).fillRoundedRect(x, y, width, height, 10);
+        const pad = 12;
+        const fieldW = width - pad * 2;
+        const fieldH = height - pad * 2;
+        pitch.fillStyle(0x72a990, 0.12);
+        for (let i = 0; i < 6; i += 2) {
+            pitch.fillRect(x + pad + (fieldW * i) / 6, y + pad, fieldW / 6, fieldH);
+        }
+        const midX = x + width / 2;
+        const midY = y + height / 2;
+        pitch.lineStyle(1.5, 0xa7d8bd, 0.5);
+        pitch.strokeRect(x + pad, y + pad, fieldW, fieldH);
+        pitch.lineBetween(midX, y + pad, midX, y + height - pad);
+        pitch.strokeCircle(midX, midY, Math.min(fieldH / 4, 40));
+        const boxW = width * 0.12;
+        const boxH = fieldH * 0.55;
+        pitch.strokeRect(x + pad, midY - boxH / 2, boxW, boxH);
+        pitch.strokeRect(x + width - pad - boxW, midY - boxH / 2, boxW, boxH);
+        return pitch;
+    }
+
     static addClickFeedback(scene, object, scaleDown = 0.95, duration = 60) {
         if (!object || !scene) return;
         
