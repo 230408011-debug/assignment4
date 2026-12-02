@@ -1,5 +1,12 @@
 apply plugin: 'com.android.application'
 
+def releaseKeyVariables = ['FURIO_KEYSTORE', 'FURIO_STORE_PASSWORD', 'FURIO_KEY_ALIAS', 'FURIO_KEY_PASSWORD']
+def releaseKeyValues = releaseKeyVariables.collectEntries { name -> [(name): providers.environmentVariable(name).orNull] }
+def hasReleaseKey = releaseKeyValues.values().every { it }
+if (!hasReleaseKey && releaseKeyValues.values().any { it }) {
+    throw new GradleException('Set all four FURIO signing environment variables, or omit them to build unsigned.')
+}
+
 android {
     namespace = "com.furio.fc"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +14,8 @@ android {
         applicationId "com.furio.fc"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "0.9.4"
+        versionCode providers.gradleProperty('furioVersionCode').getOrElse('3').toInteger()
+        versionName "0.9.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -17,19 +24,19 @@ android {
         }
     }
     signingConfigs {
-        release {
-            storeFile file('release.keystore')
-            storePassword 'furiofc'
-            keyAlias 'furiofc'
-            keyPassword 'furiofc'
-            v1SigningEnabled true
-            v2SigningEnabled true
+        if (hasReleaseKey) {
+            release {
+                storeFile file(releaseKeyValues.FURIO_KEYSTORE)
+                storePassword releaseKeyValues.FURIO_STORE_PASSWORD
+                keyAlias releaseKeyValues.FURIO_KEY_ALIAS
+                keyPassword releaseKeyValues.FURIO_KEY_PASSWORD
+            }
         }
     }
     buildTypes {
         release {
             minifyEnabled true
-            signingConfig signingConfigs.release
+            if (hasReleaseKey) signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
@@ -68,13 +75,4 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-}
-
-try {
-    def servicesJSON = file('google-services.json')
-    if (servicesJSON.text) {
-        apply plugin: 'com.google.gms.google-services'
-    }
-} catch(Exception e) {
-    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }

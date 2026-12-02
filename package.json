@@ -1,6 +1,6 @@
 {
   "name": "furio-fc",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "Furio FC - 2D Head Soccer RPG",
   "main": "index.js",
   "scripts": {
@@ -12,8 +12,6 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@capacitor-community/admob": "^8.1.0",
-    "@capacitor-firebase/analytics": "^8.5.1",
     "@capacitor/android": "^8.5.0",
     "@capacitor/app": "^8.1.1",
     "@capacitor/core": "^8.5.0"

@@ -10,7 +10,7 @@
     <script src="src/phaser.min.js"></script>
     <script>
         if (typeof Phaser === 'undefined') {
-            document.write('<div style="color:red; font-size:24px; padding:20px; text-align:center;">HATA: Oyun motoru (Phaser) yüklenemedi.<br>İnternet bağlantınızı kontrol edip sayfayı yenileyin.</div>');
+            document.write('<div style="color:red; font-size:24px; padding:20px; text-align:center;">HATA: Oyun motoru (Phaser) yüklenemedi.<br>Uygulamayı yeniden açın. Sorun sürerse Android System WebView’ı güncelleyin.</div>');
             throw new Error("Phaser loading failed");
         }
     </script>
@@ -72,11 +72,67 @@
             padding: 10px;
             display: none;
         }
+        .career-entry {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: grid;
+            place-items: center;
+            overflow: auto;
+            padding: 12px;
+            box-sizing: border-box;
+            color: #f1f5f9;
+            background: radial-gradient(ellipse at 50% 120%, #1e3a5f, #070d1d 70%);
+            font-family: system-ui, sans-serif;
+            touch-action: auto;
+        }
+        .career-entry__card {
+            width: min(100%, 360px);
+            box-sizing: border-box;
+            padding: clamp(12px, 4vh, 28px);
+            border: 1px solid #304a67;
+            border-radius: 16px;
+            background: #0e172a;
+        }
+        .career-entry h1 { margin: 0; color: #7dd3fc; font-size: clamp(24px, 9vh, 44px); }
+        .career-entry p { margin: 5px 0 14px; color: #cbd5e1; }
+        .career-entry label { display: block; margin-bottom: 4px; }
+        .career-entry input, .career-entry button {
+            width: 100%;
+            min-height: 42px;
+            box-sizing: border-box;
+            border-radius: 8px;
+            font: inherit;
+            padding: 8px 12px;
+        }
+        .career-entry input {
+            color: #f1f5f9;
+            background: #0a1020;
+            border: 1px solid #475569;
+            user-select: text;
+        }
+        .career-entry button {
+            margin-top: 10px;
+            border: 0;
+            background: #7dd3fc;
+            color: #082238;
+            font-weight: 800;
+        }
     </style>
 </head>
 
 <body>
     <div id="error-log"></div>
+    <script>
+        try {
+            // An old factory-installed WebView can fail to parse the game scripts.
+            Function('return ({ value: 1 })?.value ?? 0;');
+        } catch (error) {
+            var message = document.getElementById('error-log');
+            message.textContent = 'Furio FC için Android System WebView veya Chrome’u güncelleyin. / Update Android System WebView or Chrome to play Furio FC.';
+            message.style.display = 'block';
+        }
+    </script>
 
     <div id="game-container"></div>
 
@@ -89,36 +145,34 @@
     <script src="src/systems/GameStateManager.js?v=120"></script>
     <script src="src/systems/AudioManager.js?v=120"></script>
     <script src="src/systems/Localization.js?v=120"></script>
-    <script src="src/systems/SaveManager.js?v=120"></script>
-    <script src="src/systems/AdManager.js?v=120"></script>
-    <script src="src/systems/AnalyticsService.js?v=120"></script>
+    <script src="src/systems/SaveManager.js?v=123"></script>
     <script src="src/systems/ProductionManagers.js?v=120"></script>
     <script src="src/systems/ProfileManager.js?v=120"></script>
     <script src="src/systems/PowerManager.js?v=120"></script>
     <script src="src/systems/WeatherManager.js?v=120"></script>
-    <script src="src/data/ClubDatabase.js?v=120"></script>
+    <script src="src/data/ClubDatabase.js?v=123"></script>
     <script src="src/data/SocialMediaData.js?v=120"></script>
-    <script src="src/data/EconomyConfig.js?v=120"></script>
+    <script src="src/data/EconomyConfig.js?v=123"></script>
     <script src="src/systems/MatchStory.js?v=121"></script>
 
-    <script src="src/systems/TeamDatabase.js?v=120"></script>
+    <script src="src/systems/TeamDatabase.js?v=123"></script>
     <script src="src/systems/MatchManager.js?v=120"></script>
-    <script src="src/systems/CareerManager.js?v=121"></script>
+    <script src="src/systems/CareerManager.js?v=123"></script>
     <script src="src/systems/TransferManager.js?v=120"></script>
     
     <!-- Scenes -->
     <script src="src/entities/Player.js?v=121"></script>
-    <script src="src/scenes/BootScene.js?v=120"></script>
-    <script src="src/scenes/PreloadScene.js?v=120"></script>
-    <script src="src/scenes/OnboardingScene.js?v=120"></script>
-    <script src="src/scenes/MenuScene.js?v=120"></script>
+    <script src="src/scenes/BootScene.js?v=123"></script>
+    <script src="src/scenes/PreloadScene.js?v=123"></script>
+    <script src="src/scenes/OnboardingScene.js?v=123"></script>
+    <script src="src/scenes/MenuScene.js?v=123"></script>
     <script src="src/scenes/CustomizationScene.js?v=120"></script>
     <script src="src/scenes/BallShopScene.js?v=120"></script>
-    <script src="src/scenes/CareerWorldScene.js?v=121"></script>
+    <script src="src/scenes/CareerWorldScene.js?v=123"></script>
     <script src="src/scenes/KitSelectionScene.js?v=120"></script>
-    <script src="src/scenes/GameScene.js?v=121"></script>
+    <script src="src/scenes/GameScene.js?v=123"></script>
     <script src="src/scenes/SocialMediaScene.js?v=120"></script>
-    <script src="src/scenes/PostMatchScene.js?v=121"></script>
+    <script src="src/scenes/PostMatchScene.js?v=123"></script>
     <script src="src/scenes/SplashScene.js?v=120"></script>
     <script src="src/scenes/EndOfSeasonScene.js?v=120"></script>
     <!-- QA Systems -->
@@ -126,7 +180,7 @@
     <script src="src/systems/QAController.js?v=120"></script>
     <script src="src/systems/QAOverlay.js?v=120"></script>
 
-    <script src="src/main.js?v=120"></script>
+    <script src="src/main.js?v=123"></script>
     <script>
         window.addEventListener('contextmenu', function(e) { e.preventDefault(); }, { passive: false });
     </script>

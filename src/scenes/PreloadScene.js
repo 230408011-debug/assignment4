@@ -14,15 +14,6 @@ class PreloadScene extends Phaser.Scene {
 
         this.createLoadingBar();
 
-        // Instead of loading images, we procedurally generate round balls to ensure perfect transparency
-        // We will generate them below with the other procedural graphics.
-
-        this.load.image('field', 'assets/field.png');
-        this.load.image('goal', 'assets/goal.png');
-        this.load.image('scoreboard', 'assets/scoreboard.png');
-        
-        // High Quality Assets
-        this.load.image('bg_stadium', 'assets/bg_stadium.png');
         this.load.image('ball_3d', 'assets/ball_3d.png');
 
         // Audio System Assets (Missing ones commented out for stability)
@@ -31,10 +22,6 @@ class PreloadScene extends Phaser.Scene {
         this.load.audio('goal_celebration', 'assets/audio/goal_celebration.mp3');
         this.load.audio('kick', 'assets/audio/kick.mp3');
         this.load.audio('level_up', 'assets/audio/level_up.mp3');
-        this.load.audio('slot_no_reward_soft', 'assets/audio/slot_no_reward_soft.mp3');
-        this.load.audio('slot_reel_stop_clack', 'assets/audio/slot_reel_stop_clack.mp3');
-        this.load.audio('slot_spin_realistic_reels', 'assets/audio/slot_spin_realistic_reels.mp3');
-        this.load.audio('slot_win_reward_jingle', 'assets/audio/slot_win_reward_jingle.mp3');
         this.load.audio('button_click', 'assets/audio/button_click.mp3');
         this.load.audio('achievement_unlock_sfx', 'assets/audio/achievement_unlock_sfx.mp3');
         this.load.audio('powerup', 'assets/audio/powerup.mp3');

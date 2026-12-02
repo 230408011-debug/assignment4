@@ -1,6 +1,6 @@
 # Furio FC
 
-**Version:** 0.9.4 (Closed Beta)
+**Version:** 0.9.5 (Android release candidate)
 
 **Platforms:** Web (HTML5/Canvas), Android (Capacitor)  
 
@@ -23,7 +23,7 @@
 
 ## Career Match Objectives
 
-The kit screen previews the optional objective and bonus for each fixture. Completed passes, ball recoveries, shots on target and goals rotate with the season schedule. The match HUD tracks progress. A completed objective adds 12 EZ and 20 XP alongside the normal match rewards.
+The kit screen previews the optional objective and bonus for each fixture. Completed passes, ball recoveries, shots on target and goals rotate with the season schedule. The match HUD tracks progress. A completed objective adds 12 EZ and 20 XP alongside the normal match rewards. Every three completed objectives earn an additional 60 EZ and 90 XP. Progress carries across matches and seasons.
 
 ## Tests
 
@@ -44,3 +44,7 @@ Run `npm test` for gameplay checks and career regressions covering save recovery
 ## Known Issues
 - Very rare edge cases where ball collision near the posts might clip slightly at high framerates.
 - Initial scene load may flicker a single black frame depending on browser caching speed.
+
+## Google Play
+
+See [release preparation](docs/PLAY_RELEASE_095.md) for the Android bundle, signing configuration, store copy, and remaining console requirements.

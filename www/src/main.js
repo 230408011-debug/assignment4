@@ -141,11 +141,6 @@ if (window.SaveManager && typeof window.SaveManager.load === 'function') {
     window.SaveManager.load();
 }
 
-// Analytics Service Initialization
-if (window.AnalyticsService && typeof window.AnalyticsService.init === 'function') {
-    window.AnalyticsService.init();
-}
-
 // QA System Initialization (Disabled in release builds by default)
 window.QA_MODE = window.QA_MODE || false;
 if (window.QAOverlay && typeof window.QAOverlay.init === 'function') {

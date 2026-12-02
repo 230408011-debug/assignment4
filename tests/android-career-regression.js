@@ -44,6 +44,7 @@ assert.equal(window.gameState.player.name, 'Legacy');
 assert.equal(window.gameState.player.attributes.speed, 65);
 
 const economy = loadSource('data/EconomyConfig.js', 'EconomyConfig', { window });
+window.EconomyConfig = economy;
 const fixture = { id: 'round-1', home: 'HOME', away: 'AWAY', week: 1 };
 const objective = economy.getMatchObjective(fixture, 1, 'tr');
 assert.equal(objective.stat, 'accuratePasses');
@@ -53,6 +54,7 @@ assert.equal(economy.getMatchObjective(fixture, 1, 'en').label, 'Completed passe
 window.gameState = newState();
 const { career, player } = window.gameState;
 career.contract = { matchBonus: 30, goalBonus: 15 };
+career.objectiveRunProgress = 2;
 career.fixtures = [fixture];
 window.gameState.activeMatch = {
     userSide: 'away', homeTeamId: 'HOME', awayTeamId: 'AWAY', fixtureId: fixture.id, objective
@@ -72,24 +74,28 @@ window.CareerManager = {
     }
 };
 
-const sceneClass = loadSource('scenes/PostMatchScene.js', 'PostMatchScene', {
-    window, Phaser: { Scene: class {} }
+// Android WebView 83 does not provide String.prototype.replaceAll.
+const MatchStory = loadSource('systems/MatchStory.js', 'MatchStory', {});
+const sceneClass = loadSource('scenes/PostMatchScene.js', 'delete String.prototype.replaceAll; PostMatchScene', {
+    window, MatchStory, Phaser: { Scene: class {} }
 });
 const scene = new sceneClass();
 scene.init({ scoreLeft: 2, scoreRight: 0, userStats: { goals: 1, accuratePasses: 2 } });
 scene.evaluateObjectives();
 assert.equal(scene.isWin, true);
 assert.equal(scene.objectiveResult.completed, true);
-assert.equal(career.ez, 100 + 30 + 15 + 15 + objective.ez);
-assert.equal(player.xp, 60 + 20 + 25 + objective.xp);
+assert.equal(career.objectiveRunProgress, 0);
+assert.equal(scene.objectiveRun.ez, 60);
+assert.equal(career.ez, 100 + 30 + 15 + 15 + objective.ez + 60);
+assert.equal(player.xp, 60 + 20 + 25 + objective.xp + 90);
 scene.evaluateObjectives();
 assert.equal(results, 1);
+assert.equal(career.objectiveRunProgress, 0);
 assert.equal(saves, 1);
-assert.equal(career.ez, 100 + 30 + 15 + 15 + objective.ez);
+assert.equal(career.ez, 100 + 30 + 15 + 15 + objective.ez + 60);
 
 console.log('Android career regressions passed: backup, migration, away result and objective reward.');
 
-const MatchStory = loadSource('systems/MatchStory.js', 'MatchStory', {});
 const story = new MatchStory(90000);
 assert.equal(story.offer(69999, -1), null);
 assert.equal(story.offer(70000, -1), 'push');
@@ -112,6 +118,15 @@ story.record('objective', 80000);
 story.record('goal', 89999, { side: 'left', left: 1, right: 1, equalizer: true });
 const replay = story.finish(1, 1);
 assert.equal(replay.headline, 'equalizer');
+window.gameState.settings = { language: 'tr' };
+scene.matchStats = { scoreLeft: 1, scoreRight: 1, story: replay };
+scene.drawGlassPanel = () => {};
+const panelText = [];
+scene.add = { text: (x, y, value) => panelText.push(value) };
+scene.createSummaryPanel(0, 0);
+assert.equal(panelText[1].split('\n')[0], MatchStory.headline(replay, true));
+assert.ok(panelText[1].includes('Furio golü'));
+
 assert.equal(replay.seconds, 1);
 assert.equal(Array.from(replay.moments, event => event.type).join(','), 'tactic,objective,goal');
 assert.equal(story.finish(1, 2).headline, null);

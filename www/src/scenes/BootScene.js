@@ -103,7 +103,7 @@ class BootScene extends Phaser.Scene {
         const panelY = height - 100;
         
         const uiContainer = this.add.container(cx, panelY);
-        uiContainer.setAlpha(0);
+
 
         // Holographic Background
         const bgRect = this.add.graphics();
@@ -124,38 +124,6 @@ class BootScene extends Phaser.Scene {
 
         uiContainer.add([bgRect, borderRect, btnText]);
 
-        // Intro animation
-        this.time.delayedCall(1000, () => {
-            this.tweens.add({
-                targets: uiContainer,
-                alpha: 1,
-                y: panelY - 10,
-                duration: 1500,
-                ease: 'Power2',
-                onComplete: () => {
-                    // Floating animation
-                    this.tweens.add({
-                        targets: uiContainer,
-                        y: panelY - 15,
-                        duration: 2000,
-                        yoyo: true,
-                        repeat: -1,
-                        ease: 'Sine.easeInOut'
-                    });
-
-                    // Border pulse
-                    this.tweens.add({
-                        targets: borderRect,
-                        alpha: 0.4,
-                        duration: 1200,
-                        yoyo: true,
-                        repeat: -1,
-                        ease: 'Sine.easeInOut'
-                    });
-                }
-            });
-        });
-
         // Interactive hit area
         const hitArea = this.add.zone(cx, cy, width, height).setInteractive();
 
@@ -166,38 +134,7 @@ class BootScene extends Phaser.Scene {
             if(isTransitioning) return;
             isTransitioning = true;
 
-            // Simple, beautiful transition without heavy particles or shaders
-            
-            // Fade out UI
-            this.tweens.add({ targets: uiContainer, scale: 1.2, alpha: 0, duration: 400, ease: 'Power2' });
-            
-            // Brighten background dynamically
-            this.tweens.addCounter({
-                from: 255, to: 100, duration: 1500, ease: 'Power2',
-                onUpdate: (tween) => {
-                    const v = Math.floor(tween.getValue());
-                    bg.setTint(Phaser.Display.Color.GetColor(v, v, v));
-                }
-            });
-
-            // Smooth Zoom Into Scene
-            this.cameras.main.zoomTo(2.5, 2000, 'Sine.easeInOut');
-            
-            // White Screen Fade Overlay
-            const flash = this.add.rectangle(cx, cy, width*3, height*3, 0xffffff).setAlpha(0).setDepth(1000);
-            
-            this.time.delayedCall(1000, () => {
-                this.tweens.add({
-                    targets: flash,
-                    alpha: 1,
-                    duration: 1000,
-                    ease: 'Power2',
-                    onComplete: () => {
-                        this.cameras.main.zoom = 1; // Reset camera
-                        this.scene.start('PreloadScene');
-                    }
-                });
-            });
+            this.scene.start('PreloadScene');
         });
     }
 }

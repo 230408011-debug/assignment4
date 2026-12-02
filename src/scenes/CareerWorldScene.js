@@ -2786,7 +2786,7 @@ showContractConfirmation(offer) {
         const acceptBg = this.add.graphics();
         acceptBg.fillStyle(club.primaryColor || 0x22c55e, 1);
         acceptBg.fillRoundedRect(acceptX, acceptY, acceptW, acceptH, 8);
-        const acceptTxt = this.add.text(acceptX + acceptW / 2, acceptY + acceptH / 2, 'TEKLİFİ KABUL ET', {
+        const acceptTxt = this.add.text(acceptX + acceptW / 2, acceptY + acceptH / 2, 'İMZALA VE OYNA', {
             font: '700 15px sans-serif', fill: '#ffffff'
         }).setOrigin(0.5);
         const acceptHit = this.add.rectangle(acceptX + acceptW / 2, acceptY + acceptH / 2, acceptW, acceptH, 0, 0).setInteractive({ useHandCursor: true });
@@ -2803,69 +2803,34 @@ showContractConfirmation(offer) {
             logoTxt.destroy();
             msgTxt.destroy();
             btnGroup.destroy();
-            this.executeContractAcceptance(offer, club);
+            this.executeContractAcceptance(offer);
         });
 
         btnGroup.add([cancelBg, cancelTxt, cancelHit, acceptBg, acceptTxt, acceptHit]);
     }
 
-    executeContractAcceptance(offer, club) {
+    executeContractAcceptance(offer) {
         if (this._contractAcceptInProgress) return;
         this._contractAcceptInProgress = true;
 
-        try {
-            if (window.CareerManager && window.CareerManager.acceptContract) {
-                window.CareerManager.acceptContract(offer);
-                this.cw = window.GameStateManager.getCareerData();
-                this.season = this.cw;
-            }
-        } catch (e) {
-            console.error('Contract acceptance failed:', e);
+        const accepted = window.CareerManager.acceptContract(offer);
+        if (!accepted) {
+            this._contractModalOpen = false;
+            this._contractAcceptInProgress = false;
+            this.showToast('Sözleşme imzalanamadı.');
+            return;
         }
 
-        this.showSigningAnimation(offer, club);
-    }
+        this.cw = window.GameStateManager.getCareerData();
+        this.season = this.cw;
+        const fixture = this.season.fixtures.find(match => !match.completed);
+        if (!fixture) {
+            this.transitionToCareerCenter();
+            return;
+        }
 
-    showSigningAnimation(offer, club) {
-        const cw = this.W;
-        const ch = this.H;
-        
-        const overlay = this.add.graphics();
-        overlay.fillStyle(0x000000, 1);
-        overlay.fillRect(0, 0, cw, ch);
-        overlay.setAlpha(0);
-        
-        const mainTxt = this.add.text(cw / 2, ch / 2 - 30, 'SÖZLEŞME İMZALANDI ✍️', {
-            font: '700 33px sans-serif', fill: '#ffffff'
-        }).setOrigin(0.5).setAlpha(0).setShadow(0, 0, '#22c55e', 20, true, true);
-        
-        const subTxt = this.add.text(cw / 2, ch / 2 + 30, `${offer.clubName} kariyerin başlıyor.`, {
-            font: '700 18px sans-serif', fill: '#94a3b8'
-        }).setOrigin(0.5).setAlpha(0);
-
-        // Sequence
-        this.tweens.add({
-            targets: overlay,
-            alpha: 1,
-            duration: 500,
-            onComplete: () => {
-                this.tweens.add({
-                    targets: [mainTxt, subTxt],
-                    alpha: 1,
-                    y: '-=10',
-                    duration: 500,
-                    ease: 'Back.easeOut',
-                    onComplete: () => {
-                        this.time.delayedCall(2000, () => {
-                            overlay.destroy();
-                            mainTxt.destroy();
-                            subTxt.destroy();
-                            this.transitionToCareerCenter();
-                        });
-                    }
-                });
-            }
-        });
+        const isHome = fixture.home === this.cw.currentClubId;
+        this.startMatch(fixture, isHome ? fixture.away : fixture.home, isHome);
     }
 
     transitionToCareerCenter() {
@@ -3261,6 +3226,11 @@ showContractConfirmation(offer) {
             }).setOrigin(0.5));
         }
 
+        const progress = window.EconomyConfig.getObjectiveRunProgress(this.cw);
+        const label = window.gameState.settings.language === 'tr' ? 'Görev serisi' : 'Objective run';
+        c.add(this.add.text(x + w - 16, y + 13, `${label} ${progress}/3`, {
+            font: '700 11px sans-serif', fill: '#7dd3fc'
+        }).setOrigin(1, 0));
         const story = this.cw.lastMatchStory;
         const turkish = window.gameState.settings.language === 'tr';
         const caption = story ? MatchStory.headline(story, turkish) : (turkish ? 'Sezon Başlangıcı' : 'Season start');

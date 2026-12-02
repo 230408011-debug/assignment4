@@ -14,6 +14,7 @@ class TeamDatabase {
         }
         this.players = [];
         this.enrichPlayerData();
+        this.playerNames = new Map(this.players.map(player => [player.id, player.displayName]));
         console.log(`TeamDatabase initialized with ${this.clubs.length} clubs and ${this.players.length} active players`);
     }
 
@@ -369,6 +370,39 @@ class TeamDatabase {
                 secondaryColor: club.secondaryColor
             };
         });
+    }
+
+    getReserveName(number) {
+        return ['Maren Velin', 'Darin Elvan', 'Selan Tovin'][number - 1] || `Reserve ${number}`;
+    }
+
+    refreshCareerNames(career) {
+        if (!career) return;
+        const refreshClubLabel = entry => {
+            const club = entry?.clubId && this.getClub(entry.clubId);
+            if (!club) return;
+            entry.clubName = club.name;
+            entry.leagueName = this.getLeague(club.league)?.name ?? entry.leagueName;
+        };
+        refreshClubLabel(career.contract);
+        refreshClubLabel(career.midSeasonOffer);
+        for (const key of ['firstContractOffers', 'transferOffers']) {
+            if (Array.isArray(career[key])) career[key].forEach(refreshClubLabel);
+        }
+        if (career.currentClubId && this.getClub(career.currentClubId)) {
+            career.currentClub = this.getClub(career.currentClubId);
+        }
+        for (const squad of Object.values(career.activeSquads || {})) {
+            for (const key of ['starting', 'bench']) {
+                if (!Array.isArray(squad?.[key])) continue;
+                for (const player of squad[key]) {
+                    if (!player || player.isUserPlayer || typeof player.id !== 'string') continue;
+                    const reserve = /^b_.+_(\d+)$/.exec(player.id);
+                    const name = this.playerNames.get(player.id) || (reserve && this.getReserveName(Number(reserve[1])));
+                    if (name) player.displayName = name;
+                }
+            }
+        }
     }
 
     getPlayerSafeName(playerInfo) {

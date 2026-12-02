@@ -1010,11 +1010,17 @@ class GameScene extends Phaser.Scene {
         
         
         // --- REDESIGNED TRUE FLOATING JOYSTICK (Left) ---
-        const maxDist = 80;
+        const settings = window.gameState.settings;
+        const leftHanded = settings.controlScheme === 'LEFT';
+        const sizeScale = { SMALL: 0.85, MEDIUM: 1, LARGE: 1.12 };
+        const joystickScale = sizeScale[settings.joystickSize] || 1;
+        const buttonScale = sizeScale[settings.buttonSize] || 1;
+        const sensitivity = Phaser.Math.Clamp(Number(settings.sensitivity) || 100, 20, 150) / 100;
+        const maxDist = 80 * joystickScale;
         
         // Joystick Visuals - Large, comfortable, premium (Floating, initially hidden)
-        const joyBase = this.add.circle(0, 0, 120, 0x0f172a, 0.4).setStrokeStyle(2, 0x00ffff, 0.15).setScrollFactor(0).setDepth(1000).setAlpha(0);
-        const joyStick = this.add.circle(0, 0, 40, 0x00ffff, 0.15).setStrokeStyle(1.5, 0xffffff, 0.9).setScrollFactor(0).setDepth(1001).setAlpha(0);
+        const joyBase = this.add.circle(0, 0, 120 * joystickScale, 0x0f172a, 0.4).setStrokeStyle(2, 0x00ffff, 0.15).setScrollFactor(0).setDepth(1000).setAlpha(0);
+        const joyStick = this.add.circle(0, 0, 40 * joystickScale, 0x00ffff, 0.15).setStrokeStyle(1.5, 0xffffff, 0.9).setScrollFactor(0).setDepth(1001).setAlpha(0);
         
         this.mobileControlsGroup.addMultiple([joyBase, joyStick]);
         
@@ -1024,11 +1030,12 @@ class GameScene extends Phaser.Scene {
         
         const updateJoy = (p) => {
             const angle = Phaser.Math.Angle.Between(startJoyX, startJoyY, p.x, p.y);
-            const dist = Math.min(maxDist, Phaser.Math.Distance.Between(startJoyX, startJoyY, p.x, p.y));
+            const pointerDistance = Phaser.Math.Distance.Between(startJoyX, startJoyY, p.x, p.y);
+            const dist = Math.min(maxDist, pointerDistance);
             joyStick.x = startJoyX + Math.cos(angle) * dist;
             joyStick.y = startJoyY + Math.sin(angle) * dist;
             
-            const force = Phaser.Math.Distance.Between(startJoyX, startJoyY, p.x, p.y) / maxDist;
+            const force = pointerDistance / maxDist * sensitivity;
             
             // Dynamic Joystick Visual Feedback
             joyStick.setScale(1 + (Math.min(1, force) * 0.4)); // Expands as you pull
@@ -1053,7 +1060,7 @@ class GameScene extends Phaser.Scene {
         };
         
         this.input.on('pointerdown', (p) => {
-            if (this.matchState === 'PLAYING' && !this.isGamePaused && p.x < this.width / 2 && !activeJoyPointer) {
+            if (this.matchState === 'PLAYING' && !this.isGamePaused && (leftHanded ? p.x >= this.width / 2 : p.x < this.width / 2) && !activeJoyPointer) {
                 activeJoyPointer = p;
                 startJoyX = p.x;
                 startJoyY = p.y;
@@ -1090,10 +1097,12 @@ class GameScene extends Phaser.Scene {
             this.resetInputState();
         };
         // --- REDESIGNED ACTION BUTTONS (Right) ---
-        const actX = Math.min(this.width - 140, this.width - safeArea.safeRight - 100); 
+        const actX = this.width - Math.max(140, (leftHanded ? safeArea.safeLeft : safeArea.safeRight) + 133);
         const actY = h - 140;
 
         const createActBtn = (x, y, radius, color, label, icon, key, fontSize = '20px') => {
+            if (leftHanded) x = this.width - x;
+            radius *= buttonScale;
             const btnBg = this.add.circle(x, y, radius, 0x0f172a, 0.4).setStrokeStyle(1.5, color, 0.6).setScrollFactor(0).setDepth(1001);
             const btnIcon = this.add.text(x, y - 6, icon, {fontSize: fontSize}).setOrigin(0.5).setScrollFactor(0).setDepth(1002);
             const btnText = this.add.text(x, y + radius * 0.4, label, {font: '800 11px sans-serif', fill: '#ffffff'}).setOrigin(0.5).setScrollFactor(0).setDepth(1002);

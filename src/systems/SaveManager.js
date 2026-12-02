@@ -88,6 +88,7 @@ const SaveManager = {
                 window.gameState.saveVersion = parsed.saveVersion ?? 1;
                 this.migrate(window.gameState);
             }
+            window.TeamDatabase?.refreshCareerNames?.(window.gameState.career);
             this.validateCareerAfterLoad();
             if (importedLegacyCareer && this.save()) {
                 localStorage.removeItem(legacyKey);

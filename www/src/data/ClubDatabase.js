@@ -6,7 +6,7 @@ const ClubDatabase = {
     "leagues": {
         "england": {
             "id": "england",
-            "name": "Premier League",
+            "name": "Albion Floodlight League",
             "shortName": "ENG",
             "country": "İngiltere",
             "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
@@ -18,7 +18,7 @@ const ClubDatabase = {
         },
         "spain": {
             "id": "spain",
-            "name": "La Liga",
+            "name": "Iberia Sunline League",
             "shortName": "ESP",
             "country": "İspanya",
             "flag": "🇪🇸",
@@ -30,7 +30,7 @@ const ClubDatabase = {
         },
         "italy": {
             "id": "italy",
-            "name": "Serie A",
+            "name": "Italia Meridian League",
             "shortName": "ITA",
             "country": "İtalya",
             "flag": "🇮🇹",
@@ -42,7 +42,7 @@ const ClubDatabase = {
         },
         "germany": {
             "id": "germany",
-            "name": "Bundesliga",
+            "name": "German Ironwood League",
             "shortName": "GER",
             "country": "Almanya",
             "flag": "🇩🇪",
@@ -54,7 +54,7 @@ const ClubDatabase = {
         },
         "france": {
             "id": "france",
-            "name": "Ligue 1",
+            "name": "France Skyline League",
             "shortName": "FRA",
             "country": "Fransa",
             "flag": "🇫🇷",
@@ -66,7 +66,7 @@ const ClubDatabase = {
         },
         "turkey": {
             "id": "turkey",
-            "name": "Trendyol Süper Lig",
+            "name": "Anadolu Projektör Ligi",
             "shortName": "TUR",
             "country": "Türkiye",
             "flag": "🇹🇷",
@@ -78,7 +78,7 @@ const ClubDatabase = {
         },
         "netherlands": {
             "id": "netherlands",
-            "name": "Eredivisie",
+            "name": "Dutch Delta League",
             "shortName": "NED",
             "country": "Hollanda",
             "flag": "🇳🇱",
@@ -90,7 +90,7 @@ const ClubDatabase = {
         },
         "portugal": {
             "id": "portugal",
-            "name": "Liga Portugal",
+            "name": "Lusitania Atlantic League",
             "shortName": "POR",
             "country": "Portekiz",
             "flag": "🇵🇹",
@@ -102,7 +102,7 @@ const ClubDatabase = {
         },
         "belgium": {
             "id": "belgium",
-            "name": "Pro League",
+            "name": "Belgian Foundry League",
             "shortName": "BEL",
             "country": "Belçika",
             "flag": "🇧🇪",
@@ -114,7 +114,7 @@ const ClubDatabase = {
         },
         "scotland": {
             "id": "scotland",
-            "name": "Scottish Premiership",
+            "name": "Caledonia Highland League",
             "shortName": "SCO",
             "country": "İskoçya",
             "flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
@@ -126,7 +126,7 @@ const ClubDatabase = {
         },
         "austria": {
             "id": "austria",
-            "name": "O. Bundesliga",
+            "name": "Austrian Ridgeline League",
             "shortName": "AUT",
             "country": "Avusturya",
             "flag": "🇦🇹",
@@ -138,7 +138,7 @@ const ClubDatabase = {
         },
         "switzerland": {
             "id": "switzerland",
-            "name": "Super League",
+            "name": "Swiss Summit League",
             "shortName": "SUI",
             "country": "İsviçre",
             "flag": "🇨🇭",
@@ -178,7 +178,7 @@ const ClubDatabase = {
     "clubs": [
         {
             "id": "ENG_MANCHESTER_BLUE",
-            "name": "Manchester Blue",
+            "name": "Manchester Comets",
             "shortName": "MAN",
             "league": "england",
             "tier": 3,
@@ -187,8 +187,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_MANCHESTER_BLUE_GK_01",
-                    "displayName": "Gianluigi Dannarumo",
-                    "realWorldReference": "Gianluigi Donnarumo",
+                    "displayName": "Adel Alven",
                     "clubId": "ENG_MANCHESTER_BLUE",
                     "leagueId": "england",
                     "position": "GK",
@@ -206,8 +205,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_MANCHESTER_BLUE_CB_01",
-                    "displayName": "Ruben Doas",
-                    "realWorldReference": "Ruben Dias",
+                    "displayName": "Eren Norval",
                     "clubId": "ENG_MANCHESTER_BLUE",
                     "leagueId": "england",
                     "position": "CB",
@@ -225,8 +223,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_MANCHESTER_BLUE_ST_01",
-                    "displayName": "Erling Haalden",
-                    "realWorldReference": "Erling Haalden",
+                    "displayName": "Miro Berin",
                     "clubId": "ENG_MANCHESTER_BLUE",
                     "leagueId": "england",
                     "position": "ST",
@@ -243,7 +240,6 @@ const ClubDatabase = {
                     "potential": 79
                 }
             ],
-            "realWorldReference": "Manchester City",
             "attackPower": 90,
             "defensePower": 90,
             "strength": 92,
@@ -272,7 +268,7 @@ const ClubDatabase = {
         },
         {
             "id": "ENG_MERSEY_REDS",
-            "name": "Mersey Reds",
+            "name": "Mersey Pioneers",
             "shortName": "MER",
             "league": "england",
             "tier": 3,
@@ -281,8 +277,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_MERSEY_REDS_GK_01",
-                    "displayName": "Alisson Backer",
-                    "realWorldReference": "Alisson Becker",
+                    "displayName": "Tevan Orlen",
                     "clubId": "ENG_MERSEY_REDS",
                     "leagueId": "england",
                     "position": "GK",
@@ -300,8 +295,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_MERSEY_REDS_CB_01",
-                    "displayName": "Virgil van Dajk",
-                    "realWorldReference": "Virgil van Dijk",
+                    "displayName": "Caden Casdar",
                     "clubId": "ENG_MERSEY_REDS",
                     "leagueId": "england",
                     "position": "CB",
@@ -319,8 +313,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_MERSEY_REDS_ST_01",
-                    "displayName": "Alexander Ioak",
-                    "realWorldReference": "Alexander Isak",
+                    "displayName": "Kavi Paven",
                     "clubId": "ENG_MERSEY_REDS",
                     "leagueId": "england",
                     "position": "ST",
@@ -337,7 +330,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Liverpool",
             "attackPower": 89,
             "defensePower": 89,
             "strength": 91,
@@ -366,7 +358,7 @@ const ClubDatabase = {
         },
         {
             "id": "ENG_LONDON_GUNNERS",
-            "name": "London Gunners",
+            "name": "London Embers",
             "shortName": "LON",
             "league": "england",
             "tier": 3,
@@ -375,8 +367,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_LONDON_GUNNERS_GK_01",
-                    "displayName": "Davide Raya",
-                    "realWorldReference": "David Raya",
+                    "displayName": "Rian Delven",
                     "clubId": "ENG_LONDON_GUNNERS",
                     "leagueId": "england",
                     "position": "GK",
@@ -394,8 +385,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_LONDON_GUNNERS_CB_01",
-                    "displayName": "Williarn Saliba",
-                    "realWorldReference": "William Saliba",
+                    "displayName": "Arin Qarin",
                     "clubId": "ENG_LONDON_GUNNERS",
                     "leagueId": "england",
                     "position": "CB",
@@ -413,8 +403,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_LONDON_GUNNERS_ST_01",
-                    "displayName": "Bukayo Sako",
-                    "realWorldReference": "Bukayo Sako",
+                    "displayName": "Feran Ermont",
                     "clubId": "ENG_LONDON_GUNNERS",
                     "leagueId": "england",
                     "position": "ST",
@@ -431,7 +420,6 @@ const ClubDatabase = {
                     "potential": 86
                 }
             ],
-            "realWorldReference": "Arsenal",
             "attackPower": 88,
             "defensePower": 88,
             "strength": 90,
@@ -460,7 +448,7 @@ const ClubDatabase = {
         },
         {
             "id": "ENG_LONDON_ROYAL_BLUES",
-            "name": "London Royal Blues",
+            "name": "London Harriers",
             "shortName": "LON",
             "league": "england",
             "tier": 3,
@@ -469,8 +457,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_LONDON_ROYAL_BLUES_GK_01",
-                    "displayName": "Robert Sanchis",
-                    "realWorldReference": "Robert Sanchez",
+                    "displayName": "Naren Rovel",
                     "clubId": "ENG_LONDON_ROYAL_BLUES",
                     "leagueId": "england",
                     "position": "GK",
@@ -488,8 +475,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_LONDON_ROYAL_BLUES_CB_01",
-                    "displayName": "Levi Calwell",
-                    "realWorldReference": "Levi Colwell",
+                    "displayName": "Varen Farel",
                     "clubId": "ENG_LONDON_ROYAL_BLUES",
                     "leagueId": "england",
                     "position": "CB",
@@ -507,8 +493,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_LONDON_ROYAL_BLUES_ST_01",
-                    "displayName": "Joao Padrino",
-                    "realWorldReference": "Joao Pedrino",
+                    "displayName": "Daro Serin",
                     "clubId": "ENG_LONDON_ROYAL_BLUES",
                     "leagueId": "england",
                     "position": "ST",
@@ -525,7 +510,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Chelsea",
             "attackPower": 84,
             "defensePower": 84,
             "strength": 86,
@@ -554,7 +538,7 @@ const ClubDatabase = {
         },
         {
             "id": "ENG_MANCHESTER_ROYALS",
-            "name": "Manchester Royals",
+            "name": "Manchester Breakers",
             "shortName": "MAN",
             "league": "england",
             "tier": 3,
@@ -563,8 +547,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_MANCHESTER_ROYALS_GK_01",
-                    "displayName": "Senne Lammens",
-                    "realWorldReference": "Senne Lammens",
+                    "displayName": "Laro Galven",
                     "clubId": "ENG_MANCHESTER_ROYALS",
                     "leagueId": "england",
                     "position": "GK",
@@ -582,8 +565,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_MANCHESTER_ROYALS_CB_01",
-                    "displayName": "Lisandro Martines",
-                    "realWorldReference": "Lisandro Martinez",
+                    "displayName": "Sarel Taren",
                     "clubId": "ENG_MANCHESTER_ROYALS",
                     "leagueId": "england",
                     "position": "CB",
@@ -601,8 +583,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_MANCHESTER_ROYALS_ST_01",
-                    "displayName": "Benjamin Sasko",
-                    "realWorldReference": "Benjamin Sesko",
+                    "displayName": "Asen Heran",
                     "clubId": "ENG_MANCHESTER_ROYALS",
                     "leagueId": "england",
                     "position": "ST",
@@ -619,7 +600,6 @@ const ClubDatabase = {
                     "potential": 81
                 }
             ],
-            "realWorldReference": "Manchester United",
             "attackPower": 84,
             "defensePower": 84,
             "strength": 86,
@@ -648,7 +628,7 @@ const ClubDatabase = {
         },
         {
             "id": "ENG_TYNE_UNITED",
-            "name": "Tyne United",
+            "name": "Tyne Pilots",
             "shortName": "TYN",
             "league": "england",
             "tier": 3,
@@ -657,8 +637,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_TYNE_UNITED_GK_01",
-                    "displayName": "Nick Pape",
-                    "realWorldReference": "Nick Pope",
+                    "displayName": "Ivo Ulden",
                     "clubId": "ENG_TYNE_UNITED",
                     "leagueId": "england",
                     "position": "GK",
@@ -676,8 +655,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_TYNE_UNITED_CB_01",
-                    "displayName": "Sven Batman",
-                    "realWorldReference": "Sven Botman",
+                    "displayName": "Nevan Ilvar",
                     "clubId": "ENG_TYNE_UNITED",
                     "leagueId": "england",
                     "position": "CB",
@@ -695,8 +673,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_TYNE_UNITED_ST_01",
-                    "displayName": "Anthony Gardon",
-                    "realWorldReference": "Anthony Gordon",
+                    "displayName": "Yaren Veyran",
                     "clubId": "ENG_TYNE_UNITED",
                     "leagueId": "england",
                     "position": "ST",
@@ -713,7 +690,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Newcastle United",
             "attackPower": 82,
             "defensePower": 82,
             "strength": 84,
@@ -742,7 +718,7 @@ const ClubDatabase = {
         },
         {
             "id": "ENG_NORTH_LONDON_HOTSPUR",
-            "name": "North London Hotspur",
+            "name": "North London Sparks",
             "shortName": "NOR",
             "league": "england",
             "tier": 3,
@@ -751,8 +727,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_NORTH_LONDON_HOTSPUR_GK_01",
-                    "displayName": "Antonin Kansky",
-                    "realWorldReference": "Antonin Kinsky",
+                    "displayName": "Edin Jorlin",
                     "clubId": "ENG_NORTH_LONDON_HOTSPUR",
                     "leagueId": "england",
                     "position": "GK",
@@ -770,8 +745,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_NORTH_LONDON_HOTSPUR_CB_01",
-                    "displayName": "Cristian Ramero",
-                    "realWorldReference": "Cristian Romero",
+                    "displayName": "Lino Walden",
                     "clubId": "ENG_NORTH_LONDON_HOTSPUR",
                     "leagueId": "england",
                     "position": "CB",
@@ -789,8 +763,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_NORTH_LONDON_HOTSPUR_ST_01",
-                    "displayName": "Dominic Salanke",
-                    "realWorldReference": "Dominic Solanke",
+                    "displayName": "Selin Kelden",
                     "clubId": "ENG_NORTH_LONDON_HOTSPUR",
                     "leagueId": "england",
                     "position": "ST",
@@ -807,7 +780,6 @@ const ClubDatabase = {
                     "potential": 79
                 }
             ],
-            "realWorldReference": "Tottenham Hotspur",
             "attackPower": 83,
             "defensePower": 83,
             "strength": 85,
@@ -836,7 +808,7 @@ const ClubDatabase = {
         },
         {
             "id": "ENG_BIRMINGHAM_LIONS",
-            "name": "Birmingham Lions",
+            "name": "Birmingham Auroras",
             "shortName": "BIR",
             "league": "england",
             "tier": 3,
@@ -845,8 +817,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_BIRMINGHAM_LIONS_GK_01",
-                    "displayName": "Emiliano Martines",
-                    "realWorldReference": "Emiliano Martinez",
+                    "displayName": "Bera Yorin",
                     "clubId": "ENG_BIRMINGHAM_LIONS",
                     "leagueId": "england",
                     "position": "GK",
@@ -864,8 +835,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_BIRMINGHAM_LIONS_CB_01",
-                    "displayName": "Pau Tarres",
-                    "realWorldReference": "Pau Torres",
+                    "displayName": "Joren Loran",
                     "clubId": "ENG_BIRMINGHAM_LIONS",
                     "leagueId": "england",
                     "position": "CB",
@@ -883,8 +853,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_BIRMINGHAM_LIONS_ST_01",
-                    "displayName": "Ollie Watkens",
-                    "realWorldReference": "Ollie Watkins",
+                    "displayName": "Orel Zavel",
                     "clubId": "ENG_BIRMINGHAM_LIONS",
                     "leagueId": "england",
                     "position": "ST",
@@ -901,7 +870,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Aston Villa",
             "attackPower": 82,
             "defensePower": 82,
             "strength": 84,
@@ -930,7 +898,7 @@ const ClubDatabase = {
         },
         {
             "id": "ENG_BRIGHTON_SEAGULLS",
-            "name": "Brighton Seagulls",
+            "name": "Brighton Jackals",
             "shortName": "BRI",
             "league": "england",
             "tier": 3,
@@ -939,8 +907,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_BRIGHTON_SEAGULLS_GK_01",
-                    "displayName": "Bart Varbruggen",
-                    "realWorldReference": "Bart Verbruggen",
+                    "displayName": "Adel Norval",
                     "clubId": "ENG_BRIGHTON_SEAGULLS",
                     "leagueId": "england",
                     "position": "GK",
@@ -958,8 +925,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_BRIGHTON_SEAGULLS_CB_01",
-                    "displayName": "Jan Paul van Hacke",
-                    "realWorldReference": "Jan Paul van Hecke",
+                    "displayName": "Eren Berin",
                     "clubId": "ENG_BRIGHTON_SEAGULLS",
                     "leagueId": "england",
                     "position": "CB",
@@ -977,8 +943,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_BRIGHTON_SEAGULLS_ST_01",
-                    "displayName": "Danny Walbeck",
-                    "realWorldReference": "Danny Welbeck",
+                    "displayName": "Miro Orlen",
                     "clubId": "ENG_BRIGHTON_SEAGULLS",
                     "leagueId": "england",
                     "position": "ST",
@@ -995,7 +960,6 @@ const ClubDatabase = {
                     "potential": 80
                 }
             ],
-            "realWorldReference": "Brighton",
             "attackPower": 79,
             "defensePower": 79,
             "strength": 81,
@@ -1024,7 +988,7 @@ const ClubDatabase = {
         },
         {
             "id": "ENG_MERSEY_BLUES",
-            "name": "Mersey Blues",
+            "name": "Mersey Wardens",
             "shortName": "MER",
             "league": "england",
             "tier": 3,
@@ -1033,8 +997,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ENG_MERSEY_BLUES_GK_01",
-                    "displayName": "Jordan Packford",
-                    "realWorldReference": "Jordan Pickford",
+                    "displayName": "Tevan Casdar",
                     "clubId": "ENG_MERSEY_BLUES",
                     "leagueId": "england",
                     "position": "GK",
@@ -1052,8 +1015,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_MERSEY_BLUES_CB_01",
-                    "displayName": "Jarrad Boanthwaite",
-                    "realWorldReference": "Jarrad Branthwaite",
+                    "displayName": "Caden Paven",
                     "clubId": "ENG_MERSEY_BLUES",
                     "leagueId": "england",
                     "position": "CB",
@@ -1071,8 +1033,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ENG_MERSEY_BLUES_ST_01",
-                    "displayName": "Beto",
-                    "realWorldReference": "Beto",
+                    "displayName": "Kavi Delven",
                     "clubId": "ENG_MERSEY_BLUES",
                     "leagueId": "england",
                     "position": "ST",
@@ -1089,7 +1050,6 @@ const ClubDatabase = {
                     "potential": 79
                 }
             ],
-            "realWorldReference": "Everton",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -1118,7 +1078,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_MADRID_ROYALS",
-            "name": "Madrid Royals",
+            "name": "Madrid Comets",
             "shortName": "MAD",
             "league": "spain",
             "tier": 3,
@@ -1127,8 +1087,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_MADRID_ROYALS_GK_01",
-                    "displayName": "Thibaut Caurtois",
-                    "realWorldReference": "Thibaut Courtois",
+                    "displayName": "Rian Qarin",
                     "clubId": "SPA_MADRID_ROYALS",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1146,8 +1105,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_MADRID_ROYALS_CB_01",
-                    "displayName": "Dean Haijsen",
-                    "realWorldReference": "Dean Huijsen",
+                    "displayName": "Arin Ermont",
                     "clubId": "SPA_MADRID_ROYALS",
                     "leagueId": "spain",
                     "position": "CB",
@@ -1165,8 +1123,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_MADRID_ROYALS_ST_01",
-                    "displayName": "Kylian Moape",
-                    "realWorldReference": "Kylian Mbape",
+                    "displayName": "Feran Rovel",
                     "clubId": "SPA_MADRID_ROYALS",
                     "leagueId": "spain",
                     "position": "ST",
@@ -1183,7 +1140,6 @@ const ClubDatabase = {
                     "potential": 79
                 }
             ],
-            "realWorldReference": "Real Madrid",
             "attackPower": 90,
             "defensePower": 90,
             "strength": 92,
@@ -1212,7 +1168,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_BARCELONA_AZUL",
-            "name": "Barcelona Azul",
+            "name": "Barcelona Pioneers",
             "shortName": "BAR",
             "league": "spain",
             "tier": 3,
@@ -1221,8 +1177,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_BARCELONA_AZUL_GK_01",
-                    "displayName": "Joan Garcia",
-                    "realWorldReference": "Joan Garcia",
+                    "displayName": "Naren Farel",
                     "clubId": "SPA_BARCELONA_AZUL",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1240,8 +1195,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_BARCELONA_AZUL_CB_01",
-                    "displayName": "Pau Cabarsi",
-                    "realWorldReference": "Pau Cubarsi",
+                    "displayName": "Varen Serin",
                     "clubId": "SPA_BARCELONA_AZUL",
                     "leagueId": "spain",
                     "position": "CB",
@@ -1259,8 +1213,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_BARCELONA_AZUL_ST_01",
-                    "displayName": "Lamine Yamel",
-                    "realWorldReference": "Lamine Yamal",
+                    "displayName": "Daro Galven",
                     "clubId": "SPA_BARCELONA_AZUL",
                     "leagueId": "spain",
                     "position": "ST",
@@ -1277,7 +1230,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Barcelona",
             "attackPower": 88,
             "defensePower": 88,
             "strength": 90,
@@ -1306,7 +1258,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_MADRID_RED",
-            "name": "Madrid Red",
+            "name": "Madrid Embers",
             "shortName": "MAD",
             "league": "spain",
             "tier": 3,
@@ -1315,8 +1267,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_MADRID_RED_GK_01",
-                    "displayName": "Jan Oalak",
-                    "realWorldReference": "Jan Oblak",
+                    "displayName": "Laro Taren",
                     "clubId": "SPA_MADRID_RED",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1334,8 +1285,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_MADRID_RED_CB_01",
-                    "displayName": "Cristian Ramero",
-                    "realWorldReference": "Cristian Romero",
+                    "displayName": "Sarel Heran",
                     "clubId": "SPA_MADRID_RED",
                     "leagueId": "spain",
                     "position": "CB",
@@ -1353,8 +1303,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_MADRID_RED_ST_01",
-                    "displayName": "Julian Aavarez",
-                    "realWorldReference": "Julian Alvarez",
+                    "displayName": "Asen Ulden",
                     "clubId": "SPA_MADRID_RED",
                     "leagueId": "spain",
                     "position": "ST",
@@ -1371,7 +1320,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Atletico Madrid",
             "attackPower": 85,
             "defensePower": 85,
             "strength": 87,
@@ -1400,7 +1348,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_BILBAO_BASQUES",
-            "name": "Bilbao Basques",
+            "name": "Bilbao Harriers",
             "shortName": "BIL",
             "league": "spain",
             "tier": 3,
@@ -1409,8 +1357,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_BILBAO_BASQUES_GK_01",
-                    "displayName": "Unai Samon",
-                    "realWorldReference": "Unai Simon",
+                    "displayName": "Ivo Ilvar",
                     "clubId": "SPA_BILBAO_BASQUES",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1428,8 +1375,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_BILBAO_BASQUES_CB_01",
-                    "displayName": "Dani Vavian",
-                    "realWorldReference": "Dani Vivian",
+                    "displayName": "Nevan Veyran",
                     "clubId": "SPA_BILBAO_BASQUES",
                     "leagueId": "spain",
                     "position": "CB",
@@ -1447,8 +1393,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_BILBAO_BASQUES_ST_01",
-                    "displayName": "Nico Walliams",
-                    "realWorldReference": "Nico Williams",
+                    "displayName": "Yaren Jorlin",
                     "clubId": "SPA_BILBAO_BASQUES",
                     "leagueId": "spain",
                     "position": "ST",
@@ -1465,7 +1410,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Athletic Club",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -1494,7 +1438,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_VILLARREAL_YELLOW",
-            "name": "Villarreal Yellow",
+            "name": "Villarreal Breakers",
             "shortName": "VIL",
             "league": "spain",
             "tier": 3,
@@ -1503,8 +1447,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_VILLARREAL_YELLOW_GK_01",
-                    "displayName": "Luiz Janior",
-                    "realWorldReference": "Luiz Junior",
+                    "displayName": "Edin Walden",
                     "clubId": "SPA_VILLARREAL_YELLOW",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1522,8 +1465,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_VILLARREAL_YELLOW_CB_01",
-                    "displayName": "Logan Casta",
-                    "realWorldReference": "Logan Costa",
+                    "displayName": "Lino Kelden",
                     "clubId": "SPA_VILLARREAL_YELLOW",
                     "leagueId": "spain",
                     "position": "CB",
@@ -1541,8 +1483,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_VILLARREAL_YELLOW_ST_01",
-                    "displayName": "Gerard Mareno",
-                    "realWorldReference": "Gerard Moreno",
+                    "displayName": "Selin Yorin",
                     "clubId": "SPA_VILLARREAL_YELLOW",
                     "leagueId": "spain",
                     "position": "ST",
@@ -1559,7 +1500,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Villarreal",
             "attackPower": 81,
             "defensePower": 81,
             "strength": 83,
@@ -1588,7 +1528,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_SEVILLA_GREEN",
-            "name": "Sevilla Green",
+            "name": "Sevilla Pilots",
             "shortName": "SEV",
             "league": "spain",
             "tier": 3,
@@ -1597,8 +1537,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_SEVILLA_GREEN_GK_01",
-                    "displayName": "Adrian",
-                    "realWorldReference": "Adrian",
+                    "displayName": "Bera Loran",
                     "clubId": "SPA_SEVILLA_GREEN",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1616,8 +1555,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_SEVILLA_GREEN_CB_01",
-                    "displayName": "Diego Laorente",
-                    "realWorldReference": "Diego Llorente",
+                    "displayName": "Joren Zavel",
                     "clubId": "SPA_SEVILLA_GREEN",
                     "leagueId": "spain",
                     "position": "CB",
@@ -1635,8 +1573,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_SEVILLA_GREEN_ST_01",
-                    "displayName": "Cucho Harnandez",
-                    "realWorldReference": "Cucho Hernandez",
+                    "displayName": "Orel Mavren",
                     "clubId": "SPA_SEVILLA_GREEN",
                     "leagueId": "spain",
                     "position": "ST",
@@ -1653,7 +1590,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Real Betis",
             "attackPower": 80,
             "defensePower": 80,
             "strength": 82,
@@ -1682,7 +1618,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_SAN_SEBASTIAN",
-            "name": "San Sebastian",
+            "name": "San Sebastián Sparks",
             "shortName": "SAN",
             "league": "spain",
             "tier": 3,
@@ -1691,8 +1627,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_SAN_SEBASTIAN_GK_01",
-                    "displayName": "Alex Ramiro",
-                    "realWorldReference": "Alex Remiro",
+                    "displayName": "Adel Berin",
                     "clubId": "SPA_SAN_SEBASTIAN",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1710,8 +1645,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_SAN_SEBASTIAN_CB_01",
-                    "displayName": "Igor Zabeldia",
-                    "realWorldReference": "Igor Zubeldia",
+                    "displayName": "Eren Orlen",
                     "clubId": "SPA_SAN_SEBASTIAN",
                     "leagueId": "spain",
                     "position": "CB",
@@ -1729,8 +1663,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_SAN_SEBASTIAN_ST_01",
-                    "displayName": "Mikel Ooarzabal",
-                    "realWorldReference": "Mikel Oyarzabal",
+                    "displayName": "Miro Casdar",
                     "clubId": "SPA_SAN_SEBASTIAN",
                     "leagueId": "spain",
                     "position": "ST",
@@ -1747,7 +1680,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Real Sociedad",
             "attackPower": 80,
             "defensePower": 80,
             "strength": 82,
@@ -1776,7 +1708,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_SEVILLA_RED",
-            "name": "Sevilla Red",
+            "name": "Sevilla Auroras",
             "shortName": "SEV",
             "league": "spain",
             "tier": 3,
@@ -1785,8 +1717,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_SEVILLA_RED_GK_01",
-                    "displayName": "Orjan Naland",
-                    "realWorldReference": "Orjan Nyland",
+                    "displayName": "Tevan Paven",
                     "clubId": "SPA_SEVILLA_RED",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1804,8 +1735,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_SEVILLA_RED_CB_01",
-                    "displayName": "Loic Bade",
-                    "realWorldReference": "Loic Bade",
+                    "displayName": "Caden Delven",
                     "clubId": "SPA_SEVILLA_RED",
                     "leagueId": "spain",
                     "position": "CB",
@@ -1823,8 +1753,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_SEVILLA_RED_ST_01",
-                    "displayName": "Isaac Ramero",
-                    "realWorldReference": "Isaac Romero",
+                    "displayName": "Kavi Qarin",
                     "clubId": "SPA_SEVILLA_RED",
                     "leagueId": "spain",
                     "position": "ST",
@@ -1841,7 +1770,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Sevilla",
             "attackPower": 79,
             "defensePower": 79,
             "strength": 81,
@@ -1870,7 +1798,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_VALENCIA_ORANGE",
-            "name": "Valencia Orange",
+            "name": "Valencia Jackals",
             "shortName": "VAL",
             "league": "spain",
             "tier": 3,
@@ -1879,8 +1807,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_VALENCIA_ORANGE_GK_01",
-                    "displayName": "Giorgi Mamardashvili",
-                    "realWorldReference": "Giorgi Mamardashvili",
+                    "displayName": "Rian Ermont",
                     "clubId": "SPA_VALENCIA_ORANGE",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1898,8 +1825,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_VALENCIA_ORANGE_CB_01",
-                    "displayName": "Cristhian Masquera",
-                    "realWorldReference": "Cristhian Mosquera",
+                    "displayName": "Arin Rovel",
                     "clubId": "SPA_VALENCIA_ORANGE",
                     "leagueId": "spain",
                     "position": "CB",
@@ -1917,8 +1843,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_VALENCIA_ORANGE_ST_01",
-                    "displayName": "Hugo Daro",
-                    "realWorldReference": "Hugo Duro",
+                    "displayName": "Feran Farel",
                     "clubId": "SPA_VALENCIA_ORANGE",
                     "leagueId": "spain",
                     "position": "ST",
@@ -1935,7 +1860,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Valencia",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -1964,7 +1888,7 @@ const ClubDatabase = {
         },
         {
             "id": "SPA_GIRONA_CITY",
-            "name": "Girona City",
+            "name": "Girona Wardens",
             "shortName": "GIR",
             "league": "spain",
             "tier": 3,
@@ -1973,8 +1897,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SPA_GIRONA_CITY_GK_01",
-                    "displayName": "Paulo Gazzaniga",
-                    "realWorldReference": "Paulo Gazzaniga",
+                    "displayName": "Naren Serin",
                     "clubId": "SPA_GIRONA_CITY",
                     "leagueId": "spain",
                     "position": "GK",
@@ -1992,8 +1915,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_GIRONA_CITY_CB_01",
-                    "displayName": "Daley Baind",
-                    "realWorldReference": "Daley Blind",
+                    "displayName": "Varen Galven",
                     "clubId": "SPA_GIRONA_CITY",
                     "leagueId": "spain",
                     "position": "CB",
@@ -2011,8 +1933,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SPA_GIRONA_CITY_ST_01",
-                    "displayName": "Viktor Taygankov",
-                    "realWorldReference": "Viktor Tsygankov",
+                    "displayName": "Daro Taren",
                     "clubId": "SPA_GIRONA_CITY",
                     "leagueId": "spain",
                     "position": "ST",
@@ -2029,7 +1950,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Girona",
             "attackPower": 78,
             "defensePower": 78,
             "strength": 80,
@@ -2058,7 +1978,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_MILANO_BLACK",
-            "name": "Milano Black",
+            "name": "Milano Comets",
             "shortName": "MIL",
             "league": "italy",
             "tier": 3,
@@ -2067,8 +1987,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_MILANO_BLACK_GK_01",
-                    "displayName": "Yann Sammer",
-                    "realWorldReference": "Yann Sommer",
+                    "displayName": "Laro Heran",
                     "clubId": "ITA_MILANO_BLACK",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2086,8 +2005,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_MILANO_BLACK_CB_01",
-                    "displayName": "Alessandro Bastoni",
-                    "realWorldReference": "Alessandro Bastoni",
+                    "displayName": "Sarel Ulden",
                     "clubId": "ITA_MILANO_BLACK",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2105,8 +2023,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_MILANO_BLACK_ST_01",
-                    "displayName": "Lautaro Martinez",
-                    "realWorldReference": "Lautaro Martinez",
+                    "displayName": "Asen Ilvar",
                     "clubId": "ITA_MILANO_BLACK",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2123,7 +2040,6 @@ const ClubDatabase = {
                     "potential": 81
                 }
             ],
-            "realWorldReference": "Inter",
             "attackPower": 88,
             "defensePower": 88,
             "strength": 90,
@@ -2152,7 +2068,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_TURIN_ZEBRA",
-            "name": "Turin Zebra",
+            "name": "Turin Pioneers",
             "shortName": "TUR",
             "league": "italy",
             "tier": 3,
@@ -2161,8 +2077,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_TURIN_ZEBRA_GK_01",
-                    "displayName": "Marco Carnesecchi",
-                    "realWorldReference": "Marco Carnesecchi",
+                    "displayName": "Ivo Veyran",
                     "clubId": "ITA_TURIN_ZEBRA",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2180,8 +2095,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_TURIN_ZEBRA_CB_01",
-                    "displayName": "Bremer",
-                    "realWorldReference": "Bremer",
+                    "displayName": "Nevan Jorlin",
                     "clubId": "ITA_TURIN_ZEBRA",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2199,8 +2113,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_TURIN_ZEBRA_ST_01",
-                    "displayName": "Randal Kolo Moani",
-                    "realWorldReference": "Randal Kolo Muani",
+                    "displayName": "Yaren Walden",
                     "clubId": "ITA_TURIN_ZEBRA",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2217,7 +2130,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "Juventus",
             "attackPower": 85,
             "defensePower": 85,
             "strength": 87,
@@ -2246,7 +2158,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_MILANO_RED",
-            "name": "Milano Red",
+            "name": "Milano Embers",
             "shortName": "MIL",
             "league": "italy",
             "tier": 3,
@@ -2255,8 +2167,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_MILANO_RED_GK_01",
-                    "displayName": "Mike Maignan",
-                    "realWorldReference": "Mike Maignan",
+                    "displayName": "Edin Kelden",
                     "clubId": "ITA_MILANO_RED",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2274,8 +2185,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_MILANO_RED_CB_01",
-                    "displayName": "Fikayo Tamori",
-                    "realWorldReference": "Fikayo Tomori",
+                    "displayName": "Lino Yorin",
                     "clubId": "ITA_MILANO_RED",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2293,8 +2203,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_MILANO_RED_ST_01",
-                    "displayName": "Santiago Gamenez",
-                    "realWorldReference": "Santiago Gimenez",
+                    "displayName": "Selin Loran",
                     "clubId": "ITA_MILANO_RED",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2311,7 +2220,6 @@ const ClubDatabase = {
                     "potential": 74
                 }
             ],
-            "realWorldReference": "AC Milan",
             "attackPower": 85,
             "defensePower": 85,
             "strength": 87,
@@ -2340,7 +2248,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_NAPLES_BLUE",
-            "name": "Naples Blue",
+            "name": "Naples Harriers",
             "shortName": "NAP",
             "league": "italy",
             "tier": 3,
@@ -2349,8 +2257,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_NAPLES_BLUE_GK_01",
-                    "displayName": "Alex Maret",
-                    "realWorldReference": "Alex Meret",
+                    "displayName": "Bera Zavel",
                     "clubId": "ITA_NAPLES_BLUE",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2368,8 +2275,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_NAPLES_BLUE_CB_01",
-                    "displayName": "Alessandro Baongiorno",
-                    "realWorldReference": "Alessandro Buongiorno",
+                    "displayName": "Joren Mavren",
                     "clubId": "ITA_NAPLES_BLUE",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2387,8 +2293,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_NAPLES_BLUE_ST_01",
-                    "displayName": "Romelu Lakaku",
-                    "realWorldReference": "Romelu Lukaku",
+                    "displayName": "Orel Alven",
                     "clubId": "ITA_NAPLES_BLUE",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2405,7 +2310,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Napoli",
             "attackPower": 84,
             "defensePower": 84,
             "strength": 86,
@@ -2434,7 +2338,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_ROME_WOLVES",
-            "name": "Rome Wolves",
+            "name": "Rome Breakers",
             "shortName": "ROM",
             "league": "italy",
             "tier": 3,
@@ -2443,8 +2347,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_ROME_WOLVES_GK_01",
-                    "displayName": "Mile Sailar",
-                    "realWorldReference": "Mile Svilar",
+                    "displayName": "Adel Orlen",
                     "clubId": "ITA_ROME_WOLVES",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2462,8 +2365,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_ROME_WOLVES_CB_01",
-                    "displayName": "Gianluca Mancini",
-                    "realWorldReference": "Gianluca Mancini",
+                    "displayName": "Eren Casdar",
                     "clubId": "ITA_ROME_WOLVES",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2481,8 +2383,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_ROME_WOLVES_ST_01",
-                    "displayName": "Artem Davbyk",
-                    "realWorldReference": "Artem Dovbyk",
+                    "displayName": "Miro Paven",
                     "clubId": "ITA_ROME_WOLVES",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2499,7 +2400,6 @@ const ClubDatabase = {
                     "potential": 74
                 }
             ],
-            "realWorldReference": "AS Roma",
             "attackPower": 82,
             "defensePower": 82,
             "strength": 84,
@@ -2528,7 +2428,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_BERGAMO_BLACK",
-            "name": "Bergamo Black",
+            "name": "Bergamo Pilots",
             "shortName": "BER",
             "league": "italy",
             "tier": 3,
@@ -2537,8 +2437,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_BERGAMO_BLACK_GK_01",
-                    "displayName": "Marco Carnesecchi",
-                    "realWorldReference": "Marco Carnesecchi",
+                    "displayName": "Tevan Delven",
                     "clubId": "ITA_BERGAMO_BLACK",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2556,8 +2455,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_BERGAMO_BLACK_CB_01",
-                    "displayName": "Berat Daimsiti",
-                    "realWorldReference": "Berat Djimsiti",
+                    "displayName": "Caden Qarin",
                     "clubId": "ITA_BERGAMO_BLACK",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2575,8 +2473,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_BERGAMO_BLACK_ST_01",
-                    "displayName": "Gianluca Soamacca",
-                    "realWorldReference": "Gianluca Scamacca",
+                    "displayName": "Kavi Ermont",
                     "clubId": "ITA_BERGAMO_BLACK",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2593,7 +2490,6 @@ const ClubDatabase = {
                     "potential": 74
                 }
             ],
-            "realWorldReference": "Atalanta",
             "attackPower": 83,
             "defensePower": 83,
             "strength": 85,
@@ -2622,7 +2518,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_ROME_EAGLES",
-            "name": "Rome Eagles",
+            "name": "Rome Sparks",
             "shortName": "ROM",
             "league": "italy",
             "tier": 3,
@@ -2631,8 +2527,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_ROME_EAGLES_GK_01",
-                    "displayName": "Ivan Paovedel",
-                    "realWorldReference": "Ivan Provedel",
+                    "displayName": "Rian Rovel",
                     "clubId": "ITA_ROME_EAGLES",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2650,8 +2545,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_ROME_EAGLES_CB_01",
-                    "displayName": "Alessio Ramagnoli",
-                    "realWorldReference": "Alessio Romagnoli",
+                    "displayName": "Arin Farel",
                     "clubId": "ITA_ROME_EAGLES",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2669,8 +2563,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_ROME_EAGLES_ST_01",
-                    "displayName": "Boulaye Dia",
-                    "realWorldReference": "Boulaye Dia",
+                    "displayName": "Feran Serin",
                     "clubId": "ITA_ROME_EAGLES",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2687,7 +2580,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "Lazio",
             "attackPower": 81,
             "defensePower": 81,
             "strength": 83,
@@ -2716,7 +2608,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_FLORENCE_PURPLE",
-            "name": "Florence Purple",
+            "name": "Florence Auroras",
             "shortName": "FLO",
             "league": "italy",
             "tier": 3,
@@ -2725,8 +2617,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_FLORENCE_PURPLE_GK_01",
-                    "displayName": "David De Gea",
-                    "realWorldReference": "David De Gea",
+                    "displayName": "Naren Galven",
                     "clubId": "ITA_FLORENCE_PURPLE",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2744,8 +2635,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_FLORENCE_PURPLE_CB_01",
-                    "displayName": "Luca Ranieri",
-                    "realWorldReference": "Luca Ranieri",
+                    "displayName": "Varen Taren",
                     "clubId": "ITA_FLORENCE_PURPLE",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2763,8 +2653,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_FLORENCE_PURPLE_ST_01",
-                    "displayName": "Moise Koan",
-                    "realWorldReference": "Moise Kean",
+                    "displayName": "Daro Heran",
                     "clubId": "ITA_FLORENCE_PURPLE",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2781,7 +2670,6 @@ const ClubDatabase = {
                     "potential": 74
                 }
             ],
-            "realWorldReference": "Fiorentina",
             "attackPower": 80,
             "defensePower": 80,
             "strength": 82,
@@ -2810,7 +2698,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_BOLOGNA_RED",
-            "name": "Bologna Red",
+            "name": "Bologna Jackals",
             "shortName": "BOL",
             "league": "italy",
             "tier": 3,
@@ -2819,8 +2707,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_BOLOGNA_RED_GK_01",
-                    "displayName": "Lukasz Saorupski",
-                    "realWorldReference": "Lukasz Skorupski",
+                    "displayName": "Laro Ulden",
                     "clubId": "ITA_BOLOGNA_RED",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2838,8 +2725,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_BOLOGNA_RED_CB_01",
-                    "displayName": "Sam Baukema",
-                    "realWorldReference": "Sam Beukema",
+                    "displayName": "Sarel Ilvar",
                     "clubId": "ITA_BOLOGNA_RED",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2857,8 +2743,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_BOLOGNA_RED_ST_01",
-                    "displayName": "Riccardo Oasolini",
-                    "realWorldReference": "Riccardo Orsolini",
+                    "displayName": "Asen Veyran",
                     "clubId": "ITA_BOLOGNA_RED",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2875,7 +2760,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Bologna",
             "attackPower": 79,
             "defensePower": 79,
             "strength": 81,
@@ -2904,7 +2788,7 @@ const ClubDatabase = {
         },
         {
             "id": "ITA_COMO_LAKE",
-            "name": "Como Lake",
+            "name": "Como Wardens",
             "shortName": "COM",
             "league": "italy",
             "tier": 3,
@@ -2913,8 +2797,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "ITA_COMO_LAKE_GK_01",
-                    "displayName": "Jean Batez",
-                    "realWorldReference": "Jean Butez",
+                    "displayName": "Ivo Jorlin",
                     "clubId": "ITA_COMO_LAKE",
                     "leagueId": "italy",
                     "position": "GK",
@@ -2932,8 +2815,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_COMO_LAKE_CB_01",
-                    "displayName": "Alberto Dassena",
-                    "realWorldReference": "Alberto Dossena",
+                    "displayName": "Nevan Walden",
                     "clubId": "ITA_COMO_LAKE",
                     "leagueId": "italy",
                     "position": "CB",
@@ -2951,8 +2833,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "ITA_COMO_LAKE_ST_01",
-                    "displayName": "Nico Paz",
-                    "realWorldReference": "Nico Paz",
+                    "displayName": "Yaren Kelden",
                     "clubId": "ITA_COMO_LAKE",
                     "leagueId": "italy",
                     "position": "ST",
@@ -2969,7 +2850,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Como",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 76,
@@ -2998,7 +2878,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_MUNICH_ROYALS",
-            "name": "Munich Royals",
+            "name": "Munich Comets",
             "shortName": "MUN",
             "league": "germany",
             "tier": 3,
@@ -3007,8 +2887,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_MUNICH_ROYALS_GK_01",
-                    "displayName": "Manuel Nauer",
-                    "realWorldReference": "Manuel Neuer",
+                    "displayName": "Edin Yorin",
                     "clubId": "GER_MUNICH_ROYALS",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3026,8 +2905,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_MUNICH_ROYALS_CB_01",
-                    "displayName": "Jonathan Tah",
-                    "realWorldReference": "Jonathan Tah",
+                    "displayName": "Lino Loran",
                     "clubId": "GER_MUNICH_ROYALS",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3045,8 +2923,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_MUNICH_ROYALS_ST_01",
-                    "displayName": "Harry Caine",
-                    "realWorldReference": "Harry Kane",
+                    "displayName": "Selin Zavel",
                     "clubId": "GER_MUNICH_ROYALS",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3063,7 +2940,6 @@ const ClubDatabase = {
                     "potential": 85
                 }
             ],
-            "realWorldReference": "Bayern Munich",
             "attackPower": 89,
             "defensePower": 89,
             "strength": 91,
@@ -3092,7 +2968,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_DORTMUND_BLACK",
-            "name": "Dortmund Black",
+            "name": "Dortmund Pioneers",
             "shortName": "DOR",
             "league": "germany",
             "tier": 3,
@@ -3101,8 +2977,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_DORTMUND_BLACK_GK_01",
-                    "displayName": "Gregor Kabel",
-                    "realWorldReference": "Gregor Kobel",
+                    "displayName": "Bera Mavren",
                     "clubId": "GER_DORTMUND_BLACK",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3120,8 +2995,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_DORTMUND_BLACK_CB_01",
-                    "displayName": "Nico Sahlotterbeck",
-                    "realWorldReference": "Nico Schlotterbeck",
+                    "displayName": "Joren Alven",
                     "clubId": "GER_DORTMUND_BLACK",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3139,8 +3013,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_DORTMUND_BLACK_ST_01",
-                    "displayName": "Serhou Gairassy",
-                    "realWorldReference": "Serhou Guirassy",
+                    "displayName": "Orel Norval",
                     "clubId": "GER_DORTMUND_BLACK",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3157,7 +3030,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Borussia Dortmund",
             "attackPower": 85,
             "defensePower": 85,
             "strength": 87,
@@ -3186,7 +3058,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_LEVERKUSEN_RED",
-            "name": "Leverkusen Red",
+            "name": "Leverkusen Embers",
             "shortName": "LEV",
             "league": "germany",
             "tier": 3,
@@ -3195,8 +3067,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_LEVERKUSEN_RED_GK_01",
-                    "displayName": "Lukas Hoadecky",
-                    "realWorldReference": "Lukas Hradecky",
+                    "displayName": "Adel Casdar",
                     "clubId": "GER_LEVERKUSEN_RED",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3214,8 +3085,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_LEVERKUSEN_RED_CB_01",
-                    "displayName": "Jonathan Tah",
-                    "realWorldReference": "Jonathan Tah",
+                    "displayName": "Eren Paven",
                     "clubId": "GER_LEVERKUSEN_RED",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3233,8 +3103,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_LEVERKUSEN_RED_ST_01",
-                    "displayName": "Victor Baniface",
-                    "realWorldReference": "Victor Boniface",
+                    "displayName": "Miro Delven",
                     "clubId": "GER_LEVERKUSEN_RED",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3251,7 +3120,6 @@ const ClubDatabase = {
                     "potential": 82
                 }
             ],
-            "realWorldReference": "Bayer Leverkusen",
             "attackPower": 86,
             "defensePower": 86,
             "strength": 88,
@@ -3280,7 +3148,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_LEIPZIG_BULLS",
-            "name": "Leipzig Bulls",
+            "name": "Leipzig Harriers",
             "shortName": "LEI",
             "league": "germany",
             "tier": 3,
@@ -3289,8 +3157,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_LEIPZIG_BULLS_GK_01",
-                    "displayName": "Maarten Vandevoordt",
-                    "realWorldReference": "Maarten Vandevoordt",
+                    "displayName": "Tevan Qarin",
                     "clubId": "GER_LEIPZIG_BULLS",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3308,8 +3175,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_LEIPZIG_BULLS_CB_01",
-                    "displayName": "Castello Lakeba",
-                    "realWorldReference": "Castello Lukeba",
+                    "displayName": "Caden Ermont",
                     "clubId": "GER_LEIPZIG_BULLS",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3327,8 +3193,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_LEIPZIG_BULLS_ST_01",
-                    "displayName": "Benjamin Sasko",
-                    "realWorldReference": "Benjamin Sesko",
+                    "displayName": "Kavi Rovel",
                     "clubId": "GER_LEIPZIG_BULLS",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3345,7 +3210,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "RB Leipzig",
             "attackPower": 83,
             "defensePower": 83,
             "strength": 85,
@@ -3374,7 +3238,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_STUTTGART_RED",
-            "name": "Stuttgart Red",
+            "name": "Stuttgart Breakers",
             "shortName": "STU",
             "league": "germany",
             "tier": 3,
@@ -3383,8 +3247,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_STUTTGART_RED_GK_01",
-                    "displayName": "Fabian Baedlow",
-                    "realWorldReference": "Fabian Bredlow",
+                    "displayName": "Rian Farel",
                     "clubId": "GER_STUTTGART_RED",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3402,8 +3265,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_STUTTGART_RED_CB_01",
-                    "displayName": "Jeff Coabot",
-                    "realWorldReference": "Jeff Chabot",
+                    "displayName": "Arin Serin",
                     "clubId": "GER_STUTTGART_RED",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3421,8 +3283,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_STUTTGART_RED_ST_01",
-                    "displayName": "Deniz Uadav",
-                    "realWorldReference": "Deniz Undav",
+                    "displayName": "Feran Galven",
                     "clubId": "GER_STUTTGART_RED",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3439,7 +3300,6 @@ const ClubDatabase = {
                     "potential": 80
                 }
             ],
-            "realWorldReference": "Stuttgart",
             "attackPower": 80,
             "defensePower": 80,
             "strength": 82,
@@ -3468,7 +3328,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_FRANKFURT_EAGLES",
-            "name": "Frankfurt Eagles",
+            "name": "Frankfurt Pilots",
             "shortName": "FRA",
             "league": "germany",
             "tier": 3,
@@ -3477,8 +3337,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_FRANKFURT_EAGLES_GK_01",
-                    "displayName": "Kaua Santos",
-                    "realWorldReference": "Kaua Santos",
+                    "displayName": "Naren Taren",
                     "clubId": "GER_FRANKFURT_EAGLES",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3496,8 +3355,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_FRANKFURT_EAGLES_CB_01",
-                    "displayName": "Robin Kach",
-                    "realWorldReference": "Robin Koch",
+                    "displayName": "Varen Heran",
                     "clubId": "GER_FRANKFURT_EAGLES",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3515,8 +3373,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_FRANKFURT_EAGLES_ST_01",
-                    "displayName": "Hugo Eaitike",
-                    "realWorldReference": "Hugo Ekitike",
+                    "displayName": "Daro Ulden",
                     "clubId": "GER_FRANKFURT_EAGLES",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3533,7 +3390,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Eintracht Frankfurt",
             "attackPower": 79,
             "defensePower": 79,
             "strength": 81,
@@ -3562,7 +3418,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_FREIBURG_BLACK",
-            "name": "Freiburg Black",
+            "name": "Freiburg Sparks",
             "shortName": "FRE",
             "league": "germany",
             "tier": 3,
@@ -3571,8 +3427,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_FREIBURG_BLACK_GK_01",
-                    "displayName": "Noah Aaubolu",
-                    "realWorldReference": "Noah Atubolu",
+                    "displayName": "Laro Ilvar",
                     "clubId": "GER_FREIBURG_BLACK",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3590,8 +3445,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_FREIBURG_BLACK_CB_01",
-                    "displayName": "Matthias Ganter",
-                    "realWorldReference": "Matthias Ginter",
+                    "displayName": "Sarel Veyran",
                     "clubId": "GER_FREIBURG_BLACK",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3609,8 +3463,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_FREIBURG_BLACK_ST_01",
-                    "displayName": "Michael Gaegoritsch",
-                    "realWorldReference": "Michael Gregoritsch",
+                    "displayName": "Asen Jorlin",
                     "clubId": "GER_FREIBURG_BLACK",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3627,7 +3480,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Freiburg",
             "attackPower": 79,
             "defensePower": 79,
             "strength": 81,
@@ -3656,7 +3508,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_MAINZ_RED",
-            "name": "Mainz Red",
+            "name": "Mainz Auroras",
             "shortName": "MAI",
             "league": "germany",
             "tier": 3,
@@ -3665,8 +3517,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_MAINZ_RED_GK_01",
-                    "displayName": "Robin Zantner",
-                    "realWorldReference": "Robin Zentner",
+                    "displayName": "Ivo Walden",
                     "clubId": "GER_MAINZ_RED",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3684,8 +3535,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_MAINZ_RED_CB_01",
-                    "displayName": "Stefan Ball",
-                    "realWorldReference": "Stefan Bell",
+                    "displayName": "Nevan Kelden",
                     "clubId": "GER_MAINZ_RED",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3703,8 +3553,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_MAINZ_RED_ST_01",
-                    "displayName": "Jonathan Barkardt",
-                    "realWorldReference": "Jonathan Burkardt",
+                    "displayName": "Yaren Yorin",
                     "clubId": "GER_MAINZ_RED",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3721,7 +3570,6 @@ const ClubDatabase = {
                     "potential": 82
                 }
             ],
-            "realWorldReference": "Mainz 05",
             "attackPower": 79,
             "defensePower": 79,
             "strength": 81,
@@ -3750,7 +3598,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_BREMEN_GREEN",
-            "name": "Bremen Green",
+            "name": "Bremen Jackals",
             "shortName": "BRE",
             "league": "germany",
             "tier": 3,
@@ -3759,8 +3607,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_BREMEN_GREEN_GK_01",
-                    "displayName": "Michael Zatterer",
-                    "realWorldReference": "Michael Zetterer",
+                    "displayName": "Edin Loran",
                     "clubId": "GER_BREMEN_GREEN",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3778,8 +3625,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_BREMEN_GREEN_CB_01",
-                    "displayName": "Marco Faiedl",
-                    "realWorldReference": "Marco Friedl",
+                    "displayName": "Lino Zavel",
                     "clubId": "GER_BREMEN_GREEN",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3797,8 +3643,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_BREMEN_GREEN_ST_01",
-                    "displayName": "Marvin Dacksch",
-                    "realWorldReference": "Marvin Ducksch",
+                    "displayName": "Selin Mavren",
                     "clubId": "GER_BREMEN_GREEN",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3815,7 +3660,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Werder Bremen",
             "attackPower": 79,
             "defensePower": 79,
             "strength": 81,
@@ -3844,7 +3688,7 @@ const ClubDatabase = {
         },
         {
             "id": "GER_GLADBACH_GREEN",
-            "name": "Gladbach Green",
+            "name": "Gladbach Wardens",
             "shortName": "GLA",
             "league": "germany",
             "tier": 3,
@@ -3853,8 +3697,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "GER_GLADBACH_GREEN_GK_01",
-                    "displayName": "Moritz Nacolas",
-                    "realWorldReference": "Moritz Nicolas",
+                    "displayName": "Bera Alven",
                     "clubId": "GER_GLADBACH_GREEN",
                     "leagueId": "germany",
                     "position": "GK",
@@ -3872,8 +3715,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_GLADBACH_GREEN_CB_01",
-                    "displayName": "Nico Eavedi",
-                    "realWorldReference": "Nico Elvedi",
+                    "displayName": "Joren Norval",
                     "clubId": "GER_GLADBACH_GREEN",
                     "leagueId": "germany",
                     "position": "CB",
@@ -3891,8 +3733,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "GER_GLADBACH_GREEN_ST_01",
-                    "displayName": "Tim Kaeindienst",
-                    "realWorldReference": "Tim Kleindienst",
+                    "displayName": "Orel Berin",
                     "clubId": "GER_GLADBACH_GREEN",
                     "leagueId": "germany",
                     "position": "ST",
@@ -3909,7 +3750,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Borussia Monchengladbach",
             "attackPower": 79,
             "defensePower": 79,
             "strength": 81,
@@ -3938,7 +3778,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_PARIS_ROYAL",
-            "name": "Paris Royal",
+            "name": "Paris Comets",
             "shortName": "PAR",
             "league": "france",
             "tier": 3,
@@ -3947,8 +3787,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_PARIS_ROYAL_GK_01",
-                    "displayName": "Lucas Caevalier",
-                    "realWorldReference": "Lucas Chevalier",
+                    "displayName": "Adel Paven",
                     "clubId": "FRA_PARIS_ROYAL",
                     "leagueId": "france",
                     "position": "GK",
@@ -3966,8 +3805,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_PARIS_ROYAL_CB_01",
-                    "displayName": "Marquinhos",
-                    "realWorldReference": "Marquinhos",
+                    "displayName": "Eren Delven",
                     "clubId": "FRA_PARIS_ROYAL",
                     "leagueId": "france",
                     "position": "CB",
@@ -3985,8 +3823,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_PARIS_ROYAL_ST_01",
-                    "displayName": "Ousmane Dambele",
-                    "realWorldReference": "Ousmane Dembele",
+                    "displayName": "Miro Qarin",
                     "clubId": "FRA_PARIS_ROYAL",
                     "leagueId": "france",
                     "position": "ST",
@@ -4003,7 +3840,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "PSG",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -4032,7 +3868,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_MONACO_RED",
-            "name": "Monaco Red",
+            "name": "Monaco Pioneers",
             "shortName": "MON",
             "league": "france",
             "tier": 3,
@@ -4041,8 +3877,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_MONACO_RED_GK_01",
-                    "displayName": "Lukas Hoadecky",
-                    "realWorldReference": "Lukas Hradecky",
+                    "displayName": "Tevan Ermont",
                     "clubId": "FRA_MONACO_RED",
                     "leagueId": "france",
                     "position": "GK",
@@ -4060,8 +3895,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_MONACO_RED_CB_01",
-                    "displayName": "Eric Daer",
-                    "realWorldReference": "Eric Dier",
+                    "displayName": "Caden Rovel",
                     "clubId": "FRA_MONACO_RED",
                     "leagueId": "france",
                     "position": "CB",
@@ -4079,8 +3913,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_MONACO_RED_ST_01",
-                    "displayName": "Folarin Balogun",
-                    "realWorldReference": "Folarin Balogun",
+                    "displayName": "Kavi Farel",
                     "clubId": "FRA_MONACO_RED",
                     "leagueId": "france",
                     "position": "ST",
@@ -4097,7 +3930,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "AS Monaco",
             "attackPower": 81,
             "defensePower": 81,
             "strength": 83,
@@ -4126,7 +3958,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_MARSEILLE_BLUE",
-            "name": "Marseille Blue",
+            "name": "Marseille Embers",
             "shortName": "MAR",
             "league": "france",
             "tier": 3,
@@ -4135,8 +3967,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_MARSEILLE_BLUE_GK_01",
-                    "displayName": "Geronimo Ralli",
-                    "realWorldReference": "Geronimo Rulli",
+                    "displayName": "Rian Serin",
                     "clubId": "FRA_MARSEILLE_BLUE",
                     "leagueId": "france",
                     "position": "GK",
@@ -4154,8 +3985,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_MARSEILLE_BLUE_CB_01",
-                    "displayName": "Leonardo Balerdi",
-                    "realWorldReference": "Leonardo Balerdi",
+                    "displayName": "Arin Galven",
                     "clubId": "FRA_MARSEILLE_BLUE",
                     "leagueId": "france",
                     "position": "CB",
@@ -4173,8 +4003,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_MARSEILLE_BLUE_ST_01",
-                    "displayName": "Mason Gaeenwood",
-                    "realWorldReference": "Mason Greenwood",
+                    "displayName": "Feran Taren",
                     "clubId": "FRA_MARSEILLE_BLUE",
                     "leagueId": "france",
                     "position": "ST",
@@ -4191,7 +4020,6 @@ const ClubDatabase = {
                     "potential": 83
                 }
             ],
-            "realWorldReference": "Marseille",
             "attackPower": 80,
             "defensePower": 80,
             "strength": 82,
@@ -4220,7 +4048,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_LYON_LIONS",
-            "name": "Lyon Lions",
+            "name": "Lyon Harriers",
             "shortName": "LYO",
             "league": "france",
             "tier": 3,
@@ -4229,8 +4057,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_LYON_LIONS_GK_01",
-                    "displayName": "Lucas Parri",
-                    "realWorldReference": "Lucas Perri",
+                    "displayName": "Naren Heran",
                     "clubId": "FRA_LYON_LIONS",
                     "leagueId": "france",
                     "position": "GK",
@@ -4248,8 +4075,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_LYON_LIONS_CB_01",
-                    "displayName": "Clinton Mata",
-                    "realWorldReference": "Clinton Mata",
+                    "displayName": "Varen Ulden",
                     "clubId": "FRA_LYON_LIONS",
                     "leagueId": "france",
                     "position": "CB",
@@ -4267,8 +4093,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_LYON_LIONS_ST_01",
-                    "displayName": "Alexandre Lacazette",
-                    "realWorldReference": "Alexandre Lacazette",
+                    "displayName": "Daro Ilvar",
                     "clubId": "FRA_LYON_LIONS",
                     "leagueId": "france",
                     "position": "ST",
@@ -4285,7 +4110,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Lyon",
             "attackPower": 78,
             "defensePower": 78,
             "strength": 80,
@@ -4314,7 +4138,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_LILLE_NORTH",
-            "name": "Lille North",
+            "name": "Lille Breakers",
             "shortName": "LIL",
             "league": "france",
             "tier": 3,
@@ -4323,8 +4147,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_LILLE_NORTH_GK_01",
-                    "displayName": "Lucas Caevalier",
-                    "realWorldReference": "Lucas Chevalier",
+                    "displayName": "Laro Veyran",
                     "clubId": "FRA_LILLE_NORTH",
                     "leagueId": "france",
                     "position": "GK",
@@ -4342,8 +4165,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_LILLE_NORTH_CB_01",
-                    "displayName": "Alexsandro",
-                    "realWorldReference": "Alexsandro",
+                    "displayName": "Sarel Jorlin",
                     "clubId": "FRA_LILLE_NORTH",
                     "leagueId": "france",
                     "position": "CB",
@@ -4361,8 +4183,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_LILLE_NORTH_ST_01",
-                    "displayName": "Jonathan David",
-                    "realWorldReference": "Jonathan David",
+                    "displayName": "Asen Walden",
                     "clubId": "FRA_LILLE_NORTH",
                     "leagueId": "france",
                     "position": "ST",
@@ -4379,7 +4200,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Lille",
             "attackPower": 79,
             "defensePower": 79,
             "strength": 81,
@@ -4408,7 +4228,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_NICE_COAST",
-            "name": "Nice Coast",
+            "name": "Nice Pilots",
             "shortName": "NIC",
             "league": "france",
             "tier": 3,
@@ -4417,8 +4237,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_NICE_COAST_GK_01",
-                    "displayName": "Marcin Balka",
-                    "realWorldReference": "Marcin Bulka",
+                    "displayName": "Ivo Kelden",
                     "clubId": "FRA_NICE_COAST",
                     "leagueId": "france",
                     "position": "GK",
@@ -4436,8 +4255,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_NICE_COAST_CB_01",
-                    "displayName": "Dante",
-                    "realWorldReference": "Dante",
+                    "displayName": "Nevan Yorin",
                     "clubId": "FRA_NICE_COAST",
                     "leagueId": "france",
                     "position": "CB",
@@ -4455,8 +4273,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_NICE_COAST_ST_01",
-                    "displayName": "Terem Maffi",
-                    "realWorldReference": "Terem Moffi",
+                    "displayName": "Yaren Loran",
                     "clubId": "FRA_NICE_COAST",
                     "leagueId": "france",
                     "position": "ST",
@@ -4473,7 +4290,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Nice",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -4502,7 +4318,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_RENNES_RED",
-            "name": "Rennes Red",
+            "name": "Rennes Sparks",
             "shortName": "REN",
             "league": "france",
             "tier": 3,
@@ -4511,8 +4327,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_RENNES_RED_GK_01",
-                    "displayName": "Brice Samba",
-                    "realWorldReference": "Brice Samba",
+                    "displayName": "Edin Zavel",
                     "clubId": "FRA_RENNES_RED",
                     "leagueId": "france",
                     "position": "GK",
@@ -4530,8 +4345,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_RENNES_RED_CB_01",
-                    "displayName": "Christopher Waoh",
-                    "realWorldReference": "Christopher Wooh",
+                    "displayName": "Lino Mavren",
                     "clubId": "FRA_RENNES_RED",
                     "leagueId": "france",
                     "position": "CB",
@@ -4549,8 +4363,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_RENNES_RED_ST_01",
-                    "displayName": "Arnaud Kalimuendo",
-                    "realWorldReference": "Arnaud Kalimuendo",
+                    "displayName": "Selin Alven",
                     "clubId": "FRA_RENNES_RED",
                     "leagueId": "france",
                     "position": "ST",
@@ -4567,7 +4380,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Rennes",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -4596,7 +4408,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_LENS_GOLD",
-            "name": "Lens Gold",
+            "name": "Lens Auroras",
             "shortName": "LEN",
             "league": "france",
             "tier": 3,
@@ -4605,8 +4417,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_LENS_GOLD_GK_01",
-                    "displayName": "Robin Rasser",
-                    "realWorldReference": "Robin Risser",
+                    "displayName": "Bera Norval",
                     "clubId": "FRA_LENS_GOLD",
                     "leagueId": "france",
                     "position": "GK",
@@ -4624,8 +4435,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_LENS_GOLD_CB_01",
-                    "displayName": "Facundo Madina",
-                    "realWorldReference": "Facundo Medina",
+                    "displayName": "Joren Berin",
                     "clubId": "FRA_LENS_GOLD",
                     "leagueId": "france",
                     "position": "CB",
@@ -4643,8 +4453,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_LENS_GOLD_ST_01",
-                    "displayName": "Odsonne Eaouard",
-                    "realWorldReference": "Odsonne Edouard",
+                    "displayName": "Orel Orlen",
                     "clubId": "FRA_LENS_GOLD",
                     "leagueId": "france",
                     "position": "ST",
@@ -4661,7 +4470,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Lens",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -4690,7 +4498,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_STRASBOURG_BLUE",
-            "name": "Strasbourg Blue",
+            "name": "Strasbourg Jackals",
             "shortName": "STR",
             "league": "france",
             "tier": 3,
@@ -4699,8 +4507,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_STRASBOURG_BLUE_GK_01",
-                    "displayName": "Djordje Patrovic",
-                    "realWorldReference": "Djordje Petrovic",
+                    "displayName": "Adel Delven",
                     "clubId": "FRA_STRASBOURG_BLUE",
                     "leagueId": "france",
                     "position": "GK",
@@ -4718,8 +4525,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_STRASBOURG_BLUE_CB_01",
-                    "displayName": "Mamadou Sarr",
-                    "realWorldReference": "Mamadou Sarr",
+                    "displayName": "Eren Qarin",
                     "clubId": "FRA_STRASBOURG_BLUE",
                     "leagueId": "france",
                     "position": "CB",
@@ -4737,8 +4543,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_STRASBOURG_BLUE_ST_01",
-                    "displayName": "Emanuel Eaegha",
-                    "realWorldReference": "Emanuel Emegha",
+                    "displayName": "Miro Ermont",
                     "clubId": "FRA_STRASBOURG_BLUE",
                     "leagueId": "france",
                     "position": "ST",
@@ -4755,7 +4560,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Strasbourg",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -4784,7 +4588,7 @@ const ClubDatabase = {
         },
         {
             "id": "FRA_NANTES_GREEN",
-            "name": "Nantes Green",
+            "name": "Nantes Wardens",
             "shortName": "NAN",
             "league": "france",
             "tier": 3,
@@ -4793,8 +4597,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "FRA_NANTES_GREEN_GK_01",
-                    "displayName": "Anthony Lapes",
-                    "realWorldReference": "Anthony Lopes",
+                    "displayName": "Tevan Rovel",
                     "clubId": "FRA_NANTES_GREEN",
                     "leagueId": "france",
                     "position": "GK",
@@ -4812,8 +4615,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_NANTES_GREEN_CB_01",
-                    "displayName": "Nicolas Pallois",
-                    "realWorldReference": "Nicolas Pallois",
+                    "displayName": "Caden Farel",
                     "clubId": "FRA_NANTES_GREEN",
                     "leagueId": "france",
                     "position": "CB",
@@ -4831,8 +4633,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "FRA_NANTES_GREEN_ST_01",
-                    "displayName": "Mostafa Mahamed",
-                    "realWorldReference": "Mostafa Mohamed",
+                    "displayName": "Kavi Serin",
                     "clubId": "FRA_NANTES_GREEN",
                     "leagueId": "france",
                     "position": "ST",
@@ -4849,7 +4650,6 @@ const ClubDatabase = {
                     "potential": 80
                 }
             ],
-            "realWorldReference": "Nantes",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -4878,7 +4678,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_ISTANBUL_LIONS",
-            "name": "Istanbul Lions",
+            "name": "İstanbul Kıvılcımlar",
             "shortName": "IST",
             "league": "turkey",
             "tier": 4,
@@ -4887,8 +4687,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_ISTANBUL_LIONS_GK_01",
-                    "displayName": "Ugurcan Cakir",
-                    "realWorldReference": "Ugurcan Cakir",
+                    "displayName": "Rian Galven",
                     "clubId": "TUR_ISTANBUL_LIONS",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -4906,8 +4705,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ISTANBUL_LIONS_CB_01",
-                    "displayName": "Davinson Sanchez",
-                    "realWorldReference": "Davinson Sanchez",
+                    "displayName": "Arin Taren",
                     "clubId": "TUR_ISTANBUL_LIONS",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -4925,8 +4723,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ISTANBUL_LIONS_ST_01",
-                    "displayName": "Victor Asimhen",
-                    "realWorldReference": "Victor Asimhen",
+                    "displayName": "Feran Heran",
                     "clubId": "TUR_ISTANBUL_LIONS",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -4943,7 +4740,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Galatasaray",
             "attackPower": 82,
             "defensePower": 82,
             "strength": 84,
@@ -4972,7 +4768,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_ISTANBUL_EAGLES",
-            "name": "Istanbul Eagles",
+            "name": "İstanbul Fenerciler",
             "shortName": "IST",
             "league": "turkey",
             "tier": 4,
@@ -4981,8 +4777,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_ISTANBUL_EAGLES_GK_01",
-                    "displayName": "Mert Ganok",
-                    "realWorldReference": "Mert Gunok",
+                    "displayName": "Naren Ulden",
                     "clubId": "TUR_ISTANBUL_EAGLES",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -5000,8 +4795,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ISTANBUL_EAGLES_CB_01",
-                    "displayName": "Gabriel Paulista",
-                    "realWorldReference": "Gabriel Paulista",
+                    "displayName": "Varen Ilvar",
                     "clubId": "TUR_ISTANBUL_EAGLES",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -5019,8 +4813,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ISTANBUL_EAGLES_ST_01",
-                    "displayName": "Tammy Aaraham",
-                    "realWorldReference": "Tammy Abraham",
+                    "displayName": "Daro Veyran",
                     "clubId": "TUR_ISTANBUL_EAGLES",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -5037,7 +4830,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "Besiktas",
             "attackPower": 80,
             "defensePower": 80,
             "strength": 82,
@@ -5066,7 +4858,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_ISTANBUL_CANARIES",
-            "name": "Istanbul Canaries",
+            "name": "İstanbul Kuzgunlar",
             "shortName": "IST",
             "league": "turkey",
             "tier": 4,
@@ -5075,8 +4867,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_ISTANBUL_CANARIES_GK_01",
-                    "displayName": "Ederson",
-                    "realWorldReference": "Ederson",
+                    "displayName": "Laro Jorlin",
                     "clubId": "TUR_ISTANBUL_CANARIES",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -5094,8 +4885,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ISTANBUL_CANARIES_CB_01",
-                    "displayName": "Milan Sariniar",
-                    "realWorldReference": "Milan Skriniar",
+                    "displayName": "Sarel Walden",
                     "clubId": "TUR_ISTANBUL_CANARIES",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -5113,8 +4903,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ISTANBUL_CANARIES_ST_01",
-                    "displayName": "Romelu Lakaku",
-                    "realWorldReference": "Romelu Lukaku",
+                    "displayName": "Asen Kelden",
                     "clubId": "TUR_ISTANBUL_CANARIES",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -5131,7 +4920,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "Fenerbahce",
             "attackPower": 82,
             "defensePower": 82,
             "strength": 84,
@@ -5160,7 +4948,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_BLACK_SEA_REDS",
-            "name": "Black Sea Reds",
+            "name": "Karadeniz Dalgakıran",
             "shortName": "BLA",
             "league": "turkey",
             "tier": 4,
@@ -5169,8 +4957,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_BLACK_SEA_REDS_GK_01",
-                    "displayName": "Andre Ooana",
-                    "realWorldReference": "Andre Onana",
+                    "displayName": "Ivo Yorin",
                     "clubId": "TUR_BLACK_SEA_REDS",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -5188,8 +4975,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_BLACK_SEA_REDS_CB_01",
-                    "displayName": "Stefan Savic",
-                    "realWorldReference": "Stefan Savic",
+                    "displayName": "Nevan Loran",
                     "clubId": "TUR_BLACK_SEA_REDS",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -5207,8 +4993,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_BLACK_SEA_REDS_ST_01",
-                    "displayName": "Paul Oauachu",
-                    "realWorldReference": "Paul Onuachu",
+                    "displayName": "Yaren Zavel",
                     "clubId": "TUR_BLACK_SEA_REDS",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -5225,7 +5010,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Trabzonspor",
             "attackPower": 78,
             "defensePower": 78,
             "strength": 80,
@@ -5254,7 +5038,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_ISTANBUL_CAPITAL",
-            "name": "Istanbul Capital",
+            "name": "İstanbul Yıldırımlar",
             "shortName": "IST",
             "league": "turkey",
             "tier": 4,
@@ -5263,8 +5047,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_ISTANBUL_CAPITAL_GK_01",
-                    "displayName": "Volkan Babacan",
-                    "realWorldReference": "Volkan Babacan",
+                    "displayName": "Edin Mavren",
                     "clubId": "TUR_ISTANBUL_CAPITAL",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -5282,8 +5065,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ISTANBUL_CAPITAL_CB_01",
-                    "displayName": "Leo Doarte",
-                    "realWorldReference": "Leo Duarte",
+                    "displayName": "Lino Alven",
                     "clubId": "TUR_ISTANBUL_CAPITAL",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -5301,8 +5083,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ISTANBUL_CAPITAL_ST_01",
-                    "displayName": "Krzysztof Poatek",
-                    "realWorldReference": "Krzysztof Piatek",
+                    "displayName": "Selin Norval",
                     "clubId": "TUR_ISTANBUL_CAPITAL",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -5319,7 +5100,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Basaksehir",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -5348,7 +5128,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_BLACK_SEA_STARS",
-            "name": "Black Sea Stars",
+            "name": "Karadeniz Ufuk",
             "shortName": "BLA",
             "league": "turkey",
             "tier": 4,
@@ -5357,8 +5137,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_BLACK_SEA_STARS_GK_01",
-                    "displayName": "Okan Kacuk",
-                    "realWorldReference": "Okan Kocuk",
+                    "displayName": "Bera Berin",
                     "clubId": "TUR_BLACK_SEA_STARS",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -5376,8 +5155,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_BLACK_SEA_STARS_CB_01",
-                    "displayName": "Rick van Daongelen",
-                    "realWorldReference": "Rick van Drongelen",
+                    "displayName": "Joren Orlen",
                     "clubId": "TUR_BLACK_SEA_STARS",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -5395,8 +5173,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_BLACK_SEA_STARS_ST_01",
-                    "displayName": "Marius Mauandilmadji",
-                    "realWorldReference": "Marius Mouandilmadji",
+                    "displayName": "Orel Casdar",
                     "clubId": "TUR_BLACK_SEA_STARS",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -5413,7 +5190,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Samsunspor",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -5442,7 +5218,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_ANATOLIA_GREEN",
-            "name": "Anatolia Green",
+            "name": "Anadolu Şimşekler",
             "shortName": "ANA",
             "league": "turkey",
             "tier": 4,
@@ -5451,8 +5227,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_ANATOLIA_GREEN_GK_01",
-                    "displayName": "Slowik Jakub",
-                    "realWorldReference": "Slowik Jakub",
+                    "displayName": "Adel Qarin",
                     "clubId": "TUR_ANATOLIA_GREEN",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -5470,8 +5245,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ANATOLIA_GREEN_CB_01",
-                    "displayName": "Adil Damirbag",
-                    "realWorldReference": "Adil Demirbag",
+                    "displayName": "Eren Ermont",
                     "clubId": "TUR_ANATOLIA_GREEN",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -5489,8 +5263,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_ANATOLIA_GREEN_ST_01",
-                    "displayName": "Umut Nayir",
-                    "realWorldReference": "Umut Nayir",
+                    "displayName": "Miro Rovel",
                     "clubId": "TUR_ANATOLIA_GREEN",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -5507,7 +5280,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Konyaspor",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 76,
@@ -5536,7 +5308,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_IZMIR_EAGLES",
-            "name": "Izmir Eagles",
+            "name": "İzmir Öncüler",
             "shortName": "IZM",
             "league": "turkey",
             "tier": 4,
@@ -5545,8 +5317,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_IZMIR_EAGLES_GK_01",
-                    "displayName": "Mateusz Lis",
-                    "realWorldReference": "Mateusz Lis",
+                    "displayName": "Tevan Farel",
                     "clubId": "TUR_IZMIR_EAGLES",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -5564,8 +5335,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_IZMIR_EAGLES_CB_01",
-                    "displayName": "Taha Aatikardes",
-                    "realWorldReference": "Taha Altikardes",
+                    "displayName": "Caden Serin",
                     "clubId": "TUR_IZMIR_EAGLES",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -5583,8 +5353,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_IZMIR_EAGLES_ST_01",
-                    "displayName": "Romulo",
-                    "realWorldReference": "Romulo",
+                    "displayName": "Kavi Galven",
                     "clubId": "TUR_IZMIR_EAGLES",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -5601,7 +5370,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Goztepe",
             "attackPower": 73,
             "defensePower": 73,
             "strength": 74,
@@ -5630,7 +5398,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_MEDITERRANEAN_RED",
-            "name": "Mediterranean Red",
+            "name": "Akdeniz Gözcüler",
             "shortName": "MED",
             "league": "turkey",
             "tier": 4,
@@ -5639,8 +5407,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_MEDITERRANEAN_RED_GK_01",
-                    "displayName": "Kenan Paric",
-                    "realWorldReference": "Kenan Piric",
+                    "displayName": "Rian Taren",
                     "clubId": "TUR_MEDITERRANEAN_RED",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -5658,8 +5425,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_MEDITERRANEAN_RED_CB_01",
-                    "displayName": "Veysel Sari",
-                    "realWorldReference": "Veysel Sari",
+                    "displayName": "Arin Heran",
                     "clubId": "TUR_MEDITERRANEAN_RED",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -5677,8 +5443,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_MEDITERRANEAN_RED_ST_01",
-                    "displayName": "Sam Larsson",
-                    "realWorldReference": "Sam Larsson",
+                    "displayName": "Feran Ulden",
                     "clubId": "TUR_MEDITERRANEAN_RED",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -5695,7 +5460,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "Antalyaspor",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -5724,7 +5488,7 @@ const ClubDatabase = {
         },
         {
             "id": "TUR_GAZIANTEP_RED",
-            "name": "Gaziantep Red",
+            "name": "Gaziantep Kalkan",
             "shortName": "GAZ",
             "league": "turkey",
             "tier": 4,
@@ -5733,8 +5497,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "TUR_GAZIANTEP_RED_GK_01",
-                    "displayName": "Nita Faorin",
-                    "realWorldReference": "Nita Florin",
+                    "displayName": "Naren Ilvar",
                     "clubId": "TUR_GAZIANTEP_RED",
                     "leagueId": "turkey",
                     "position": "GK",
@@ -5752,8 +5515,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_GAZIANTEP_RED_CB_01",
-                    "displayName": "Arda Kazildag",
-                    "realWorldReference": "Arda Kizildag",
+                    "displayName": "Varen Veyran",
                     "clubId": "TUR_GAZIANTEP_RED",
                     "leagueId": "turkey",
                     "position": "CB",
@@ -5771,8 +5533,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "TUR_GAZIANTEP_RED_ST_01",
-                    "displayName": "Alexandru Maxim",
-                    "realWorldReference": "Alexandru Maxim",
+                    "displayName": "Daro Jorlin",
                     "clubId": "TUR_GAZIANTEP_RED",
                     "leagueId": "turkey",
                     "position": "ST",
@@ -5789,7 +5550,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "Gaziantep FK",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -5818,7 +5578,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_AMSTERDAM_STARS",
-            "name": "Amsterdam Stars",
+            "name": "Amsterdam Comets",
             "shortName": "AMS",
             "league": "netherlands",
             "tier": 3,
@@ -5827,8 +5587,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_AMSTERDAM_STARS_GK_01",
-                    "displayName": "Remko Pasveer",
-                    "realWorldReference": "Remko Pasveer",
+                    "displayName": "Laro Walden",
                     "clubId": "NET_AMSTERDAM_STARS",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -5846,8 +5605,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_AMSTERDAM_STARS_CB_01",
-                    "displayName": "Josip Satalo",
-                    "realWorldReference": "Josip Sutalo",
+                    "displayName": "Sarel Kelden",
                     "clubId": "NET_AMSTERDAM_STARS",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -5865,8 +5623,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_AMSTERDAM_STARS_ST_01",
-                    "displayName": "Wout Waghorst",
-                    "realWorldReference": "Wout Weghorst",
+                    "displayName": "Asen Yorin",
                     "clubId": "NET_AMSTERDAM_STARS",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -5883,7 +5640,6 @@ const ClubDatabase = {
                     "potential": 85
                 }
             ],
-            "realWorldReference": "Ajax",
             "attackPower": 80,
             "defensePower": 80,
             "strength": 82,
@@ -5912,7 +5668,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_EINDHOVEN_RED",
-            "name": "Eindhoven Red",
+            "name": "Eindhoven Pioneers",
             "shortName": "EIN",
             "league": "netherlands",
             "tier": 3,
@@ -5921,8 +5677,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_EINDHOVEN_RED_GK_01",
-                    "displayName": "Walter Banitez",
-                    "realWorldReference": "Walter Benitez",
+                    "displayName": "Ivo Loran",
                     "clubId": "NET_EINDHOVEN_RED",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -5940,8 +5695,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_EINDHOVEN_RED_CB_01",
-                    "displayName": "Ryan Foamingo",
-                    "realWorldReference": "Ryan Flamingo",
+                    "displayName": "Nevan Zavel",
                     "clubId": "NET_EINDHOVEN_RED",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -5959,8 +5713,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_EINDHOVEN_RED_ST_01",
-                    "displayName": "Luuk de Jang",
-                    "realWorldReference": "Luuk de Jong",
+                    "displayName": "Yaren Mavren",
                     "clubId": "NET_EINDHOVEN_RED",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -5977,7 +5730,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "PSV",
             "attackPower": 81,
             "defensePower": 81,
             "strength": 83,
@@ -6006,7 +5758,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_ROTTERDAM_RED",
-            "name": "Rotterdam Red",
+            "name": "Rotterdam Embers",
             "shortName": "ROT",
             "league": "netherlands",
             "tier": 3,
@@ -6015,8 +5767,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_ROTTERDAM_RED_GK_01",
-                    "displayName": "Timon Wallenreuther",
-                    "realWorldReference": "Timon Wellenreuther",
+                    "displayName": "Edin Alven",
                     "clubId": "NET_ROTTERDAM_RED",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -6034,8 +5785,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_ROTTERDAM_RED_CB_01",
-                    "displayName": "Facundo Ganzalez",
-                    "realWorldReference": "Facundo Gonzalez",
+                    "displayName": "Lino Norval",
                     "clubId": "NET_ROTTERDAM_RED",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -6053,8 +5803,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_ROTTERDAM_RED_ST_01",
-                    "displayName": "Nacho Farri",
-                    "realWorldReference": "Nacho Ferri",
+                    "displayName": "Selin Berin",
                     "clubId": "NET_ROTTERDAM_RED",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -6071,7 +5820,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Feyenoord",
             "attackPower": 80,
             "defensePower": 80,
             "strength": 82,
@@ -6100,7 +5848,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_ALKMAAR_RED",
-            "name": "Alkmaar Red",
+            "name": "Alkmaar Harriers",
             "shortName": "ALK",
             "league": "netherlands",
             "tier": 3,
@@ -6109,8 +5857,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_ALKMAAR_RED_GK_01",
-                    "displayName": "Rome-Jayden Oausu-Oduro",
-                    "realWorldReference": "Rome-Jayden Owusu-Oduro",
+                    "displayName": "Bera Orlen",
                     "clubId": "NET_ALKMAAR_RED",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -6128,8 +5875,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_ALKMAAR_RED_CB_01",
-                    "displayName": "Wouter Gaes",
-                    "realWorldReference": "Wouter Goes",
+                    "displayName": "Joren Casdar",
                     "clubId": "NET_ALKMAAR_RED",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -6147,8 +5893,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_ALKMAAR_RED_ST_01",
-                    "displayName": "Troy Parrott",
-                    "realWorldReference": "Troy Parrott",
+                    "displayName": "Orel Paven",
                     "clubId": "NET_ALKMAAR_RED",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -6165,7 +5910,6 @@ const ClubDatabase = {
                     "potential": 79
                 }
             ],
-            "realWorldReference": "AZ Alkmaar",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -6194,7 +5938,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_ENSCHEDE_BLUE",
-            "name": "Enschede Blue",
+            "name": "Enschede Breakers",
             "shortName": "ENS",
             "league": "netherlands",
             "tier": 3,
@@ -6203,8 +5947,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_ENSCHEDE_BLUE_GK_01",
-                    "displayName": "Lars Uanerstall",
-                    "realWorldReference": "Lars Unnerstall",
+                    "displayName": "Adel Ermont",
                     "clubId": "NET_ENSCHEDE_BLUE",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -6222,8 +5965,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_ENSCHEDE_BLUE_CB_01",
-                    "displayName": "Mees Halgers",
-                    "realWorldReference": "Mees Hilgers",
+                    "displayName": "Eren Rovel",
                     "clubId": "NET_ENSCHEDE_BLUE",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -6241,8 +5983,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_ENSCHEDE_BLUE_ST_01",
-                    "displayName": "Sam Lammers",
-                    "realWorldReference": "Sam Lammers",
+                    "displayName": "Miro Farel",
                     "clubId": "NET_ENSCHEDE_BLUE",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -6259,7 +6000,6 @@ const ClubDatabase = {
                     "potential": 81
                 }
             ],
-            "realWorldReference": "FC Twente",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -6288,7 +6028,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_UTRECHT_CITY",
-            "name": "Utrecht City",
+            "name": "Utrecht Pilots",
             "shortName": "UTR",
             "league": "netherlands",
             "tier": 3,
@@ -6297,8 +6037,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_UTRECHT_CITY_GK_01",
-                    "displayName": "Vasilis Barkas",
-                    "realWorldReference": "Vasilis Barkas",
+                    "displayName": "Tevan Serin",
                     "clubId": "NET_UTRECHT_CITY",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -6316,8 +6055,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_UTRECHT_CITY_CB_01",
-                    "displayName": "Mike van der Haorn",
-                    "realWorldReference": "Mike van der Hoorn",
+                    "displayName": "Caden Galven",
                     "clubId": "NET_UTRECHT_CITY",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -6335,8 +6073,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_UTRECHT_CITY_ST_01",
-                    "displayName": "Noah Oaio",
-                    "realWorldReference": "Noah Ohio",
+                    "displayName": "Kavi Taren",
                     "clubId": "NET_UTRECHT_CITY",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -6353,7 +6090,6 @@ const ClubDatabase = {
                     "potential": 84
                 }
             ],
-            "realWorldReference": "FC Utrecht",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -6382,7 +6118,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_DEVENTER_EAGLES",
-            "name": "Deventer Eagles",
+            "name": "Deventer Sparks",
             "shortName": "DEV",
             "league": "netherlands",
             "tier": 3,
@@ -6391,8 +6127,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_DEVENTER_EAGLES_GK_01",
-                    "displayName": "Jeffrey de Lange",
-                    "realWorldReference": "Jeffrey de Lange",
+                    "displayName": "Rian Heran",
                     "clubId": "NET_DEVENTER_EAGLES",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -6410,8 +6145,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_DEVENTER_EAGLES_CB_01",
-                    "displayName": "Joris Koamer",
-                    "realWorldReference": "Joris Kramer",
+                    "displayName": "Arin Ulden",
                     "clubId": "NET_DEVENTER_EAGLES",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -6429,8 +6163,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_DEVENTER_EAGLES_ST_01",
-                    "displayName": "Victor Eavardsen",
-                    "realWorldReference": "Victor Edvardsen",
+                    "displayName": "Feran Ilvar",
                     "clubId": "NET_DEVENTER_EAGLES",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -6447,7 +6180,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Go Ahead Eagles",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -6476,7 +6208,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_GRONINGEN_GREEN",
-            "name": "Groningen Green",
+            "name": "Groningen Auroras",
             "shortName": "GRO",
             "league": "netherlands",
             "tier": 3,
@@ -6485,8 +6217,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_GRONINGEN_GREEN_GK_01",
-                    "displayName": "Hidde Jarjus",
-                    "realWorldReference": "Hidde Jurjus",
+                    "displayName": "Naren Veyran",
                     "clubId": "NET_GRONINGEN_GREEN",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -6504,8 +6235,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_GRONINGEN_GREEN_CB_01",
-                    "displayName": "Thijmen Baokzijl",
-                    "realWorldReference": "Thijmen Blokzijl",
+                    "displayName": "Varen Jorlin",
                     "clubId": "NET_GRONINGEN_GREEN",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -6523,8 +6253,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_GRONINGEN_GREEN_ST_01",
-                    "displayName": "Romano Pastema",
-                    "realWorldReference": "Romano Postema",
+                    "displayName": "Daro Walden",
                     "clubId": "NET_GRONINGEN_GREEN",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -6541,7 +6270,6 @@ const ClubDatabase = {
                     "potential": 83
                 }
             ],
-            "realWorldReference": "FC Groningen",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -6570,7 +6298,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_HEERENVEEN_BLUE",
-            "name": "Heerenveen Blue",
+            "name": "Heerenveen Jackals",
             "shortName": "HEE",
             "league": "netherlands",
             "tier": 3,
@@ -6579,8 +6307,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_HEERENVEEN_BLUE_GK_01",
-                    "displayName": "Andries Nappert",
-                    "realWorldReference": "Andries Noppert",
+                    "displayName": "Laro Kelden",
                     "clubId": "NET_HEERENVEEN_BLUE",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -6598,8 +6325,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_HEERENVEEN_BLUE_CB_01",
-                    "displayName": "Mees Halgers",
-                    "realWorldReference": "Mees Hilgers",
+                    "displayName": "Sarel Yorin",
                     "clubId": "NET_HEERENVEEN_BLUE",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -6617,8 +6343,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_HEERENVEEN_BLUE_ST_01",
-                    "displayName": "Ion Nacolaescu",
-                    "realWorldReference": "Ion Nicolaescu",
+                    "displayName": "Asen Loran",
                     "clubId": "NET_HEERENVEEN_BLUE",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -6635,7 +6360,6 @@ const ClubDatabase = {
                     "potential": 79
                 }
             ],
-            "realWorldReference": "SC Heerenveen",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -6664,7 +6388,7 @@ const ClubDatabase = {
         },
         {
             "id": "NET_NIJMEGEN_RED",
-            "name": "Nijmegen Red",
+            "name": "Nijmegen Wardens",
             "shortName": "NIJ",
             "league": "netherlands",
             "tier": 3,
@@ -6673,8 +6397,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "NET_NIJMEGEN_RED_GK_01",
-                    "displayName": "Robin Raefs",
-                    "realWorldReference": "Robin Roefs",
+                    "displayName": "Ivo Zavel",
                     "clubId": "NET_NIJMEGEN_RED",
                     "leagueId": "netherlands",
                     "position": "GK",
@@ -6692,8 +6415,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_NIJMEGEN_RED_CB_01",
-                    "displayName": "Bram Naytinck",
-                    "realWorldReference": "Bram Nuytinck",
+                    "displayName": "Nevan Mavren",
                     "clubId": "NET_NIJMEGEN_RED",
                     "leagueId": "netherlands",
                     "position": "CB",
@@ -6711,8 +6433,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "NET_NIJMEGEN_RED_ST_01",
-                    "displayName": "Koki Ooawa",
-                    "realWorldReference": "Koki Ogawa",
+                    "displayName": "Yaren Alven",
                     "clubId": "NET_NIJMEGEN_RED",
                     "leagueId": "netherlands",
                     "position": "ST",
@@ -6729,7 +6450,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "NEC Nijmegen",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -6758,7 +6478,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_LISBON_EAGLES",
-            "name": "Lisbon Eagles",
+            "name": "Lisbon Comets",
             "shortName": "LIS",
             "league": "portugal",
             "tier": 3,
@@ -6767,8 +6487,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_LISBON_EAGLES_GK_01",
-                    "displayName": "Anatoliy Taubin",
-                    "realWorldReference": "Anatoliy Trubin",
+                    "displayName": "Edin Norval",
                     "clubId": "POR_LISBON_EAGLES",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -6786,8 +6505,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_LISBON_EAGLES_CB_01",
-                    "displayName": "Antonio Salva",
-                    "realWorldReference": "Antonio Silva",
+                    "displayName": "Lino Berin",
                     "clubId": "POR_LISBON_EAGLES",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -6805,8 +6523,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_LISBON_EAGLES_ST_01",
-                    "displayName": "Vangelis Pavlidis",
-                    "realWorldReference": "Vangelis Pavlidis",
+                    "displayName": "Selin Orlen",
                     "clubId": "POR_LISBON_EAGLES",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -6823,7 +6540,6 @@ const ClubDatabase = {
                     "potential": 85
                 }
             ],
-            "realWorldReference": "Benfica",
             "attackPower": 82,
             "defensePower": 82,
             "strength": 84,
@@ -6852,7 +6568,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_PORTO_DRAGONS",
-            "name": "Porto Dragons",
+            "name": "Porto Pioneers",
             "shortName": "POR",
             "league": "portugal",
             "tier": 3,
@@ -6861,8 +6577,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_PORTO_DRAGONS_GK_01",
-                    "displayName": "Diogo Casta",
-                    "realWorldReference": "Diogo Costa",
+                    "displayName": "Bera Casdar",
                     "clubId": "POR_PORTO_DRAGONS",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -6880,8 +6595,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_PORTO_DRAGONS_CB_01",
-                    "displayName": "David Carmo",
-                    "realWorldReference": "David Carmo",
+                    "displayName": "Joren Paven",
                     "clubId": "POR_PORTO_DRAGONS",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -6899,8 +6613,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_PORTO_DRAGONS_ST_01",
-                    "displayName": "Samu Oaorodion",
-                    "realWorldReference": "Samu Omorodion",
+                    "displayName": "Orel Delven",
                     "clubId": "POR_PORTO_DRAGONS",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -6917,7 +6630,6 @@ const ClubDatabase = {
                     "potential": 79
                 }
             ],
-            "realWorldReference": "FC Porto",
             "attackPower": 81,
             "defensePower": 81,
             "strength": 83,
@@ -6946,7 +6658,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_LISBON_LIONS",
-            "name": "Lisbon Lions",
+            "name": "Lisbon Embers",
             "shortName": "LIS",
             "league": "portugal",
             "tier": 3,
@@ -6955,8 +6667,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_LISBON_LIONS_GK_01",
-                    "displayName": "Rui Salva",
-                    "realWorldReference": "Rui Silva",
+                    "displayName": "Adel Rovel",
                     "clubId": "POR_LISBON_LIONS",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -6974,8 +6685,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_LISBON_LIONS_CB_01",
-                    "displayName": "Ousmane Daomande",
-                    "realWorldReference": "Ousmane Diomande",
+                    "displayName": "Eren Farel",
                     "clubId": "POR_LISBON_LIONS",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -6993,8 +6703,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_LISBON_LIONS_ST_01",
-                    "displayName": "Viktor Gaokeres",
-                    "realWorldReference": "Viktor Gyokeres",
+                    "displayName": "Miro Serin",
                     "clubId": "POR_LISBON_LIONS",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -7011,7 +6720,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Sporting CP",
             "attackPower": 82,
             "defensePower": 82,
             "strength": 84,
@@ -7040,7 +6748,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_BRAGA_WARRIORS",
-            "name": "Braga Warriors",
+            "name": "Braga Harriers",
             "shortName": "BRA",
             "league": "portugal",
             "tier": 3,
@@ -7049,8 +6757,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_BRAGA_WARRIORS_GK_01",
-                    "displayName": "Lukas Harnicek",
-                    "realWorldReference": "Lukas Hornicek",
+                    "displayName": "Tevan Galven",
                     "clubId": "POR_BRAGA_WARRIORS",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -7068,8 +6775,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_BRAGA_WARRIORS_CB_01",
-                    "displayName": "Sikou Noakate",
-                    "realWorldReference": "Sikou Niakate",
+                    "displayName": "Caden Taren",
                     "clubId": "POR_BRAGA_WARRIORS",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -7087,8 +6793,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_BRAGA_WARRIORS_ST_01",
-                    "displayName": "Fran Navarro",
-                    "realWorldReference": "Fran Navarro",
+                    "displayName": "Kavi Heran",
                     "clubId": "POR_BRAGA_WARRIORS",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -7105,7 +6810,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Braga",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -7134,7 +6838,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_GUIMARAES_KINGS",
-            "name": "Guimaraes Kings",
+            "name": "Guimarães Breakers",
             "shortName": "GUI",
             "league": "portugal",
             "tier": 3,
@@ -7143,8 +6847,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_GUIMARAES_KINGS_GK_01",
-                    "displayName": "Bruno Varela",
-                    "realWorldReference": "Bruno Varela",
+                    "displayName": "Rian Ulden",
                     "clubId": "POR_GUIMARAES_KINGS",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -7162,8 +6865,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_GUIMARAES_KINGS_CB_01",
-                    "displayName": "Jorge Farnandes",
-                    "realWorldReference": "Jorge Fernandes",
+                    "displayName": "Arin Ilvar",
                     "clubId": "POR_GUIMARAES_KINGS",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -7181,8 +6883,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_GUIMARAES_KINGS_ST_01",
-                    "displayName": "Rodrigo Aoascal",
-                    "realWorldReference": "Rodrigo Abascal",
+                    "displayName": "Feran Veyran",
                     "clubId": "POR_GUIMARAES_KINGS",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -7199,7 +6900,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Vitoria Guimaraes",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -7228,7 +6928,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_GIL_COAST",
-            "name": "Gil Coast",
+            "name": "Gil Pilots",
             "shortName": "GIL",
             "league": "portugal",
             "tier": 3,
@@ -7237,8 +6937,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_GIL_COAST_GK_01",
-                    "displayName": "Andrew",
-                    "realWorldReference": "Andrew",
+                    "displayName": "Naren Jorlin",
                     "clubId": "POR_GIL_COAST",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -7256,8 +6955,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_GIL_COAST_CB_01",
-                    "displayName": "Ruben Farnandes",
-                    "realWorldReference": "Ruben Fernandes",
+                    "displayName": "Varen Walden",
                     "clubId": "POR_GIL_COAST",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -7275,8 +6973,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_GIL_COAST_ST_01",
-                    "displayName": "Depu",
-                    "realWorldReference": "Depu",
+                    "displayName": "Daro Kelden",
                     "clubId": "POR_GIL_COAST",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -7293,7 +6990,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Gil Vicente",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -7322,7 +7018,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_FAMALICAO_BLUE",
-            "name": "Famalicao Blue",
+            "name": "Famalicão Sparks",
             "shortName": "FAM",
             "league": "portugal",
             "tier": 3,
@@ -7331,8 +7027,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_FAMALICAO_BLUE_GK_01",
-                    "displayName": "Ivan Zaobin",
-                    "realWorldReference": "Ivan Zlobin",
+                    "displayName": "Laro Yorin",
                     "clubId": "POR_FAMALICAO_BLUE",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -7350,8 +7045,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_FAMALICAO_BLUE_CB_01",
-                    "displayName": "Riccieli",
-                    "realWorldReference": "Riccieli",
+                    "displayName": "Sarel Loran",
                     "clubId": "POR_FAMALICAO_BLUE",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -7369,8 +7063,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_FAMALICAO_BLUE_ST_01",
-                    "displayName": "Sorriso",
-                    "realWorldReference": "Sorriso",
+                    "displayName": "Asen Zavel",
                     "clubId": "POR_FAMALICAO_BLUE",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -7387,7 +7080,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Famalicao",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -7416,7 +7108,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_RIO_AVENUE_GREEN",
-            "name": "Rio Avenue Green",
+            "name": "Rio Auroras",
             "shortName": "RIO",
             "league": "portugal",
             "tier": 3,
@@ -7425,8 +7117,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_RIO_AVENUE_GREEN_GK_01",
-                    "displayName": "Jhonatan",
-                    "realWorldReference": "Jhonatan",
+                    "displayName": "Ivo Mavren",
                     "clubId": "POR_RIO_AVENUE_GREEN",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -7444,8 +7135,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_RIO_AVENUE_GREEN_CB_01",
-                    "displayName": "Aderllan Santos",
-                    "realWorldReference": "Aderllan Santos",
+                    "displayName": "Nevan Alven",
                     "clubId": "POR_RIO_AVENUE_GREEN",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -7463,8 +7153,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_RIO_AVENUE_GREEN_ST_01",
-                    "displayName": "Clayton",
-                    "realWorldReference": "Clayton",
+                    "displayName": "Yaren Norval",
                     "clubId": "POR_RIO_AVENUE_GREEN",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -7481,7 +7170,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Rio Ave",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -7510,7 +7198,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_ESTORIL_YELLOW",
-            "name": "Estoril Yellow",
+            "name": "Estoril Jackals",
             "shortName": "EST",
             "league": "portugal",
             "tier": 3,
@@ -7519,8 +7207,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_ESTORIL_YELLOW_GK_01",
-                    "displayName": "Joel Rables",
-                    "realWorldReference": "Joel Robles",
+                    "displayName": "Edin Berin",
                     "clubId": "POR_ESTORIL_YELLOW",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -7538,8 +7225,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_ESTORIL_YELLOW_CB_01",
-                    "displayName": "Pedro Aavaro",
-                    "realWorldReference": "Pedro Alvaro",
+                    "displayName": "Lino Orlen",
                     "clubId": "POR_ESTORIL_YELLOW",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -7557,8 +7243,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_ESTORIL_YELLOW_ST_01",
-                    "displayName": "Alejandro Marques",
-                    "realWorldReference": "Alejandro Marques",
+                    "displayName": "Selin Casdar",
                     "clubId": "POR_ESTORIL_YELLOW",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -7575,7 +7260,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Estoril",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -7604,7 +7288,7 @@ const ClubDatabase = {
         },
         {
             "id": "POR_SANTA_CLARA_BLUE",
-            "name": "Santa Clara Blue",
+            "name": "Santa Clara Wardens",
             "shortName": "SAN",
             "league": "portugal",
             "tier": 3,
@@ -7613,8 +7297,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "POR_SANTA_CLARA_BLUE_GK_01",
-                    "displayName": "Gabriel Batista",
-                    "realWorldReference": "Gabriel Batista",
+                    "displayName": "Bera Paven",
                     "clubId": "POR_SANTA_CLARA_BLUE",
                     "leagueId": "portugal",
                     "position": "GK",
@@ -7632,8 +7315,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_SANTA_CLARA_BLUE_CB_01",
-                    "displayName": "Sidney Lama",
-                    "realWorldReference": "Sidney Lima",
+                    "displayName": "Joren Delven",
                     "clubId": "POR_SANTA_CLARA_BLUE",
                     "leagueId": "portugal",
                     "position": "CB",
@@ -7651,8 +7333,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "POR_SANTA_CLARA_BLUE_ST_01",
-                    "displayName": "Vinicius Lapes",
-                    "realWorldReference": "Vinicius Lopes",
+                    "displayName": "Orel Qarin",
                     "clubId": "POR_SANTA_CLARA_BLUE",
                     "leagueId": "portugal",
                     "position": "ST",
@@ -7669,7 +7350,6 @@ const ClubDatabase = {
                     "potential": 83
                 }
             ],
-            "realWorldReference": "Santa Clara",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -7698,7 +7378,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_BRUGES_BLUE",
-            "name": "Bruges Blue",
+            "name": "Bruges Comets",
             "shortName": "BRU",
             "league": "belgium",
             "tier": 4,
@@ -7707,8 +7387,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_BRUGES_BLUE_GK_01",
-                    "displayName": "Nordin Jackers",
-                    "realWorldReference": "Nordin Jackers",
+                    "displayName": "Adel Farel",
                     "clubId": "BEL_BRUGES_BLUE",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -7726,8 +7405,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_BRUGES_BLUE_CB_01",
-                    "displayName": "Joel Oadonez",
-                    "realWorldReference": "Joel Ordonez",
+                    "displayName": "Eren Serin",
                     "clubId": "BEL_BRUGES_BLUE",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -7745,8 +7423,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_BRUGES_BLUE_ST_01",
-                    "displayName": "Ferran Jatgla",
-                    "realWorldReference": "Ferran Jutgla",
+                    "displayName": "Miro Galven",
                     "clubId": "BEL_BRUGES_BLUE",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -7763,7 +7440,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Club Brugge",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -7792,7 +7468,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_BRUSSELS_UNION",
-            "name": "Brussels Union",
+            "name": "Brussels Pioneers",
             "shortName": "BRU",
             "league": "belgium",
             "tier": 4,
@@ -7801,8 +7477,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_BRUSSELS_UNION_GK_01",
-                    "displayName": "Anthony Maris",
-                    "realWorldReference": "Anthony Moris",
+                    "displayName": "Tevan Taren",
                     "clubId": "BEL_BRUSSELS_UNION",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -7820,8 +7495,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_BRUSSELS_UNION_CB_01",
-                    "displayName": "Christian Bargess",
-                    "realWorldReference": "Christian Burgess",
+                    "displayName": "Caden Heran",
                     "clubId": "BEL_BRUSSELS_UNION",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -7839,8 +7513,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_BRUSSELS_UNION_ST_01",
-                    "displayName": "Promise David",
-                    "realWorldReference": "Promise David",
+                    "displayName": "Kavi Ulden",
                     "clubId": "BEL_BRUSSELS_UNION",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -7857,7 +7530,6 @@ const ClubDatabase = {
                     "potential": 74
                 }
             ],
-            "realWorldReference": "Union Saint-Gilloise",
             "attackPower": 73,
             "defensePower": 73,
             "strength": 74,
@@ -7886,7 +7558,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_BRUSSELS_PURPLE",
-            "name": "Brussels Purple",
+            "name": "Brussels Embers",
             "shortName": "BRU",
             "league": "belgium",
             "tier": 4,
@@ -7895,8 +7567,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_BRUSSELS_PURPLE_GK_01",
-                    "displayName": "Colin Caosemans",
-                    "realWorldReference": "Colin Coosemans",
+                    "displayName": "Rian Ilvar",
                     "clubId": "BEL_BRUSSELS_PURPLE",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -7914,8 +7585,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_BRUSSELS_PURPLE_CB_01",
-                    "displayName": "Jan Vartonghen",
-                    "realWorldReference": "Jan Vertonghen",
+                    "displayName": "Arin Veyran",
                     "clubId": "BEL_BRUSSELS_PURPLE",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -7933,8 +7603,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_BRUSSELS_PURPLE_ST_01",
-                    "displayName": "Kasper Dalberg",
-                    "realWorldReference": "Kasper Dolberg",
+                    "displayName": "Feran Jorlin",
                     "clubId": "BEL_BRUSSELS_PURPLE",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -7951,7 +7620,6 @@ const ClubDatabase = {
                     "potential": 74
                 }
             ],
-            "realWorldReference": "Anderlecht",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -7980,7 +7648,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_GENK_BLUE",
-            "name": "Genk Blue",
+            "name": "Genk Harriers",
             "shortName": "GEN",
             "league": "belgium",
             "tier": 4,
@@ -7989,8 +7657,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_GENK_BLUE_GK_01",
-                    "displayName": "Mike Panders",
-                    "realWorldReference": "Mike Penders",
+                    "displayName": "Naren Walden",
                     "clubId": "BEL_GENK_BLUE",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -8008,8 +7675,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_GENK_BLUE_CB_01",
-                    "displayName": "Zakaria El Ooahdi",
-                    "realWorldReference": "Zakaria El Ouahdi",
+                    "displayName": "Varen Kelden",
                     "clubId": "BEL_GENK_BLUE",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -8027,8 +7693,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_GENK_BLUE_ST_01",
-                    "displayName": "Tolu Aaokodare",
-                    "realWorldReference": "Tolu Arokodare",
+                    "displayName": "Daro Yorin",
                     "clubId": "BEL_GENK_BLUE",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -8045,7 +7710,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Genk",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -8074,7 +7738,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_GHENT_BUFFALOES",
-            "name": "Ghent Buffaloes",
+            "name": "Ghent Breakers",
             "shortName": "GHE",
             "league": "belgium",
             "tier": 4,
@@ -8083,8 +7747,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_GHENT_BUFFALOES_GK_01",
-                    "displayName": "Davy Raef",
-                    "realWorldReference": "Davy Roef",
+                    "displayName": "Laro Loran",
                     "clubId": "BEL_GHENT_BUFFALOES",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -8102,8 +7765,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_GHENT_BUFFALOES_CB_01",
-                    "displayName": "Jordan Tarunarigha",
-                    "realWorldReference": "Jordan Torunarigha",
+                    "displayName": "Sarel Zavel",
                     "clubId": "BEL_GHENT_BUFFALOES",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -8121,8 +7783,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_GHENT_BUFFALOES_ST_01",
-                    "displayName": "Tim Kaeindienst",
-                    "realWorldReference": "Tim Kleindienst",
+                    "displayName": "Asen Mavren",
                     "clubId": "BEL_GHENT_BUFFALOES",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -8139,7 +7800,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Gent",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -8168,7 +7828,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_ANTWERP_REDS",
-            "name": "Antwerp Reds",
+            "name": "Antwerp Pilots",
             "shortName": "ANT",
             "league": "belgium",
             "tier": 4,
@@ -8177,8 +7837,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_ANTWERP_REDS_GK_01",
-                    "displayName": "Senne Lammens",
-                    "realWorldReference": "Senne Lammens",
+                    "displayName": "Ivo Alven",
                     "clubId": "BEL_ANTWERP_REDS",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -8196,8 +7855,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_ANTWERP_REDS_CB_01",
-                    "displayName": "Toby Aaderweireld",
-                    "realWorldReference": "Toby Alderweireld",
+                    "displayName": "Nevan Norval",
                     "clubId": "BEL_ANTWERP_REDS",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -8215,8 +7873,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_ANTWERP_REDS_ST_01",
-                    "displayName": "Vincent Janssen",
-                    "realWorldReference": "Vincent Janssen",
+                    "displayName": "Yaren Berin",
                     "clubId": "BEL_ANTWERP_REDS",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -8233,7 +7890,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Royal Antwerp",
             "attackPower": 73,
             "defensePower": 73,
             "strength": 74,
@@ -8262,7 +7918,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_LIEGE_REDS",
-            "name": "Liege Reds",
+            "name": "Liège Sparks",
             "shortName": "LIE",
             "league": "belgium",
             "tier": 4,
@@ -8271,8 +7927,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_LIEGE_REDS_GK_01",
-                    "displayName": "Matthieu Eaolo",
-                    "realWorldReference": "Matthieu Epolo",
+                    "displayName": "Edin Orlen",
                     "clubId": "BEL_LIEGE_REDS",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -8290,8 +7945,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_LIEGE_REDS_CB_01",
-                    "displayName": "Nathan Naoy",
-                    "realWorldReference": "Nathan Ngoy",
+                    "displayName": "Lino Casdar",
                     "clubId": "BEL_LIEGE_REDS",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -8309,8 +7963,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_LIEGE_REDS_ST_01",
-                    "displayName": "Andi Zaqiri",
-                    "realWorldReference": "Andi Zeqiri",
+                    "displayName": "Selin Paven",
                     "clubId": "BEL_LIEGE_REDS",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -8327,7 +7980,6 @@ const ClubDatabase = {
                     "potential": 74
                 }
             ],
-            "realWorldReference": "Standard Liege",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -8356,7 +8008,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_MECHELEN_YELLOW",
-            "name": "Mechelen Yellow",
+            "name": "Mechelen Auroras",
             "shortName": "MEC",
             "league": "belgium",
             "tier": 4,
@@ -8365,8 +8017,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_MECHELEN_YELLOW_GK_01",
-                    "displayName": "Ortwin De Walf",
-                    "realWorldReference": "Ortwin De Wolf",
+                    "displayName": "Bera Delven",
                     "clubId": "BEL_MECHELEN_YELLOW",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -8384,8 +8035,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_MECHELEN_YELLOW_CB_01",
-                    "displayName": "Toon Raemaekers",
-                    "realWorldReference": "Toon Raemaekers",
+                    "displayName": "Joren Qarin",
                     "clubId": "BEL_MECHELEN_YELLOW",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -8403,8 +8053,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_MECHELEN_YELLOW_ST_01",
-                    "displayName": "Benito Raman",
-                    "realWorldReference": "Benito Raman",
+                    "displayName": "Orel Ermont",
                     "clubId": "BEL_MECHELEN_YELLOW",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -8421,7 +8070,6 @@ const ClubDatabase = {
                     "potential": 83
                 }
             ],
-            "realWorldReference": "KV Mechelen",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -8450,7 +8098,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_CHARLEROI_BLACK",
-            "name": "Charleroi Black",
+            "name": "Charleroi Jackals",
             "shortName": "CHA",
             "league": "belgium",
             "tier": 4,
@@ -8459,8 +8107,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_CHARLEROI_BLACK_GK_01",
-                    "displayName": "Théo Dafourny",
-                    "realWorldReference": "Théo Defourny",
+                    "displayName": "Adel Serin",
                     "clubId": "BEL_CHARLEROI_BLACK",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -8478,8 +8125,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_CHARLEROI_BLACK_CB_01",
-                    "displayName": "Stelios Aadreou",
-                    "realWorldReference": "Stelios Andreou",
+                    "displayName": "Eren Galven",
                     "clubId": "BEL_CHARLEROI_BLACK",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -8497,8 +8143,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_CHARLEROI_BLACK_ST_01",
-                    "displayName": "Daan Haymans",
-                    "realWorldReference": "Daan Heymans",
+                    "displayName": "Miro Taren",
                     "clubId": "BEL_CHARLEROI_BLACK",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -8515,7 +8160,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Sporting Charleroi",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -8544,7 +8188,7 @@ const ClubDatabase = {
         },
         {
             "id": "BEL_WESTERLO_GOLD",
-            "name": "Westerlo Gold",
+            "name": "Westerlo Wardens",
             "shortName": "WES",
             "league": "belgium",
             "tier": 4,
@@ -8553,8 +8197,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "BEL_WESTERLO_GOLD_GK_01",
-                    "displayName": "Sinan Balat",
-                    "realWorldReference": "Sinan Bolat",
+                    "displayName": "Tevan Heran",
                     "clubId": "BEL_WESTERLO_GOLD",
                     "leagueId": "belgium",
                     "position": "GK",
@@ -8572,8 +8215,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_WESTERLO_GOLD_CB_01",
-                    "displayName": "Roman Naustadter",
-                    "realWorldReference": "Roman Neustadter",
+                    "displayName": "Caden Ulden",
                     "clubId": "BEL_WESTERLO_GOLD",
                     "leagueId": "belgium",
                     "position": "CB",
@@ -8591,8 +8233,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "BEL_WESTERLO_GOLD_ST_01",
-                    "displayName": "Griffin Yow",
-                    "realWorldReference": "Griffin Yow",
+                    "displayName": "Kavi Ilvar",
                     "clubId": "BEL_WESTERLO_GOLD",
                     "leagueId": "belgium",
                     "position": "ST",
@@ -8609,7 +8250,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "KVC Westerlo",
             "attackPower": 73,
             "defensePower": 73,
             "strength": 74,
@@ -8638,7 +8278,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_GLASGOW_GREEN",
-            "name": "Glasgow Green",
+            "name": "Glasgow Comets",
             "shortName": "GLA",
             "league": "scotland",
             "tier": 3,
@@ -8647,8 +8287,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_GLASGOW_GREEN_GK_01",
-                    "displayName": "Viljami Sanisalo",
-                    "realWorldReference": "Viljami Sinisalo",
+                    "displayName": "Rian Veyran",
                     "clubId": "SCO_GLASGOW_GREEN",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -8666,8 +8305,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_GLASGOW_GREEN_CB_01",
-                    "displayName": "Cameron Carter-Vickers",
-                    "realWorldReference": "Cameron Carter-Vickers",
+                    "displayName": "Arin Jorlin",
                     "clubId": "SCO_GLASGOW_GREEN",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -8685,8 +8323,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_GLASGOW_GREEN_ST_01",
-                    "displayName": "Kasper Hagh",
-                    "realWorldReference": "Kasper Hogh",
+                    "displayName": "Feran Walden",
                     "clubId": "SCO_GLASGOW_GREEN",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -8703,7 +8340,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Celtic",
             "attackPower": 77,
             "defensePower": 77,
             "strength": 79,
@@ -8732,7 +8368,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_GLASGOW_RANGERS",
-            "name": "Glasgow Rangers",
+            "name": "Glasgow Pioneers",
             "shortName": "GLA",
             "league": "scotland",
             "tier": 4,
@@ -8741,8 +8377,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_GLASGOW_RANGERS_GK_01",
-                    "displayName": "Jack Batland",
-                    "realWorldReference": "Jack Butland",
+                    "displayName": "Naren Kelden",
                     "clubId": "SCO_GLASGOW_RANGERS",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -8760,8 +8395,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_GLASGOW_RANGERS_CB_01",
-                    "displayName": "John Sauttar",
-                    "realWorldReference": "John Souttar",
+                    "displayName": "Varen Yorin",
                     "clubId": "SCO_GLASGOW_RANGERS",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -8779,8 +8413,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_GLASGOW_RANGERS_ST_01",
-                    "displayName": "Kevin Kalsy",
-                    "realWorldReference": "Kevin Kelsy",
+                    "displayName": "Daro Loran",
                     "clubId": "SCO_GLASGOW_RANGERS",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -8797,7 +8430,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Rangers",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -8826,7 +8458,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_ABERDEEN_REDS",
-            "name": "Aberdeen Reds",
+            "name": "Aberdeen Embers",
             "shortName": "ABE",
             "league": "scotland",
             "tier": 3,
@@ -8835,8 +8467,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_ABERDEEN_REDS_GK_01",
-                    "displayName": "Dimitar Matov",
-                    "realWorldReference": "Dimitar Mitov",
+                    "displayName": "Laro Zavel",
                     "clubId": "SCO_ABERDEEN_REDS",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -8854,8 +8485,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_ABERDEEN_REDS_CB_01",
-                    "displayName": "Slobodan Rabezic",
-                    "realWorldReference": "Slobodan Rubezic",
+                    "displayName": "Sarel Mavren",
                     "clubId": "SCO_ABERDEEN_REDS",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -8873,8 +8503,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_ABERDEEN_REDS_ST_01",
-                    "displayName": "Mitchy Naelo",
-                    "realWorldReference": "Mitchy Ntelo",
+                    "displayName": "Asen Alven",
                     "clubId": "SCO_ABERDEEN_REDS",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -8891,7 +8520,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Aberdeen",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -8920,7 +8548,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_EDINBURGH_HEARTS",
-            "name": "Edinburgh Hearts",
+            "name": "Edinburgh Harriers",
             "shortName": "EDI",
             "league": "scotland",
             "tier": 3,
@@ -8929,8 +8557,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_EDINBURGH_HEARTS_GK_01",
-                    "displayName": "Craig Gardon",
-                    "realWorldReference": "Craig Gordon",
+                    "displayName": "Ivo Norval",
                     "clubId": "SCO_EDINBURGH_HEARTS",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -8948,8 +8575,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_EDINBURGH_HEARTS_CB_01",
-                    "displayName": "Frankie Kant",
-                    "realWorldReference": "Frankie Kent",
+                    "displayName": "Nevan Berin",
                     "clubId": "SCO_EDINBURGH_HEARTS",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -8967,8 +8593,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_EDINBURGH_HEARTS_ST_01",
-                    "displayName": "Lawrence Soankland",
-                    "realWorldReference": "Lawrence Shankland",
+                    "displayName": "Yaren Orlen",
                     "clubId": "SCO_EDINBURGH_HEARTS",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -8985,7 +8610,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Heart of Midlothian",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -9014,7 +8638,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_EDINBURGH_HIBS",
-            "name": "Edinburgh Hibs",
+            "name": "Edinburgh Breakers",
             "shortName": "EDI",
             "league": "scotland",
             "tier": 3,
@@ -9023,8 +8647,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_EDINBURGH_HIBS_GK_01",
-                    "displayName": "Jordan Saith",
-                    "realWorldReference": "Jordan Smith",
+                    "displayName": "Edin Casdar",
                     "clubId": "SCO_EDINBURGH_HIBS",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -9042,8 +8665,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_EDINBURGH_HIBS_CB_01",
-                    "displayName": "Rocky Bashiri",
-                    "realWorldReference": "Rocky Bushiri",
+                    "displayName": "Lino Paven",
                     "clubId": "SCO_EDINBURGH_HIBS",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -9061,8 +8683,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_EDINBURGH_HIBS_ST_01",
-                    "displayName": "Kieron Bawie",
-                    "realWorldReference": "Kieron Bowie",
+                    "displayName": "Selin Delven",
                     "clubId": "SCO_EDINBURGH_HIBS",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -9079,7 +8700,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Hibernian",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -9108,7 +8728,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_DUNDEE_UNITED",
-            "name": "Dundee Orange",
+            "name": "Dundee Pilots",
             "shortName": "DUN",
             "league": "scotland",
             "tier": 3,
@@ -9117,8 +8737,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_DUNDEE_UNITED_GK_01",
-                    "displayName": "Jack Walton",
-                    "realWorldReference": "Jack Walton",
+                    "displayName": "Bera Qarin",
                     "clubId": "SCO_DUNDEE_UNITED",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -9136,8 +8755,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_DUNDEE_UNITED_CB_01",
-                    "displayName": "Kevin Halt",
-                    "realWorldReference": "Kevin Holt",
+                    "displayName": "Joren Ermont",
                     "clubId": "SCO_DUNDEE_UNITED",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -9155,8 +8773,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_DUNDEE_UNITED_ST_01",
-                    "displayName": "Sam Dalby",
-                    "realWorldReference": "Sam Dalby",
+                    "displayName": "Orel Rovel",
                     "clubId": "SCO_DUNDEE_UNITED",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -9173,7 +8790,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Dundee United",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -9202,7 +8818,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_DUNDEE_BLUE",
-            "name": "Dundee Blue",
+            "name": "Dundee Sparks",
             "shortName": "DUN",
             "league": "scotland",
             "tier": 3,
@@ -9211,8 +8827,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_DUNDEE_BLUE_GK_01",
-                    "displayName": "Trevor Carson",
-                    "realWorldReference": "Trevor Carson",
+                    "displayName": "Adel Galven",
                     "clubId": "SCO_DUNDEE_BLUE",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -9230,8 +8845,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_DUNDEE_BLUE_CB_01",
-                    "displayName": "Joe Soaughnessy",
-                    "realWorldReference": "Joe Shaughnessy",
+                    "displayName": "Eren Taren",
                     "clubId": "SCO_DUNDEE_BLUE",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -9249,8 +8863,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_DUNDEE_BLUE_ST_01",
-                    "displayName": "Simon Marray",
-                    "realWorldReference": "Simon Murray",
+                    "displayName": "Miro Heran",
                     "clubId": "SCO_DUNDEE_BLUE",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -9267,7 +8880,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Dundee FC",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -9296,7 +8908,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_MOTHERWELL_STEEL",
-            "name": "Motherwell Steel",
+            "name": "Motherwell Auroras",
             "shortName": "MOT",
             "league": "scotland",
             "tier": 3,
@@ -9305,8 +8917,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_MOTHERWELL_STEEL_GK_01",
-                    "displayName": "Aston Oaborough",
-                    "realWorldReference": "Aston Oxborough",
+                    "displayName": "Tevan Ulden",
                     "clubId": "SCO_MOTHERWELL_STEEL",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -9324,8 +8935,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_MOTHERWELL_STEEL_CB_01",
-                    "displayName": "Liam Gardon",
-                    "realWorldReference": "Liam Gordon",
+                    "displayName": "Caden Ilvar",
                     "clubId": "SCO_MOTHERWELL_STEEL",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -9343,8 +8953,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_MOTHERWELL_STEEL_ST_01",
-                    "displayName": "Apostolos Soamatelopoulos",
-                    "realWorldReference": "Apostolos Stamatelopoulos",
+                    "displayName": "Kavi Veyran",
                     "clubId": "SCO_MOTHERWELL_STEEL",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -9361,7 +8970,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Motherwell",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -9390,7 +8998,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_KILMARNOCK_BLUE",
-            "name": "Kilmarnock Blue",
+            "name": "Kilmarnock Jackals",
             "shortName": "KIL",
             "league": "scotland",
             "tier": 3,
@@ -9399,8 +9007,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_KILMARNOCK_BLUE_GK_01",
-                    "displayName": "Kieran OaHara",
-                    "realWorldReference": "Kieran O'Hara",
+                    "displayName": "Rian Jorlin",
                     "clubId": "SCO_KILMARNOCK_BLUE",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -9418,8 +9025,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_KILMARNOCK_BLUE_CB_01",
-                    "displayName": "Lewis Mayo",
-                    "realWorldReference": "Lewis Mayo",
+                    "displayName": "Arin Walden",
                     "clubId": "SCO_KILMARNOCK_BLUE",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -9437,8 +9043,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_KILMARNOCK_BLUE_ST_01",
-                    "displayName": "Marley Watkins",
-                    "realWorldReference": "Marley Watkins",
+                    "displayName": "Feran Kelden",
                     "clubId": "SCO_KILMARNOCK_BLUE",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -9455,7 +9060,6 @@ const ClubDatabase = {
                     "potential": 79
                 }
             ],
-            "realWorldReference": "Kilmarnock",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -9484,7 +9088,7 @@ const ClubDatabase = {
         },
         {
             "id": "SCO_ST_MIRREN_WHITE",
-            "name": "St Mirren White",
+            "name": "Paisley Wardens",
             "shortName": "ST ",
             "league": "scotland",
             "tier": 3,
@@ -9493,8 +9097,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SCO_ST_MIRREN_WHITE_GK_01",
-                    "displayName": "Zach Hamming",
-                    "realWorldReference": "Zach Hemming",
+                    "displayName": "Naren Yorin",
                     "clubId": "SCO_ST_MIRREN_WHITE",
                     "leagueId": "scotland",
                     "position": "GK",
@@ -9512,8 +9115,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_ST_MIRREN_WHITE_CB_01",
-                    "displayName": "Richard Taylor",
-                    "realWorldReference": "Richard Taylor",
+                    "displayName": "Varen Loran",
                     "clubId": "SCO_ST_MIRREN_WHITE",
                     "leagueId": "scotland",
                     "position": "CB",
@@ -9531,8 +9133,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SCO_ST_MIRREN_WHITE_ST_01",
-                    "displayName": "Nikolas Aarafiotis",
-                    "realWorldReference": "Nikolas Agrafiotis",
+                    "displayName": "Daro Zavel",
                     "clubId": "SCO_ST_MIRREN_WHITE",
                     "leagueId": "scotland",
                     "position": "ST",
@@ -9549,7 +9150,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "St Mirren",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -9578,7 +9178,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_SALZBURG_RED",
-            "name": "Salzburg Red",
+            "name": "Salzburg Comets",
             "shortName": "SAL",
             "league": "austria",
             "tier": 4,
@@ -9587,8 +9187,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_SALZBURG_RED_GK_01",
-                    "displayName": "Alexander Sahlager",
-                    "realWorldReference": "Alexander Schlager",
+                    "displayName": "Laro Mavren",
                     "clubId": "AUS_SALZBURG_RED",
                     "leagueId": "austria",
                     "position": "GK",
@@ -9606,8 +9205,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_SALZBURG_RED_CB_01",
-                    "displayName": "Samson Baidoo",
-                    "realWorldReference": "Samson Baidoo",
+                    "displayName": "Sarel Alven",
                     "clubId": "AUS_SALZBURG_RED",
                     "leagueId": "austria",
                     "position": "CB",
@@ -9625,8 +9223,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_SALZBURG_RED_ST_01",
-                    "displayName": "Karim Kanate",
-                    "realWorldReference": "Karim Konate",
+                    "displayName": "Asen Norval",
                     "clubId": "AUS_SALZBURG_RED",
                     "leagueId": "austria",
                     "position": "ST",
@@ -9643,7 +9240,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Red Bull Salzburg",
             "attackPower": 76,
             "defensePower": 76,
             "strength": 78,
@@ -9672,7 +9268,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_GRAZ_BLACK",
-            "name": "Graz Black",
+            "name": "Graz Pioneers",
             "shortName": "GRA",
             "league": "austria",
             "tier": 4,
@@ -9681,8 +9277,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_GRAZ_BLACK_GK_01",
-                    "displayName": "Kjell Paersman",
-                    "realWorldReference": "Kjell Peersman",
+                    "displayName": "Ivo Berin",
                     "clubId": "AUS_GRAZ_BLACK",
                     "leagueId": "austria",
                     "position": "GK",
@@ -9700,8 +9295,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_GRAZ_BLACK_CB_01",
-                    "displayName": "Gregory Wathrich",
-                    "realWorldReference": "Gregory Wuthrich",
+                    "displayName": "Nevan Orlen",
                     "clubId": "AUS_GRAZ_BLACK",
                     "leagueId": "austria",
                     "position": "CB",
@@ -9719,8 +9313,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_GRAZ_BLACK_ST_01",
-                    "displayName": "Mika Baereth",
-                    "realWorldReference": "Mika Biereth",
+                    "displayName": "Yaren Casdar",
                     "clubId": "AUS_GRAZ_BLACK",
                     "leagueId": "austria",
                     "position": "ST",
@@ -9737,7 +9330,6 @@ const ClubDatabase = {
                     "potential": 77
                 }
             ],
-            "realWorldReference": "Sturm Graz",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 76,
@@ -9766,7 +9358,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_VIENNA_GREEN",
-            "name": "Vienna Green",
+            "name": "Vienna Embers",
             "shortName": "VIE",
             "league": "austria",
             "tier": 4,
@@ -9775,8 +9367,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_VIENNA_GREEN_GK_01",
-                    "displayName": "Niklas Hadl",
-                    "realWorldReference": "Niklas Hedl",
+                    "displayName": "Edin Paven",
                     "clubId": "AUS_VIENNA_GREEN",
                     "leagueId": "austria",
                     "position": "GK",
@@ -9794,8 +9385,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_VIENNA_GREEN_CB_01",
-                    "displayName": "Serge-Philippe Raux Yao",
-                    "realWorldReference": "Serge-Philippe Raux Yao",
+                    "displayName": "Lino Delven",
                     "clubId": "AUS_VIENNA_GREEN",
                     "leagueId": "austria",
                     "position": "CB",
@@ -9813,8 +9403,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_VIENNA_GREEN_ST_01",
-                    "displayName": "Guido Bargstaller",
-                    "realWorldReference": "Guido Burgstaller",
+                    "displayName": "Selin Qarin",
                     "clubId": "AUS_VIENNA_GREEN",
                     "leagueId": "austria",
                     "position": "ST",
@@ -9831,7 +9420,6 @@ const ClubDatabase = {
                     "potential": 79
                 }
             ],
-            "realWorldReference": "Rapid Wien",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -9860,7 +9448,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_VIENNA_PURPLE",
-            "name": "Vienna Purple",
+            "name": "Vienna Harriers",
             "shortName": "VIE",
             "league": "austria",
             "tier": 4,
@@ -9869,8 +9457,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_VIENNA_PURPLE_GK_01",
-                    "displayName": "Samuel Sahin-Radlinger",
-                    "realWorldReference": "Samuel Sahin-Radlinger",
+                    "displayName": "Bera Ermont",
                     "clubId": "AUS_VIENNA_PURPLE",
                     "leagueId": "austria",
                     "position": "GK",
@@ -9888,8 +9475,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_VIENNA_PURPLE_CB_01",
-                    "displayName": "Aleksandar Doagovic",
-                    "realWorldReference": "Aleksandar Dragovic",
+                    "displayName": "Joren Rovel",
                     "clubId": "AUS_VIENNA_PURPLE",
                     "leagueId": "austria",
                     "position": "CB",
@@ -9907,8 +9493,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_VIENNA_PURPLE_ST_01",
-                    "displayName": "Noah Batic",
-                    "realWorldReference": "Noah Botic",
+                    "displayName": "Orel Farel",
                     "clubId": "AUS_VIENNA_PURPLE",
                     "leagueId": "austria",
                     "position": "ST",
@@ -9925,7 +9510,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Austria Wien",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -9954,7 +9538,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_LINZ_BLACK",
-            "name": "Linz Black",
+            "name": "Linz Breakers",
             "shortName": "LIN",
             "league": "austria",
             "tier": 4,
@@ -9963,8 +9547,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_LINZ_BLACK_GK_01",
-                    "displayName": "Tobias Lawal",
-                    "realWorldReference": "Tobias Lawal",
+                    "displayName": "Adel Taren",
                     "clubId": "AUS_LINZ_BLACK",
                     "leagueId": "austria",
                     "position": "GK",
@@ -9982,8 +9565,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_LINZ_BLACK_CB_01",
-                    "displayName": "Philipp Zaereis",
-                    "realWorldReference": "Philipp Ziereis",
+                    "displayName": "Eren Heran",
                     "clubId": "AUS_LINZ_BLACK",
                     "leagueId": "austria",
                     "position": "CB",
@@ -10001,8 +9583,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_LINZ_BLACK_ST_01",
-                    "displayName": "Marin Laubicic",
-                    "realWorldReference": "Marin Ljubicic",
+                    "displayName": "Miro Ulden",
                     "clubId": "AUS_LINZ_BLACK",
                     "leagueId": "austria",
                     "position": "ST",
@@ -10019,7 +9600,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "LASK",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -10048,7 +9628,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_WOLFSBERG_GREEN",
-            "name": "Wolfsberg Green",
+            "name": "Wolfsberg Pilots",
             "shortName": "WOL",
             "league": "austria",
             "tier": 4,
@@ -10057,8 +9637,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_WOLFSBERG_GREEN_GK_01",
-                    "displayName": "Hendrik Banmann",
-                    "realWorldReference": "Hendrik Bonmann",
+                    "displayName": "Tevan Ilvar",
                     "clubId": "AUS_WOLFSBERG_GREEN",
                     "leagueId": "austria",
                     "position": "GK",
@@ -10076,8 +9655,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_WOLFSBERG_GREEN_CB_01",
-                    "displayName": "Dominik Baumgartner",
-                    "realWorldReference": "Dominik Baumgartner",
+                    "displayName": "Caden Veyran",
                     "clubId": "AUS_WOLFSBERG_GREEN",
                     "leagueId": "austria",
                     "position": "CB",
@@ -10095,8 +9673,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_WOLFSBERG_GREEN_ST_01",
-                    "displayName": "Thierno Ballo",
-                    "realWorldReference": "Thierno Ballo",
+                    "displayName": "Kavi Jorlin",
                     "clubId": "AUS_WOLFSBERG_GREEN",
                     "leagueId": "austria",
                     "position": "ST",
@@ -10113,7 +9690,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Wolfsberger AC",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 76,
@@ -10142,7 +9718,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_HARTBERG_BLUE",
-            "name": "Hartberg Blue",
+            "name": "Hartberg Sparks",
             "shortName": "HAR",
             "league": "austria",
             "tier": 4,
@@ -10151,8 +9727,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_HARTBERG_BLUE_GK_01",
-                    "displayName": "Raphael Sallinger",
-                    "realWorldReference": "Raphael Sallinger",
+                    "displayName": "Rian Walden",
                     "clubId": "AUS_HARTBERG_BLUE",
                     "leagueId": "austria",
                     "position": "GK",
@@ -10170,8 +9745,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_HARTBERG_BLUE_CB_01",
-                    "displayName": "Manuel Paeifer",
-                    "realWorldReference": "Manuel Pfeifer",
+                    "displayName": "Arin Kelden",
                     "clubId": "AUS_HARTBERG_BLUE",
                     "leagueId": "austria",
                     "position": "CB",
@@ -10189,8 +9763,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_HARTBERG_BLUE_ST_01",
-                    "displayName": "Donis Aadijaj",
-                    "realWorldReference": "Donis Avdijaj",
+                    "displayName": "Feran Yorin",
                     "clubId": "AUS_HARTBERG_BLUE",
                     "leagueId": "austria",
                     "position": "ST",
@@ -10207,7 +9780,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "TSV Hartberg",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -10236,7 +9808,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_ALTACH_WHITE",
-            "name": "Altach White",
+            "name": "Altach Auroras",
             "shortName": "ALT",
             "league": "austria",
             "tier": 4,
@@ -10245,8 +9817,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_ALTACH_WHITE_GK_01",
-                    "displayName": "Dejan Saojanovic",
-                    "realWorldReference": "Dejan Stojanovic",
+                    "displayName": "Naren Loran",
                     "clubId": "AUS_ALTACH_WHITE",
                     "leagueId": "austria",
                     "position": "GK",
@@ -10264,8 +9835,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_ALTACH_WHITE_CB_01",
-                    "displayName": "Felix Lackeneder",
-                    "realWorldReference": "Felix Luckeneder",
+                    "displayName": "Varen Zavel",
                     "clubId": "AUS_ALTACH_WHITE",
                     "leagueId": "austria",
                     "position": "CB",
@@ -10283,8 +9853,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_ALTACH_WHITE_ST_01",
-                    "displayName": "Gustavo Santos",
-                    "realWorldReference": "Gustavo Santos",
+                    "displayName": "Daro Mavren",
                     "clubId": "AUS_ALTACH_WHITE",
                     "leagueId": "austria",
                     "position": "ST",
@@ -10301,7 +9870,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "SCR Altach",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -10330,7 +9898,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_LINZ_BLUE",
-            "name": "Linz Blue",
+            "name": "Linz Jackals",
             "shortName": "LIN",
             "league": "austria",
             "tier": 4,
@@ -10339,8 +9907,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_LINZ_BLUE_GK_01",
-                    "displayName": "Christopher Gauliani",
-                    "realWorldReference": "Christopher Giuliani",
+                    "displayName": "Laro Alven",
                     "clubId": "AUS_LINZ_BLUE",
                     "leagueId": "austria",
                     "position": "GK",
@@ -10358,8 +9925,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_LINZ_BLUE_CB_01",
-                    "displayName": "Manuel Maranda",
-                    "realWorldReference": "Manuel Maranda",
+                    "displayName": "Sarel Norval",
                     "clubId": "AUS_LINZ_BLUE",
                     "leagueId": "austria",
                     "position": "CB",
@@ -10377,8 +9943,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_LINZ_BLUE_ST_01",
-                    "displayName": "Ronivaldo",
-                    "realWorldReference": "Ronivaldo",
+                    "displayName": "Asen Berin",
                     "clubId": "AUS_LINZ_BLUE",
                     "leagueId": "austria",
                     "position": "ST",
@@ -10395,7 +9960,6 @@ const ClubDatabase = {
                     "potential": 78
                 }
             ],
-            "realWorldReference": "Blau-Weiss Linz",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -10424,7 +9988,7 @@ const ClubDatabase = {
         },
         {
             "id": "AUS_ADMIRA_RED",
-            "name": "Admira Red",
+            "name": "Mödling Wardens",
             "shortName": "ADM",
             "league": "austria",
             "tier": 4,
@@ -10433,8 +9997,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "AUS_ADMIRA_RED_GK_01",
-                    "displayName": "Daniel Aatosch",
-                    "realWorldReference": "Daniel Antosch",
+                    "displayName": "Ivo Orlen",
                     "clubId": "AUS_ADMIRA_RED",
                     "leagueId": "austria",
                     "position": "GK",
@@ -10452,8 +10015,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_ADMIRA_RED_CB_01",
-                    "displayName": "Dominik Karnbauer",
-                    "realWorldReference": "Dominik Kirnbauer",
+                    "displayName": "Nevan Casdar",
                     "clubId": "AUS_ADMIRA_RED",
                     "leagueId": "austria",
                     "position": "CB",
@@ -10471,8 +10033,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "AUS_ADMIRA_RED_ST_01",
-                    "displayName": "Facinet Cante",
-                    "realWorldReference": "Facinet Conte",
+                    "displayName": "Yaren Paven",
                     "clubId": "AUS_ADMIRA_RED",
                     "leagueId": "austria",
                     "position": "ST",
@@ -10489,7 +10050,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "Admira Wacker",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 75,
@@ -10518,7 +10078,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_BERN_YELLOW",
-            "name": "Bern Yellow",
+            "name": "Bern Comets",
             "shortName": "BER",
             "league": "switzerland",
             "tier": 4,
@@ -10527,8 +10087,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_BERN_YELLOW_GK_01",
-                    "displayName": "Marvin Kaller",
-                    "realWorldReference": "Marvin Keller",
+                    "displayName": "Edin Delven",
                     "clubId": "SWI_BERN_YELLOW",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -10546,8 +10105,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_BERN_YELLOW_CB_01",
-                    "displayName": "Lewin Baum",
-                    "realWorldReference": "Lewin Blum",
+                    "displayName": "Lino Qarin",
                     "clubId": "SWI_BERN_YELLOW",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -10565,8 +10123,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_BERN_YELLOW_ST_01",
-                    "displayName": "Samuel Easende",
-                    "realWorldReference": "Samuel Essende",
+                    "displayName": "Selin Ermont",
                     "clubId": "SWI_BERN_YELLOW",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -10583,7 +10140,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "Young Boys",
             "attackPower": 75,
             "defensePower": 75,
             "strength": 77,
@@ -10612,7 +10168,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_BASEL_RED",
-            "name": "Basel Red",
+            "name": "Basel Pioneers",
             "shortName": "BAS",
             "league": "switzerland",
             "tier": 4,
@@ -10621,8 +10177,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_BASEL_RED_GK_01",
-                    "displayName": "Marwin Hatz",
-                    "realWorldReference": "Marwin Hitz",
+                    "displayName": "Bera Rovel",
                     "clubId": "SWI_BASEL_RED",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -10640,8 +10195,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_BASEL_RED_CB_01",
-                    "displayName": "Adrian Leon Barisic",
-                    "realWorldReference": "Adrian Leon Barisic",
+                    "displayName": "Joren Farel",
                     "clubId": "SWI_BASEL_RED",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -10659,8 +10213,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_BASEL_RED_ST_01",
-                    "displayName": "Xherdan Soaqiri",
-                    "realWorldReference": "Xherdan Shaqiri",
+                    "displayName": "Orel Serin",
                     "clubId": "SWI_BASEL_RED",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -10677,7 +10230,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "FC Basel",
             "attackPower": 74,
             "defensePower": 74,
             "strength": 76,
@@ -10706,7 +10258,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_LUGANO_BLACK",
-            "name": "Lugano Black",
+            "name": "Lugano Embers",
             "shortName": "LUG",
             "league": "switzerland",
             "tier": 4,
@@ -10715,8 +10267,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_LUGANO_BLACK_GK_01",
-                    "displayName": "Amir Saipi",
-                    "realWorldReference": "Amir Saipi",
+                    "displayName": "Adel Heran",
                     "clubId": "SWI_LUGANO_BLACK",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -10734,8 +10285,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_LUGANO_BLACK_CB_01",
-                    "displayName": "Mattia Battani",
-                    "realWorldReference": "Mattia Bottani",
+                    "displayName": "Eren Ulden",
                     "clubId": "SWI_LUGANO_BLACK",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -10753,8 +10303,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_LUGANO_BLACK_ST_01",
-                    "displayName": "Kevin Bahrens",
-                    "realWorldReference": "Kevin Behrens",
+                    "displayName": "Miro Ilvar",
                     "clubId": "SWI_LUGANO_BLACK",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -10771,7 +10320,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "FC Lugano",
             "attackPower": 72,
             "defensePower": 72,
             "strength": 73,
@@ -10800,7 +10348,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_GENEVA_RED",
-            "name": "Geneva Red",
+            "name": "Geneva Harriers",
             "shortName": "GEN",
             "league": "switzerland",
             "tier": 4,
@@ -10809,8 +10357,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_GENEVA_RED_GK_01",
-                    "displayName": "Joel Mall",
-                    "realWorldReference": "Joel Mall",
+                    "displayName": "Tevan Veyran",
                     "clubId": "SWI_GENEVA_RED",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -10828,8 +10375,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_GENEVA_RED_CB_01",
-                    "displayName": "Steve Rauiller",
-                    "realWorldReference": "Steve Rouiller",
+                    "displayName": "Caden Jorlin",
                     "clubId": "SWI_GENEVA_RED",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -10847,8 +10393,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_GENEVA_RED_ST_01",
-                    "displayName": "Florian Ayé",
-                    "realWorldReference": "Florian Ayé",
+                    "displayName": "Kavi Walden",
                     "clubId": "SWI_GENEVA_RED",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -10865,7 +10410,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "Servette",
             "attackPower": 72,
             "defensePower": 72,
             "strength": 73,
@@ -10894,7 +10438,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_ST_GALLEN_GREEN",
-            "name": "St Gallen Green",
+            "name": "St Gallen Breakers",
             "shortName": "ST ",
             "league": "switzerland",
             "tier": 4,
@@ -10903,8 +10447,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_ST_GALLEN_GREEN_GK_01",
-                    "displayName": "Lawrence Aai-Zigi",
-                    "realWorldReference": "Lawrence Ati-Zigi",
+                    "displayName": "Rian Kelden",
                     "clubId": "SWI_ST_GALLEN_GREEN",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -10922,8 +10465,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_ST_GALLEN_GREEN_CB_01",
-                    "displayName": "Albert Vallci",
-                    "realWorldReference": "Albert Vallci",
+                    "displayName": "Arin Yorin",
                     "clubId": "SWI_ST_GALLEN_GREEN",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -10941,8 +10483,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_ST_GALLEN_GREEN_ST_01",
-                    "displayName": "Alessandro Vagt",
-                    "realWorldReference": "Alessandro Vogt",
+                    "displayName": "Feran Loran",
                     "clubId": "SWI_ST_GALLEN_GREEN",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -10959,7 +10500,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "St. Gallen",
             "attackPower": 72,
             "defensePower": 72,
             "strength": 73,
@@ -10988,7 +10528,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_SION_RED",
-            "name": "Sion Red",
+            "name": "Sion Pilots",
             "shortName": "SIO",
             "league": "switzerland",
             "tier": 4,
@@ -10997,8 +10537,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_SION_RED_GK_01",
-                    "displayName": "Timothy Fayulu",
-                    "realWorldReference": "Timothy Fayulu",
+                    "displayName": "Naren Zavel",
                     "clubId": "SWI_SION_RED",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -11016,8 +10555,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_SION_RED_CB_01",
-                    "displayName": "Reto Zaegler",
-                    "realWorldReference": "Reto Ziegler",
+                    "displayName": "Varen Mavren",
                     "clubId": "SWI_SION_RED",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -11035,8 +10573,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_SION_RED_ST_01",
-                    "displayName": "Rilind Navokazi",
-                    "realWorldReference": "Rilind Nivokazi",
+                    "displayName": "Daro Alven",
                     "clubId": "SWI_SION_RED",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -11053,7 +10590,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "FC Sion",
             "attackPower": 73,
             "defensePower": 73,
             "strength": 74,
@@ -11082,7 +10618,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_THUN_RED",
-            "name": "Thun Red",
+            "name": "Thun Sparks",
             "shortName": "THU",
             "league": "switzerland",
             "tier": 4,
@@ -11091,8 +10627,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_THUN_RED_GK_01",
-                    "displayName": "Mateo Matic",
-                    "realWorldReference": "Mateo Matic",
+                    "displayName": "Laro Norval",
                     "clubId": "SWI_THUN_RED",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -11110,8 +10645,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_THUN_RED_CB_01",
-                    "displayName": "Jan Bamert",
-                    "realWorldReference": "Jan Bamert",
+                    "displayName": "Sarel Berin",
                     "clubId": "SWI_THUN_RED",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -11129,8 +10663,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_THUN_RED_ST_01",
-                    "displayName": "Elmin Rastoder",
-                    "realWorldReference": "Elmin Rastoder",
+                    "displayName": "Asen Orlen",
                     "clubId": "SWI_THUN_RED",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -11147,7 +10680,6 @@ const ClubDatabase = {
                     "potential": 75
                 }
             ],
-            "realWorldReference": "FC Thun",
             "attackPower": 72,
             "defensePower": 72,
             "strength": 73,
@@ -11176,7 +10708,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_LAUSANNE_BLUE",
-            "name": "Lausanne Blue",
+            "name": "Lausanne Auroras",
             "shortName": "LAU",
             "league": "switzerland",
             "tier": 4,
@@ -11185,8 +10717,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_LAUSANNE_BLUE_GK_01",
-                    "displayName": "Dany Da Salva",
-                    "realWorldReference": "Dany Da Silva",
+                    "displayName": "Ivo Casdar",
                     "clubId": "SWI_LAUSANNE_BLUE",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -11204,8 +10735,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_LAUSANNE_BLUE_CB_01",
-                    "displayName": "Noe Dassenne",
-                    "realWorldReference": "Noe Dussenne",
+                    "displayName": "Nevan Paven",
                     "clubId": "SWI_LAUSANNE_BLUE",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -11223,8 +10753,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_LAUSANNE_BLUE_ST_01",
-                    "displayName": "Aliou Balde",
-                    "realWorldReference": "Aliou Balde",
+                    "displayName": "Yaren Delven",
                     "clubId": "SWI_LAUSANNE_BLUE",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -11241,7 +10770,6 @@ const ClubDatabase = {
                     "potential": 74
                 }
             ],
-            "realWorldReference": "Lausanne-Sport",
             "attackPower": 72,
             "defensePower": 72,
             "strength": 73,
@@ -11270,7 +10798,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_LUZERN_BLUE",
-            "name": "Luzern Blue",
+            "name": "Luzern Jackals",
             "shortName": "LUZ",
             "league": "switzerland",
             "tier": 4,
@@ -11279,8 +10807,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_LUZERN_BLUE_GK_01",
-                    "displayName": "Pascal Laretz",
-                    "realWorldReference": "Pascal Loretz",
+                    "displayName": "Edin Qarin",
                     "clubId": "SWI_LUZERN_BLUE",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -11298,8 +10825,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_LUZERN_BLUE_CB_01",
-                    "displayName": "Marco Barch",
-                    "realWorldReference": "Marco Burch",
+                    "displayName": "Lino Ermont",
                     "clubId": "SWI_LUZERN_BLUE",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -11317,8 +10843,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_LUZERN_BLUE_ST_01",
-                    "displayName": "Adrian Gabic",
-                    "realWorldReference": "Adrian Grbic",
+                    "displayName": "Selin Rovel",
                     "clubId": "SWI_LUZERN_BLUE",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -11335,7 +10860,6 @@ const ClubDatabase = {
                     "potential": 73
                 }
             ],
-            "realWorldReference": "FC Luzern",
             "attackPower": 72,
             "defensePower": 72,
             "strength": 73,
@@ -11364,7 +10888,7 @@ const ClubDatabase = {
         },
         {
             "id": "SWI_ZURICH_BLUE",
-            "name": "Zurich Blue",
+            "name": "Zurich Wardens",
             "shortName": "ZUR",
             "league": "switzerland",
             "tier": 4,
@@ -11373,8 +10897,7 @@ const ClubDatabase = {
             "squad": [
                 {
                     "id": "SWI_ZURICH_BLUE_GK_01",
-                    "displayName": "Yanick Baecher",
-                    "realWorldReference": "Yanick Brecher",
+                    "displayName": "Bera Farel",
                     "clubId": "SWI_ZURICH_BLUE",
                     "leagueId": "switzerland",
                     "position": "GK",
@@ -11392,8 +10915,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_ZURICH_BLUE_CB_01",
-                    "displayName": "Nikola Katic",
-                    "realWorldReference": "Nikola Katic",
+                    "displayName": "Joren Serin",
                     "clubId": "SWI_ZURICH_BLUE",
                     "leagueId": "switzerland",
                     "position": "CB",
@@ -11411,8 +10933,7 @@ const ClubDatabase = {
                 },
                 {
                     "id": "SWI_ZURICH_BLUE_ST_01",
-                    "displayName": "Philippe Kany",
-                    "realWorldReference": "Philippe Keny",
+                    "displayName": "Orel Galven",
                     "clubId": "SWI_ZURICH_BLUE",
                     "leagueId": "switzerland",
                     "position": "ST",
@@ -11429,7 +10950,6 @@ const ClubDatabase = {
                     "potential": 76
                 }
             ],
-            "realWorldReference": "FC Zurich",
             "attackPower": 73,
             "defensePower": 73,
             "strength": 74,

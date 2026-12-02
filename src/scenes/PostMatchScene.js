@@ -126,6 +126,14 @@ class PostMatchScene extends Phaser.Scene {
             fixture.home === activeMatch.homeTeamId && fixture.away === activeMatch.awayTeamId
         );
 
+        this.objectiveRun = null;
+        if (applyRewards && activeMatch && cw && this.objectiveResult?.completed) {
+            this.objectiveRun = window.EconomyConfig.getObjectiveRunReward(cw, true);
+            cw.objectiveRunProgress = this.objectiveRun.progress;
+            this.earnedCoins += this.objectiveRun.ez;
+            this.earnedXp += this.objectiveRun.xp;
+        }
+
         if (applyRewards && cw) {
             cw.rating = Math.max(0, (cw.rating ?? 100) + ratingChange);
         }
@@ -321,6 +329,15 @@ class PostMatchScene extends Phaser.Scene {
                 font: '700 13px sans-serif', color: completed ? '#86efac' : '#94a3b8'
             }).setOrigin(0.5);
         }
+        if (this.objectiveRun) {
+            const turkish = window.gameState.settings.language === 'tr';
+            const { progress, ez, xp } = this.objectiveRun;
+            const text = ez ? (turkish ? `Seri ödülü · +${ez} EZ +${xp} XP` : `Run bonus · +${ez} EZ +${xp} XP`)
+                : (turkish ? `Görev serisi · ${progress}/3` : `Objective run · ${progress}/3`);
+            this.add.text(x, y + 66, text, {
+                font: '700 12px sans-serif', color: '#7dd3fc'
+            }).setOrigin(0.5);
+        }
     }
 
     createSummaryPanel(x, y) {
@@ -377,7 +394,7 @@ class PostMatchScene extends Phaser.Scene {
             const lines = story.moments.map(moment => MatchStory.describe(moment, turkish));
             summaryLines.splice(0, summaryLines.length, title, ...lines);
         }
-        const summaryText = summaryLines.join('\n').replaceAll('\\n', '\n');
+        const summaryText = summaryLines.join('\n').replace(/\\n/g, '\n');
 
         // Fix overflow bug using wordWrap with explicit width boundary
         this.add.text(x - w/2 + 20, y - h/2 + 45, summaryText, { 

@@ -50,6 +50,18 @@ const EconomyConfig = {
         };
     },
 
+    getObjectiveRunProgress(career) {
+        const progress = career.objectiveRunProgress;
+        return Number.isInteger(progress) && progress >= 0 && progress < 3 ? progress : 0;
+    },
+
+    getObjectiveRunReward(career, completed) {
+        const progress = this.getObjectiveRunProgress(career) + Number(completed);
+        return progress === 3
+            ? { progress: 0, ez: 60, xp: 90 }
+            : { progress, ez: 0, xp: 0 };
+    },
+
     // Match Performance Rewards
     matchRewards: {
         winBonus: 50,

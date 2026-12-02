@@ -28,8 +28,7 @@ class CareerManager {
             });
         }
 
-        this.initSeason(offer.clubId, offer);
-        return true;
+        return this.initSeason(offer.clubId, offer);
     }
 
         getOrInitSquad(clubId) {
@@ -180,24 +179,11 @@ class CareerManager {
         if (benchDef) remainingPool = remainingPool.filter(p => p.id !== benchDef.id);
 
         const baseClubOvr = club.overall || 68;
-        const namePools = {
-            'switzerland': ['Fabian Frei', 'Noah Okafor', 'Silvan Hefti', 'Leo Lacroix', 'Miro Muheim', 'Dereck Kutesa'],
-            'italy': ['Matteo Rossi', 'Lorenzo Colombo', 'Gianluca Gaetano', 'Samuele Ricci', 'Federico Bonazzoli'],
-            'england': ['Callum Wilson', 'Harvey Elliott', 'Jacob Ramsey', 'Curtis Jones', 'Lewis Hall'],
-            'turkey': ['Emre Mor', 'Berkay Özcan', 'Salih Uçan', 'Umut Nayir', 'Doğan Alemdar', 'Onur Bulut'],
-            'germany': ['Maximilian Eggestein', 'Janik Haberer', 'Robin Hack', 'Linton Maina', 'Paul Nebel'],
-            'spain': ['Sergio Camello', 'Fran Beltrán', 'Ander Guevara', 'Manu Sánchez', 'Jon Moncayola'],
-            'france': ['Ludovic Blas', 'Adrien Thomasson', 'Romain Faivre', 'Florent Mollet', 'Kader Bamba']
-        };
-        const country = (club.country || club.league || 'switzerland').toLowerCase();
-        const names = namePools[country] || namePools['switzerland'];
-
         const bench = [benchSt, benchMid, benchDef].filter(Boolean);
 
         while (bench.length < 3) {
             const defaultPos = bench.length === 0 ? 'ST' : (bench.length === 1 ? 'MID' : 'DEF');
-            const nameIdx = (bench.length + 1) % names.length;
-            const resName = names[nameIdx] || `Oyuncu ${bench.length + 1}`;
+            const resName = this.db.getReserveName(bench.length + 1);
             const resOvr = Math.max(58, Math.min(84, baseClubOvr - (bench.length === 0 ? 1 : 3)));
             const pSpeed = defaultPos === 'ST' ? resOvr + 2 : (defaultPos === 'MID' ? resOvr : resOvr - 2);
             const pShot = defaultPos === 'ST' ? resOvr + 4 : (defaultPos === 'MID' ? resOvr - 2 : resOvr - 12);
@@ -538,6 +524,7 @@ initSeason(clubId, contractOffer) {
             transfers: [],
             completedMatches: isFreshCareer ? [] : (prev.completedMatches || []),
             lastMatchStory: isFreshCareer ? null : (prev.lastMatchStory || null),
+            objectiveRunProgress: isFreshCareer ? 0 : window.EconomyConfig.getObjectiveRunProgress(prev),
             seasonRewards: [],
             wonTrophies: isFreshCareer ? [] : (prev.wonTrophies || []),
             
